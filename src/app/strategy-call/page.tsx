@@ -189,14 +189,13 @@ export default function StrategyCallPage() {
               h: "A good fit if",
               items: [
                 "You run or lead marketing at a company with a product people already buy",
-                "You want press, links and AI answers to mention you, not just more ads",
+                "You’d rather build brand authority and credibility through digital PR, earned placements and AI visibility than keep paying for ads",
                 "You can act on advice within the next 90 days",
               ],
             },
             {
               h: "Probably not a fit if",
               items: [
-                "You want guaranteed placements or paid links",
                 "You need someone to run ads day to day",
                 "You are still validating the idea itself",
               ],
