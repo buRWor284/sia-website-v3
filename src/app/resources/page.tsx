@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   },
 };
 import { ResourcesClientShell } from "@/components/resources/ResourcesClientShell";
+import { getAllEpisodes } from "@/lib/podcast";
 import { GROT, INK, INK55, INK70, PAPER, SERIF } from "@/lib/tokens";
 import { ScrollButtons } from "@/components/ScrollButtons";
 
@@ -41,7 +42,7 @@ const Hero = () => (
             color: INK,
           }}
         >
-          18
+          20
         </div>
         <div
           style={{
@@ -165,7 +166,7 @@ export default function ResourcesPage() {
   return (
     <div style={{ background: PAPER, fontFamily: SERIF, color: INK }}>
       <Hero />
-      <ResourcesClientShell />
+      <ResourcesClientShell episodeCount={getAllEpisodes().length} />
       <Subscriptions sectionNumber="07" />
       <Colophon />
       <ScrollButtons />
