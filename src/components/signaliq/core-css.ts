@@ -642,7 +642,7 @@ export const SIQ_CSS = `
     max-width: 1100px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border: 1px solid ${INK15};
     background: ${PAPER2};
   }

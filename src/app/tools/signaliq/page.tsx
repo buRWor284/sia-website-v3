@@ -49,7 +49,6 @@ const PROOF_STATS: Array<{ value: number; decimals?: number; suffix?: string; la
   { value: 3.43, decimals: 2, suffix: "%", label: "average response rate to a cold PR pitch: the bar SignalIQ helps you clear", src: "Propel · State of PR" },
   { value: 73,                suffix: "%", label: "of pitches die for being off-beat; a signal-backed angle doesn't", src: "Muck Rack 2024" },
   { value: 53,                suffix: "%", label: "of journalists want original data in a pitch: every scan builds it", src: "Muck Rack 2024" },
-  { value: 92,                suffix: "%", label: "of people trust earned media above all advertising", src: "Nielsen" },
 ];
 
 // ── proof strip: headline stats that count up on the landing view ─────────────
