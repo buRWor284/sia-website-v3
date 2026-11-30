@@ -18,7 +18,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 Largely complete. Remaining: ~39 podcast episodes to publish, Resources section content pages.
 
 ### Track 2 — EMOS Platform
-Multi-tenant SaaS at `/emostool/*`. Authenticated via Clerk. Data in Supabase.
+Multi-tenant SaaS at `/emos-platform/*`. Authenticated via Clerk. Data in Supabase.
 
 ---
 
@@ -34,7 +34,7 @@ SignalIQ → AssetIQ → JournoCollabIQ → PressIQ → CoverageIQ
 4. **PressIQ** — score and craft the pitch, informed by asset + journalist context
 5. **CoverageIQ** — track pitches from drafted → amplified, log placements
 
-**Two-track model:** Public tools at `/tools/*` are free lead magnets (rate-limited, no persistence). Platform tools at `/emostool/dashboard/*` are authenticated clones with full persistence, cross-tool data flow, and no rate limits.
+**Two-track model:** Public tools at `/tools/*` are free lead magnets (rate-limited, no persistence). Platform tools at `/emos-platform/dashboard/*` are authenticated clones with full persistence, cross-tool data flow, and no rate limits.
 
 **Soft progression:** All tools always accessible. Stage bar on dashboard shows progress and recommended next steps. No hard gating.
 
@@ -43,7 +43,7 @@ SignalIQ → AssetIQ → JournoCollabIQ → PressIQ → CoverageIQ
 ## What's built (as of June 2026)
 
 ### Auth + DB (Phase 1 ✅)
-- Clerk auth protecting `/emostool/*`
+- Clerk auth protecting `/emos-platform/*`
 - Supabase with full schema, RLS, `get_current_org_id()` with Clerk sub fallback
 - SIA org + Irfan's user seeded
 - `SUPABASE_SERVICE_ROLE_KEY` env var required in Vercel for server-side writes
@@ -51,12 +51,12 @@ SignalIQ → AssetIQ → JournoCollabIQ → PressIQ → CoverageIQ
 ### Platform tools (Phases 2–8 ✅)
 Pipeline order: SignalIQ → AssetIQ → JournoCollabIQ → PressIQ → CoverageIQ
 
-- `/emostool/dashboard` — unified pipeline view: one card per tool in order, live data counts, "you are here" banner
-- `/emostool/dashboard/signaliq` — full scan, startup context re-ranking, "Save to EMOS →", "Build asset →" → AssetIQ
-- `/emostool/dashboard/assetiq` — linkable asset tracker: create from signal, type/status/keyword, "Find journalists →" → JournoCollabIQ; AI-assisted brief drafting via `asset-brief` API
-- `/emostool/dashboard/journocollabiq` — journalist CRM: table with DR/pitches/placements, add/edit/delete, "Score a pitch →" → PressIQ (passes assetTitle/assetType/assetIdea)
-- `/emostool/dashboard/pressiq` — full scorer, reads ?beat= + ?assetTitle/Type/Idea from URL, asset context banner, "Track this pitch →" → CoverageIQ (passes ?pitch= query)
-- `/emostool/dashboard/coverageiq` — full pipeline (pitches, contacts, coverage log, PESO, alerts); PipelineNav at bottom; auto-opens New Pitch modal with prefilled subject when arriving from PressIQ
+- `/emos-platform/dashboard` — unified pipeline view: one card per tool in order, live data counts, "you are here" banner
+- `/emos-platform/dashboard/signaliq` — full scan, startup context re-ranking, "Save to EMOS →", "Build asset →" → AssetIQ
+- `/emos-platform/dashboard/assetiq` — linkable asset tracker: create from signal, type/status/keyword, "Find journalists →" → JournoCollabIQ; AI-assisted brief drafting via `asset-brief` API
+- `/emos-platform/dashboard/journocollabiq` — journalist CRM: table with DR/pitches/placements, add/edit/delete, "Score a pitch →" → PressIQ (passes assetTitle/assetType/assetIdea)
+- `/emos-platform/dashboard/pressiq` — full scorer, reads ?beat= + ?assetTitle/Type/Idea from URL, asset context banner, "Track this pitch →" → CoverageIQ (passes ?pitch= query)
+- `/emos-platform/dashboard/coverageiq` — full pipeline (pitches, contacts, coverage log, PESO, alerts); PipelineNav at bottom; auto-opens New Pitch modal with prefilled subject when arriving from PressIQ
 - All tools have PipelineNav footer showing position + "Next step" CTA with full context handoff
 
 ### Cross-tool context handoffs (Phase 7 ✅)
@@ -73,9 +73,9 @@ Pipeline order: SignalIQ → AssetIQ → JournoCollabIQ → PressIQ → Coverage
 - **Testing:** trigger manually from GitHub Actions → workflow_dispatch, or hit the endpoint directly with `Authorization: Bearer <CRON_SECRET>`
 
 ### Server actions
-- `src/app/emostool/actions/coverageiq.ts` — createPitch, updatePitchStage, createJournalist, updateJournalist, deleteJournalist, getAlerts, updateAlertStatus
-- `src/app/emostool/actions/signaliq.ts` — saveSignalFromOpportunity, saveSignalFromScan, getSignals, updateSignalStatus
-- `src/app/emostool/actions/stage.ts` — recordStageEvent, getOrgStage (async functions only — no object exports)
+- `src/app/emos-platform/actions/coverageiq.ts` — createPitch, updatePitchStage, createJournalist, updateJournalist, deleteJournalist, getAlerts, updateAlertStatus
+- `src/app/emos-platform/actions/signaliq.ts` — saveSignalFromOpportunity, saveSignalFromScan, getSignals, updateSignalStatus
+- `src/app/emos-platform/actions/stage.ts` — recordStageEvent, getOrgStage (async functions only — no object exports)
 - `src/lib/emos-stage-config.ts` — STAGE_META, STAGE_ORDER, EmosStage type (plain file, safe to import anywhere)
 
 ### Authenticated API routes (platform-only, no rate limit)
