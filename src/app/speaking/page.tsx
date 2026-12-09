@@ -551,7 +551,17 @@ const WatchTheWork = () => {
                   style={{ position: "relative", width: "100%", height: "100%", padding: 0, border: 0, background: "#000", cursor: "pointer", display: "block" }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: 0.85 }} />
+                  <img
+                    key={v.id}
+                    src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                    // HD thumbnail first; YouTube serves a 120px grey placeholder
+                    // (or a 404) when a video has no maxres, so fall back to hq.
+                    onLoad={e => { const img = e.currentTarget; if (img.naturalWidth <= 120 && !img.src.includes("hqdefault")) img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; }}
+                    onError={e => { const img = e.currentTarget; if (!img.src.includes("hqdefault")) img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: 0.85 }}
+                  />
                   <span aria-hidden style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: 76, height: 54, background: YEL, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 24px rgba(0,0,0,.4)" }}>
                     <span style={{ width: 0, height: 0, marginLeft: 4, borderLeft: `20px solid ${INK}`, borderTop: "12px solid transparent", borderBottom: "12px solid transparent" }} />
                   </span>
