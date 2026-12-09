@@ -348,7 +348,7 @@ const Hero = () => (
 
         {/* Left: count */}
         <div className="res-hero-left">
-          <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(52px, 7vw, 84px)", lineHeight: 0.85, letterSpacing: "-0.04em", color: INK }}>
+          <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(40px, 4.4vw, 56px)", lineHeight: 0.85, letterSpacing: "-0.04em", color: INK, whiteSpace: "nowrap" }}>
             2013
           </div>
           <div style={{ marginTop: 10, fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: INK55, lineHeight: 1.6 }}>
