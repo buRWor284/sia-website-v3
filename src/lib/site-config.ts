@@ -12,7 +12,14 @@ export const SITE = {
     seatsOpen: 2,
     service: "Fractional CMO",
   },
+  speaking: {
+    /** Year the /speaking page says bookings are open for */
+    bookingYear: 2027,
+  },
 } as const;
+
+/** "2027 bookings open" — /speaking hero and booking copy */
+export const speakingBookingLabel = `${SITE.speaking.bookingYear} bookings open`;
 
 /** "Open for projects, Q4 2026" */
 export const availabilityLabel =

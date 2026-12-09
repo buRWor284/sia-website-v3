@@ -28,6 +28,7 @@ import {
   YEL,
 } from "@/lib/tokens";
 import { CLIENTS_PRE, CLIENTS_TIER1 } from "@/data/clients";
+import { SITE, speakingBookingLabel } from "@/lib/site-config";
 import { ScrollButtons } from "@/components/ScrollButtons";
 import { LazyCalInline } from "@/components/LazyCalInline";
 
@@ -360,7 +361,7 @@ const Hero = () => (
         <div className="res-hero-center">
           <div aria-hidden className="ghost-word" data-ghost="SPEAKING" style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(56px, 10vw, 128px)", letterSpacing: "-0.04em", color: "rgba(26,20,16,.042)", whiteSpace: "nowrap", pointerEvents: "none", userSelect: "none" }} />
           <SCaps size={10} ls="0.24em" color={INK55}>
-            International speaker &amp; trainer &nbsp;·&nbsp; Keynotes &nbsp;·&nbsp; Workshops &nbsp;·&nbsp; 2026 bookings open
+            International speaker &amp; trainer &nbsp;·&nbsp; Keynotes &nbsp;·&nbsp; Workshops &nbsp;·&nbsp; {speakingBookingLabel}
           </SCaps>
           <h1 style={{ marginTop: 12, fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px, 3.8vw, 52px)", lineHeight: 1.02, letterSpacing: "-0.028em", color: INK }}>
             Talks that move<br />
@@ -369,6 +370,10 @@ const Hero = () => (
           <p style={{ marginTop: 12, fontFamily: SERIF, fontStyle: "italic", fontSize: 16, lineHeight: 1.5, color: INK70, maxWidth: 480 }}>
             Business-savvy, case-study-led, with the receipts. Available in person and virtually worldwide.
           </p>
+          <div style={{ marginTop: 18, display: "flex", gap: 10, flexWrap: "wrap", position: "relative" }}>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" style={{ padding: "12px 20px", background: INK, color: PAPER, textDecoration: "none", fontFamily: GROT, fontWeight: 800, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase" }}>Inquire about booking →</a>
+            <a href="/press-kit/assets/Syed-Irfan-Ajmal-Speaker-One-Sheet-Oct-2026.pdf" target="_blank" rel="noopener noreferrer" style={{ padding: "12px 20px", background: YEL, color: INK, textDecoration: "none", fontFamily: GROT, fontWeight: 800, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", border: `1px solid ${INK}` }}>Speaker one-sheet ↓</a>
+          </div>
         </div>
 
         {/* Right: topic index */}
@@ -386,6 +391,36 @@ const Hero = () => (
         </div>
 
       </div>
+    </div>
+  </section>
+);
+
+// ─── Next on stage ────────────────────────────────────────────────────────────
+// ★ LEAP 2027 confirmed by Irfan 2026-12-09 (April 2027, session TBA).
+// Seamless Saudi slot confirmed by Irfan 2026-11-28 (November 2027).
+// Move each row into STAGES once the event has happened.
+
+type Upcoming = { when: string; evt: string; city: string; note: string };
+const UPCOMING: ReadonlyArray<Upcoming> = [
+  { when: "Apr 2027", evt: "LEAP 2027",      city: "Riyadh, Saudi Arabia", note: "Confirmed speaker · session to be announced" },
+  { when: "Nov 2027", evt: "Seamless Saudi", city: "Riyadh, Saudi Arabia", note: "Confirmed speaker" },
+];
+
+const NextOnStage = () => (
+  <section className="sx" style={{ background: PAPER, paddingTop: 28, paddingBottom: 8 }}>
+    <div style={{ background: INK, border: `1px solid ${INK}`, display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
+      <div style={{ padding: "16px 22px", display: "flex", alignItems: "center", borderRight: "1px solid rgba(250,250,250,.18)" }}>
+        <span style={{ fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: INK, background: YEL, padding: "5px 9px" }}>
+          Next on stage
+        </span>
+      </div>
+      {UPCOMING.map((u, i) => (
+        <div key={u.evt} style={{ flex: "1 1 260px", padding: "14px 22px", borderLeft: i ? "1px solid rgba(250,250,250,.18)" : "none" }}>
+          <div style={{ fontFamily: GROT, fontWeight: 700, fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: YEL }}>{u.when} · {u.city}</div>
+          <div style={{ marginTop: 4, fontFamily: SERIF, fontWeight: 700, fontSize: 22, lineHeight: 1.15, letterSpacing: "-0.01em", color: PAPER }}>{u.evt}</div>
+          <div style={{ marginTop: 3, fontFamily: SERIF, fontStyle: "italic", fontSize: 14, color: "rgba(250,250,250,.65)" }}>{u.note}</div>
+        </div>
+      ))}
     </div>
   </section>
 );
@@ -410,7 +445,7 @@ const SpeakingLead = () => (
           </p>
           <p style={{ marginTop: "0.6em", fontStyle: "italic", color: INK70 }}>
             Case-study-led, with the receipts. In person across Asia, MENA, Europe and
-            North America; virtually worldwide. Booking open Q3 to Q4 2026.
+            North America; virtually worldwide. Booking open for {SITE.speaking.bookingYear}.
           </p>
         </div>
 
@@ -895,7 +930,7 @@ const ClientStripSpeaking = () => {
         ))}
       </div>
       <p style={{ margin: "14px auto 0", textAlign: "center", maxWidth: 760, fontFamily: "inherit", fontStyle: "italic", fontSize: 16, color: INK70, lineHeight: 1.5 }}>
-        Booking a speaker is a low-stakes way to evaluate whether the bureau&rsquo;s approach fits your company.
+        Booking a speaker is a low-stakes way to evaluate whether my approach fits your company.
       </p>
     </section>
   );
@@ -1357,6 +1392,7 @@ export default function SpeakingPage() {
       />
       <main>
       <Hero />
+      <NextOnStage />
       <FeaturedTravelSession />
       <FeaturedSession />
       <WatchTheWork />
