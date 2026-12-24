@@ -267,8 +267,8 @@
 .dsg-dial-name { font-family: var(--font-grot); font-weight: 600; font-size: 13.5px; fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper); stroke-width: 4px; stroke-linejoin: round; }
 .dsg-dial-name.on, .dsg-dial-dot:hover .dsg-dial-name { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .dsg-dial-sel { fill: none; stroke: var(--color-ink); stroke-width: 1.5; }
-.dsg-dial-sweep { animation: dsg-sweep 12s linear infinite; }
-.dsg-dial-ping { fill: none; stroke: var(--color-yellow); stroke-width: 3; opacity: 0; animation: dsg-ping 12s ease-out infinite; }
+.dsg-dial-sweep { animation: dsg-sweep 6s linear infinite; }
+.dsg-dial-ping { fill: none; stroke: var(--color-yellow); stroke-width: 3; opacity: 0; animation: dsg-ping 6s ease-out infinite; }
 .dsg-dial.paused .dsg-dial-sweep, .dsg-dial.paused .dsg-dial-ping { animation-play-state: paused; }
 @keyframes dsg-sweep { to { transform: rotate(360deg); } }
 @keyframes dsg-ping { 0% { opacity: 0.95; transform: scale(1); } 14% { opacity: 0; transform: scale(2.3); } 100% { opacity: 0; transform: scale(2.3); } }

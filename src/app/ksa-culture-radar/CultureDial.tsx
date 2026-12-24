@@ -15,7 +15,7 @@ const R = 200;
 const CX = 320;
 const CY = 226;
 const EDGE = 12; // a 12x lead sits on the rim
-const SWEEP_S = 12;
+const SWEEP_S = 6;
 const RINGS = [2, 5, 10];
 
 /** Degrees from the horizontal, chosen so that no two labels collide. */

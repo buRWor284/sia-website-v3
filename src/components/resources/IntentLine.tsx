@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { GROT, INK, PAPER, SERIF, YEL } from "@/lib/tokens";
 
-const CHANGE_EVERY_MS = 4000;
+const CHANGE_EVERY_MS = 2000;
 
 const INTENTS: { text: string; name: string; href: string }[] = [
   { text: "find a story before the press does", name: "SignalIQ", href: "/tools/signaliq" },
