@@ -20,14 +20,13 @@ import "./residency.css";
 // Carries a price floor and typical range (from $10,000, typically $10K to
 // $30K; Irfan, 24 Oct 2026, same figures as the /emoshq hub) but no fixed
 // duration, location or guarantee: those are set per company after one call.
-// Hidden (noindex, not in nav or sitemap.ts), same convention as
-// /decoding-saudi. emoshq.com/residency redirects here (next.config.ts).
+// Public since 24 Dec 2026 (Irfan): indexed and listed in sitemap.ts. It was
+// hidden (noindex) before that. emoshq.com/residency redirects here (next.config.ts).
 export const metadata: Metadata = {
   title: "EMOS Residency · Earned Media, Built From Inside Your Company",
   description:
     "Syed Irfan Ajmal joins your team for a set period, runs EMOS on your real stories and journalists, and hands over an earned media system your team keeps.",
   alternates: { canonical: "/emos-residency" },
-  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     siteName: "Syed Irfan Ajmal",
@@ -284,7 +283,7 @@ export default function EmosResidencyPage() {
               <h2 className="res-h3" style={{ fontSize: 30, marginTop: 0 }}>Someone who has been on both sides of the journalist&apos;s inbox.</h2>
               <p className="res-quote">EMOS is what I learned sending pitches as an agency operator and reading them as a columnist. The Residency is me running it inside your company until your team can run it without me.</p>
               <p className="res-p">
-                22 years in business, tech and marketing, the last 13 running{" "}
+                22+ years in business, tech and marketing, the last 13 running{" "}
                 <a href="https://www.dmr.agency/" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>DMR.agency</a>.
                 Before that I co-founded an award-winning geo-spatial startup and ran marketing at two self-funded, profitable ventures.
               </p>

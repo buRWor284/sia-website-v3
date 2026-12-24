@@ -11,6 +11,7 @@
  */
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { PAPER, PAPER2, INK, INK55, INK35, INK15, YEL, SERIF, GROT, MONO } from "@/lib/tokens";
 import { ToolHeader } from "@/components/tools/ToolHeader";
 import { ToolPipelineFooter } from "@/components/tools/ToolPipelineFooter";
@@ -172,6 +173,11 @@ export default function CoverageIQ() {
         subtitle="Pitch Tracking CRM · EMOS Tool Suite"
         rightContent={
           <>
+            {/* Same back link as the other tools. Desktop only (.ciq-hd-home):
+                there is no room for it below 1100px, where the SIA mark still links home. */}
+            <Link className="ciq-hd-home" href="/" style={{ fontFamily: MONO, fontSize: 8, fontWeight: 700, letterSpacing: ".16em", textTransform: "uppercase", color: "rgba(241,235,222,.85)", textDecoration: "none", whiteSpace: "nowrap" }}>
+              ← Main Site
+            </Link>
             <a className="ciq-hd-opt" href="/tools/coverageiq/how-it-works" target="_blank" rel="noopener noreferrer" style={{ fontFamily: GROT, fontWeight: 800, fontSize: 9, letterSpacing: ".14em", textTransform: "uppercase", color: YEL, textDecoration: "none", whiteSpace: "nowrap" }}>
               How it works →
             </a>
