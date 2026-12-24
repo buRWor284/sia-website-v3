@@ -39,7 +39,7 @@ const FAQ = [
   },
   {
     q: "What happens if I don't land a placement?",
-    a: "You get extra live sessions at no extra cost. The targets are 1 placement within 60 days on Foundation and 2 within 90 days on Accelerate. Placements are targets, not guarantees, because editors make the final call. Your side is attending the sessions and sending the pitches: 15 on Foundation, 30 on Accelerate. Full terms are in The Promise above.",
+    a: "You get up to 2 extra live sessions on Foundation, or 4 on Accelerate, at no extra cost. The targets are 1 placement within 60 days on Foundation and 2 within 90 days on Accelerate. Placements are targets, not guarantees, because editors make the final call. Your side is attending the sessions and sending the pitches: 15 on Foundation, 30 on Accelerate. Full terms are in The Promise above.",
   },
   {
     q: "What are the EMOS tools? And do I really get them free?",

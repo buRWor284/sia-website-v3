@@ -39,7 +39,7 @@ const sections: { heading: string; body: React.ReactNode }[] = [
           <li style={{ marginTop: 8 }}><strong>Accelerate ($3,500):</strong> 2 verified media placements within 90 days of cohort end.</li>
         </ul>
         <p style={{ marginTop: 14 }}>
-          If you do your part and the target is missed, you get extra live online sessions at no extra cost. We agree the number and the dates with you, based on what your outreach needs.
+          If you do your part and the target is missed, you get extra live online sessions at no extra cost: up to 2 on Foundation, or up to 4 on Accelerate. We agree the dates with you.
         </p>
         <p style={{ marginTop: 14 }}>To qualify, you must:</p>
         <ul style={{ paddingLeft: 20, lineHeight: 1.8, marginTop: 12 }}>
@@ -147,7 +147,7 @@ export default function RefundPolicyPage() {
       <section className="sx" style={{ background: INK, paddingTop: 40, paddingBottom: 40 }}>
         <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
           <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(17px, 2.2vw, 22px)", color: PAPER, lineHeight: 1.5 }}>
-            🛡 <strong style={{ color: YEL }}>Did the work and no placement in time?</strong> You get extra live sessions, free.
+            🛡 <strong style={{ color: YEL }}>Did the work and no placement in time?</strong> You get up to 4 extra live sessions, free.
             <br />
             <span style={{ fontWeight: 400, fontSize: "0.85em", color: "rgba(250,250,250,0.75)" }}>EMOS Academy. See how to qualify below.</span>
           </p>

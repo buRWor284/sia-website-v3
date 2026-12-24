@@ -391,7 +391,7 @@ const EMOSReveal = ({ st, set }: { st: CalcState; set: (p: Partial<CalcState>) =
           }}>
             <span style={{ fontFamily: GROT, fontSize: 14 }}>🛡</span>
             <span style={{ fontFamily: SERIF, fontSize: 14, color: INK }}>
-              <strong>Do the work and no placement in time?</strong> Extra live sessions, free.
+              <strong>Do the work and no placement in time?</strong> Up to 4 extra live sessions, free.
             </span>
           </div>
         </div>

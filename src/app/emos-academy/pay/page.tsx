@@ -403,8 +403,8 @@ export default function EmosPayPage() {
               >
                 <strong>Extra sessions if you need them.</strong> Targets: 1 verified
                 placement in 60 days on Foundation, 2 in 90 days on Accelerate. If
-                you do the work and miss the target, you get extra live sessions at
-                no extra cost.
+                you do the work and miss the target, you get up to 2 extra
+                live sessions on Foundation, or 4 on Accelerate, at no extra cost.
               </p>
             </div>
 

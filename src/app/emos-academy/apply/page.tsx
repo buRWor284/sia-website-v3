@@ -196,7 +196,7 @@ export default function EmosApplyPage() {
                     {
                       icon: "🛡️",
                       title: "Extra sessions if you need them",
-                      body: "The target is 1 verified placement in 60 days on Foundation, 2 in 90 days on Accelerate. If you do the work and miss it, you get extra live sessions at no extra cost.",
+                      body: "The target is 1 verified placement in 60 days on Foundation, 2 in 90 days on Accelerate. If you do the work and miss it, you get up to 2 extra live sessions on Foundation, or 4 on Accelerate, at no extra cost.",
                     },
                   ].map((item) => (
                     <div

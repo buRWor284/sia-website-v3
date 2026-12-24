@@ -500,7 +500,7 @@ export default function EmosHubPage() {
                         Cancel any time
                       </div>
                       <div style={{ padding: "14px 18px", borderLeft: "1px solid rgba(26,20,16,.15)", background: "#e8e0cc" }}>
-                        Extra live sessions, free
+                        Up to 4 extra live sessions, free
                       </div>
                       <div style={{ padding: "14px 18px", borderLeft: "1px solid rgba(26,20,16,.15)" }}>
                         Agreed per company

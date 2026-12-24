@@ -750,12 +750,264 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* ══ § 01 KITS / FREE RESOURCES ══ */}
+      {/* ══ § 01 SPEAKING ══ */}
+      <section className="speaking">
+        <div className="sec-idx sec-idx--dark">
+          <span className="sec-idx__n">§ 01</span>
+          <div className="sec-idx__rule"></div>
+          <span className="sec-idx__label">SPEAKING &amp; TRAINING</span>
+        </div>
+        <div className="speaking-grid">
+          <div>
+            <h2 className="section-h2" style={{color:'var(--BG)',fontSize:'72px',marginBottom:0}}>
+              Stages across<br/>various countries.
+            </h2>
+            <div className="speaking-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/speaking/mps2016.jpg" alt="Syed Irfan Ajmal speaking at MPS2016 Dubai" width={1200} height={390} loading="lazy" decoding="async" />
+              <div className="speaking-photo__caption">MPS2016 · DUBAI, UAE</div>
+            </div>
+            <p className="speaking__sub">Keynotes for diverse audiences in Malaysia, Indonesia, the UAE, and Pakistan. Webinars for American and British listeners. Guest spots on US podcasts.</p>
+            <a href="/speaking/ai-visibility" style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6, marginBottom: 20, textDecoration: "none" }}>
+              <span style={{ fontFamily: "var(--sans)", fontWeight: 800, fontSize: 9, letterSpacing: ".14em", textTransform: "uppercase", background: "var(--Y)", color: "var(--INK)", padding: "3px 7px", flexShrink: 0 }}>New</span>
+              <span style={{ fontFamily: "var(--sans)", fontWeight: 700, fontSize: 13, letterSpacing: ".01em", color: "var(--BG)" }}>AI Visibility Through Earned Media: my flagship session →</span>
+            </a>
+            <a href="/speaking" className="speaking__cta">Speaker sheet &amp; topics <span className="mono-arrow">→</span></a>
+          </div>
+          <div>
+            <div className="stage-row">
+              <div className="stage__n">01</div><div className="stage__city">LEAP 2027</div>
+              <div className="stage__ctry">Saudi Arabia</div>
+              <div className="stage__tag">NEXT · APR 2027 · CONFIRMED SPEAKER</div>
+            </div>
+            <div className="stage-row">
+              <div className="stage__n">02</div><div className="stage__city">SEAMLESS SAUDI</div>
+              <div className="stage__ctry">Saudi Arabia</div>
+              <div className="stage__tag">NEXT · NOV 2027 · CONFIRMED SPEAKER</div>
+            </div>
+            <div className="stage-row">
+              <div className="stage__n">03</div><div className="stage__city">DUBAI ATM</div>
+              <div className="stage__ctry">UAE</div>
+              <div className="stage__tag">ARABIAN TRAVEL MARKET · PANEL · ~500 AUDIENCE</div>
+            </div>
+            <div className="stage-row">
+              <div className="stage__n">04</div><div className="stage__city">KUALA LUMPUR</div>
+              <div className="stage__ctry">Malaysia</div>
+              <div className="stage__tag">WEBINARS · WORKSHOPS</div>
+            </div>
+            <div className="stage-row">
+              <div className="stage__n">05</div><div className="stage__city">BALI</div>
+              <div className="stage__ctry">Indonesia</div>
+              <div className="stage__tag">DMSS · ~200 AUDIENCE</div>
+            </div>
+            <div className="stage-row">
+              <div className="stage__n">06</div><div className="stage__city">PESHAWAR</div>
+              <div className="stage__ctry">Pakistan</div>
+              <div className="stage__tag">G-DAY X · DURSHAL</div>
+            </div>
+            <div className="stage-row">
+              <div className="stage__n">07</div><div className="stage__city">DUBAI</div>
+              <div className="stage__ctry">UAE</div>
+              <div className="stage__tag">Astrolabs · IN5 · MPS2016</div>
+            </div>
+            <div className="stage-row">
+              <div className="stage__n">08</div><div className="stage__city">WEBINARS</div>
+              <div className="stage__ctry">US / UK</div>
+              <div className="stage__tag">12+ SESSIONS</div>
+            </div>
+            <div className="stage-row">
+              <div className="stage__n">09</div><div className="stage__city">US PODCASTS</div>
+              <div className="stage__ctry">Remote</div>
+              <div className="stage__tag">GUEST SPOTS</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ § 02 TESTIMONIALS ══ */}
+      <section className="testimonials">
+        <div className="sec-idx">
+          <span className="sec-idx__n">§ 02</span>
+          <div className="sec-idx__rule"></div>
+          <span className="sec-idx__label">CLIENT WORDS</span>
+        </div>
+        <div className="testi-header">
+          <h2 className="section-h2" style={{margin:0}}>What clients say.</h2>
+          <a href="/clients" className="testi-all">06 / 24 SHOWN &nbsp;·&nbsp; ALL TESTIMONIALS →</a>
+        </div>
+
+        {/* № 01 — Brie Moreau */}
+        <div className="testi-row">
+          <div>
+            <div className="testi__num">№ 01</div>
+            <div className="testi__badge">DMSS.IO BALI · WORKSHOP</div>
+          </div>
+          <blockquote className="testi__quote">
+            <span className="q">"</span>Syed spoke at our conference and gave me a private consultation on media exposure. An excellent public speaker with highly actionable advice. Comes highly recommended.<span className="q">"</span>
+          </blockquote>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/testimonials/brie-moreau.jpg" alt="Brie Moreau" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
+            <div className="testi__name">Brie Moreau</div>
+            <div className="testi__role">Co-founder, DMSS.io Conference · Bali</div>
+          </div>
+        </div>
+
+        {/* № 02 — Brett Helling */}
+        <div className="testi-row">
+          <div>
+            <div className="testi__num">№ 02</div>
+            <div className="testi__badge">OUTREACH · LINK EARNING</div>
+          </div>
+          <blockquote className="testi__quote">
+            <span className="q">"</span>Their expertise at doing customized outreach and earning quality whitehat backlinks day in and day out was critical to our phenomenal success and growth.<span className="q">"</span>
+          </blockquote>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/testimonials/brett-helling.jpeg" alt="Brett Helling" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
+            <div className="testi__name">Brett Helling</div>
+            <div className="testi__role">CEO, Ridester.com / TrendlineSEO · USA</div>
+          </div>
+        </div>
+
+        {/* № 03 — Azzam Sheikh */}
+        <div className="testi-row">
+          <div>
+            <div className="testi__num">№ 03</div>
+            <div className="testi__badge">160K/mo · #4 GOOGLE</div>
+          </div>
+          <blockquote className="testi__quote">
+            <span className="q">"</span>Ranked a keyword to #4 on Google that gets over 160,000 searches a month. Commercial intent. Can&apos;t thank Irfan and the team enough.<span className="q">"</span>
+          </blockquote>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/testimonials/azzam-sheikh.jpeg" alt="Azzam Sheikh" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
+            <div className="testi__name">Azzam Sheikh</div>
+            <div className="testi__role">National Tyres &amp; Autocare · UK</div>
+          </div>
+        </div>
+
+        {/* № 04 — Imani Lea Brown */}
+        <div className="testi-row">
+          <div>
+            <div className="testi__num">№ 04</div>
+            <div className="testi__badge">+120% ORGANIC TRAFFIC</div>
+          </div>
+          <blockquote className="testi__quote">
+            <span className="q">"</span>120% increase in organic traffic. Our Public Database clicks jumped 515% and impressions from 30K to 198K — resulting in six times more average daily signups.<span className="q">"</span>
+          </blockquote>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/testimonials/imani-lea-brown.jpg" alt="Imani Lea Brown" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
+            <div className="testi__name">Imani Lea Brown</div>
+            <div className="testi__role">Centriq (raised $11M) · USA</div>
+          </div>
+        </div>
+
+        {/* № 05 — Reem El Shafaki */}
+        <div className="testi-row">
+          <div>
+            <div className="testi__num">№ 05</div>
+            <div className="testi__badge">140% TRAFFIC · 3 MONTHS</div>
+          </div>
+          <blockquote className="testi__quote">
+            <span className="q">"</span>Traffic increased 140% in 3 months — against a goal of 25% in 9 months. Page views up 102%. Impressions up 65%. They simply overdelivered.<span className="q">"</span>
+          </blockquote>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/testimonials/reem-el-shafaki.jpg" alt="Reem El Shafaki" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
+            <div className="testi__name">Reem El Shafaki</div>
+            <div className="testi__role">DinarStandard · UAE</div>
+          </div>
+        </div>
+
+        {/* № 06 — Chuck Wang */}
+        <div className="testi-row">
+          <div>
+            <div className="testi__num">№ 06</div>
+            <div className="testi__badge">PODCAST GUEST</div>
+          </div>
+          <blockquote className="testi__quote">
+            <span className="q">"</span>Being a great speaker takes art and science, experience, and personal clarity. Irfan delivers on all of it and it is hard not to like the guy.<span className="q">"</span>
+          </blockquote>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/testimonials/chuck-wang.jpg" alt="Chuck Wang" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
+            <div className="testi__name">Chuck Wang</div>
+            <div className="testi__role">The MVP Marketing Podcast · USA</div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ § 03 CASE STUDIES ══ */}
+      <section className="casework">
+        <div className="sec-idx sec-idx--dark">
+          <span className="sec-idx__n">§ 03</span>
+          <div className="sec-idx__rule"></div>
+          <span className="sec-idx__label">SELECTED CASEWORK</span>
+        </div>
+        <h2 className="section-h2">Selected casework.<br/><em>Proof you can check.</em></h2>
+        <div className="cases-grid">
+          <div className="case-card">
+            <div className="case-card__tag">DIGITAL PR · LINKS</div>
+            <div className="case-card__metric">29K<span className="case-card__metric-mo">&thinsp;/mo</span></div>
+            <div className="case-card__client">PHYSICIANS THRIVE · USA</div>
+            <div className="case-card__result">734 to 29,000+ monthly organic visitors, 2020 to 2024</div>
+            <p className="case-card__body">Earned 500+ editorial links for a financial advisory firm for doctors, through journalist requests and targeted outreach. Coverage included MSN, AOL and Business Insider.</p>
+            <a href="https://dmr.agency/case-studies/physicians-thrive" target="_blank" rel="noopener noreferrer" className="case-card__link">Full case study ↗</a>
+          </div>
+          <div className="case-card">
+            <div className="case-card__tag">SEO · DIGITAL PR</div>
+            <div className="case-card__metric">6×</div>
+            <div className="case-card__client">CENTRIQ · USA</div>
+            <div className="case-card__result">Six times more average daily signups</div>
+            <p className="case-card__body">Combined content and digital PR for a home management app. Clicks to its public database rose from 1,260 to 7,760 a month. The company later raised $11M.</p>
+            <a href="https://www.dmr.agency/case-studies/centriq-digital-pr-growth/" target="_blank" rel="noopener noreferrer" className="case-card__link">Full case study ↗</a>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ CTA TICKER ══ */}
+      <CTATicker />
+
+      {/* ══ § 04 SERVICES ══ */}
+      <section className="services">
+        <div className="sec-idx">
+          <span className="sec-idx__n">§ 04</span>
+          <div className="sec-idx__rule"></div>
+          <span className="sec-idx__label">WHAT I DO</span>
+
+        </div>
+        <h2 className="section-h2">Three ways to work,<br/>plainly stated.</h2>
+        <div className="services-grid">
+          <div className="service-card">
+            <div className="service-card__num">01</div>
+            <h3 className="service-card__title">EMOS HQ</h3>
+            <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Run it yourself on the Platform, learn it in the Academy, or have it built inside your company with a Residency.</p>
+            <a href="/emoshq" className="service-card__cta">Tour EMOS HQ →</a>
+          </div>
+          <div className="service-card">
+            <div className="service-card__num">02</div>
+            <h3 className="service-card__title">Fractional CMO</h3>
+            <p className="service-card__body">For founders without a marketing leader. Weekly cadence, full strategy ownership, agency-level execution through DMR. You get a senior brain without the full-time price tag.</p>
+            <a href="/fractional-cmo" className="service-card__cta">Inquire →</a>
+          </div>
+          <div className="service-card">
+            <div className="service-card__num">03</div>
+            <h3 className="service-card__title">Done-For-You Agency</h3>
+            <p className="service-card__body">For GEO, SEO-PR, and content marketing projects handled end-to-end. Strategy, execution, reporting — all done by the team at DMR.agency.</p>
+            <a href="https://dmr.agency" target="_blank" rel="noopener noreferrer" className="service-card__cta">Visit DMR.agency ↗</a>
+          </div>
+        </div>
+        <div className="spacer-100"></div>
+      </section>
+
+      {/* ══ § 05 KITS / FREE RESOURCES ══ */}
       <RadarCallout />
 
       <section className="kits">
         <div className="sec-idx">
-          <span className="sec-idx__n">§ 01</span>
+          <span className="sec-idx__n">§ 05</span>
           <div className="sec-idx__rule"></div>
           <span className="sec-idx__label">FREE RESOURCES</span>
         </div>
@@ -787,248 +1039,6 @@ export default function HomePage() {
             </div>
           </Reveal>
         </div>
-      </section>
-
-      {/* ══ § 02 TESTIMONIALS ══ */}
-      <section className="testimonials">
-        <div className="sec-idx">
-          <span className="sec-idx__n">§ 02</span>
-          <div className="sec-idx__rule"></div>
-          <span className="sec-idx__label">CLIENT WORDS</span>
-        </div>
-        <div className="testi-header">
-          <h2 className="section-h2" style={{margin:0}}>What clients say.</h2>
-          <a href="/clients" className="testi-all">06 / 24 SHOWN &nbsp;·&nbsp; ALL TESTIMONIALS →</a>
-        </div>
-
-        {/* № 01 — Brett Helling */}
-        <div className="testi-row">
-          <div>
-            <div className="testi__num">№ 01</div>
-            <div className="testi__badge">0 → 1.5M MONTHLY UVs</div>
-          </div>
-          <blockquote className="testi__quote">
-            <span className="q">"</span>Their expertise at doing customized outreach and earning quality whitehat backlinks day in and day out was critical to our phenomenal success and growth.<span className="q">"</span>
-          </blockquote>
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/testimonials/brett-helling.jpeg" alt="Brett Helling" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
-            <div className="testi__name">Brett Helling</div>
-            <div className="testi__role">CEO, Ridester.com / TrendlineSEO · USA</div>
-          </div>
-        </div>
-
-        {/* № 02 — Imani Lea Brown */}
-        <div className="testi-row">
-          <div>
-            <div className="testi__num">№ 02</div>
-            <div className="testi__badge">6× DAILY SIGNUPS</div>
-          </div>
-          <blockquote className="testi__quote">
-            <span className="q">"</span>120% increase in organic traffic. Our Public Database clicks jumped 515% and impressions from 30K to 198K — resulting in six times more average daily signups.<span className="q">"</span>
-          </blockquote>
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/testimonials/imani-lea-brown.jpg" alt="Imani Lea Brown" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
-            <div className="testi__name">Imani Lea Brown</div>
-            <div className="testi__role">Centriq (raised $11M) · USA</div>
-          </div>
-        </div>
-
-        {/* № 03 — Azzam Sheikh */}
-        <div className="testi-row">
-          <div>
-            <div className="testi__num">№ 03</div>
-            <div className="testi__badge">160K/mo · #4 GOOGLE</div>
-          </div>
-          <blockquote className="testi__quote">
-            <span className="q">"</span>Ranked a keyword to #4 on Google that gets over 160,000 searches a month. Commercial intent. Can&apos;t thank Irfan and the team enough.<span className="q">"</span>
-          </blockquote>
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/testimonials/azzam-sheikh.jpeg" alt="Azzam Sheikh" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
-            <div className="testi__name">Azzam Sheikh</div>
-            <div className="testi__role">National Tyres &amp; Autocare · UK</div>
-          </div>
-        </div>
-
-        {/* № 04 — Reem El Shafaki */}
-        <div className="testi-row">
-          <div>
-            <div className="testi__num">№ 04</div>
-            <div className="testi__badge">140% TRAFFIC · 3 MONTHS</div>
-          </div>
-          <blockquote className="testi__quote">
-            <span className="q">"</span>Traffic increased 140% in 3 months — against a goal of 25% in 9 months. Page views up 102%. Impressions up 65%. They simply overdelivered.<span className="q">"</span>
-          </blockquote>
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/testimonials/reem-el-shafaki.jpg" alt="Reem El Shafaki" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
-            <div className="testi__name">Reem El Shafaki</div>
-            <div className="testi__role">DinarStandard · UAE</div>
-          </div>
-        </div>
-
-        {/* № 05 — Brie Moreau */}
-        <div className="testi-row">
-          <div>
-            <div className="testi__num">№ 05</div>
-            <div className="testi__badge">DMSS.IO BALI · WORKSHOP</div>
-          </div>
-          <blockquote className="testi__quote">
-            <span className="q">"</span>Syed spoke at our conference and gave me a private consultation on media exposure. An excellent public speaker with highly actionable advice. Comes highly recommended.<span className="q">"</span>
-          </blockquote>
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/testimonials/brie-moreau.jpg" alt="Brie Moreau" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
-            <div className="testi__name">Brie Moreau</div>
-            <div className="testi__role">Co-founder, DMSS.io Conference · Bali</div>
-          </div>
-        </div>
-
-        {/* № 06 — Chuck Wang */}
-        <div className="testi-row">
-          <div>
-            <div className="testi__num">№ 06</div>
-            <div className="testi__badge">PODCAST GUEST</div>
-          </div>
-          <blockquote className="testi__quote">
-            <span className="q">"</span>Being a great speaker takes art and science, experience, and personal clarity. Irfan delivers on all of it and it is hard not to like the guy.<span className="q">"</span>
-          </blockquote>
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/testimonials/chuck-wang.jpg" alt="Chuck Wang" width={44} height={44} loading="lazy" decoding="async" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',marginBottom:12,flexShrink:0}} />
-            <div className="testi__name">Chuck Wang</div>
-            <div className="testi__role">The MVP Marketing Podcast · USA</div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══ § 03 CASE STUDIES ══ */}
-      <section className="casework">
-        <div className="sec-idx sec-idx--dark">
-          <span className="sec-idx__n">§ 03</span>
-          <div className="sec-idx__rule"></div>
-          <span className="sec-idx__label">SELECTED CASEWORK</span>
-        </div>
-        <h2 className="section-h2">Selected casework.<br/><em>Biggest numbers first.</em></h2>
-        <div className="cases-grid">
-          <div className="case-card">
-            <div className="case-card__tag">SEO CONTENT</div>
-            <div className="case-card__metric">1.5M<span className="case-card__metric-mo">&thinsp;/mo</span></div>
-            <div className="case-card__client">RIDESTER · USA</div>
-            <div className="case-card__result">Zero to 1.5M organic visitors in 12 months</div>
-            <p className="case-card__body">Built a content-led SEO strategy from scratch. Took a brand-new domain to 1.5M monthly visitors in under a year through editorial content and strategic link acquisition.</p>
-            <a href="/clients" className="case-card__link">Full case study →</a>
-          </div>
-          <div className="case-card">
-            <div className="case-card__tag">SEO · DIGITAL PR</div>
-            <div className="case-card__metric">$1.2M</div>
-            <div className="case-card__client">NATIONAL TYRES · UK</div>
-            <div className="case-card__result">$160K → $1.2M organic revenue in 12 months</div>
-            <p className="case-card__body">Turned a struggling content program into a revenue machine. Combined editorial SEO with Digital PR to rank high-intent keywords and drive traffic that converts at scale.</p>
-            <a href="/clients" className="case-card__link">Full case study →</a>
-          </div>
-        </div>
-      </section>
-
-      {/* ══ CTA TICKER ══ */}
-      <CTATicker />
-
-      {/* ══ § 03 SPEAKING ══ */}
-      <section className="speaking">
-        <div className="sec-idx sec-idx--dark">
-          <span className="sec-idx__n">§ 04</span>
-          <div className="sec-idx__rule"></div>
-          <span className="sec-idx__label">SPEAKING &amp; TRAINING</span>
-        </div>
-        <div className="speaking-grid">
-          <div>
-            <h2 className="section-h2" style={{color:'var(--BG)',fontSize:'72px',marginBottom:0}}>
-              Stages across<br/>various countries.
-            </h2>
-            <div className="speaking-photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/speaking/mps2016.jpg" alt="Syed Irfan Ajmal speaking at MPS2016 Dubai" width={1200} height={390} loading="lazy" decoding="async" />
-              <div className="speaking-photo__caption">MPS2016 · DUBAI, UAE</div>
-            </div>
-            <p className="speaking__sub">Keynotes for diverse audiences in Malaysia, Indonesia, the UAE, and Pakistan. Webinars for American and British listeners. Guest spots on US podcasts.</p>
-            <a href="/speaking/ai-visibility" style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6, marginBottom: 20, textDecoration: "none" }}>
-              <span style={{ fontFamily: "var(--sans)", fontWeight: 800, fontSize: 9, letterSpacing: ".14em", textTransform: "uppercase", background: "var(--Y)", color: "var(--INK)", padding: "3px 7px", flexShrink: 0 }}>New</span>
-              <span style={{ fontFamily: "var(--sans)", fontWeight: 700, fontSize: 13, letterSpacing: ".01em", color: "var(--BG)" }}>AI Visibility Through Earned Media: my flagship session →</span>
-            </a>
-            <a href="/speaking" className="speaking__cta">Speaker sheet &amp; topics <span className="mono-arrow">→</span></a>
-          </div>
-          <div>
-            <div className="stage-row">
-              <div className="stage__n">01</div><div className="stage__city">DUBAI ATM</div>
-              <div className="stage__ctry">UAE</div>
-              <div className="stage__tag">ARABIAN TRAVEL MARKET · PANEL · ~500 AUDIENCE</div>
-            </div>
-            <div className="stage-row">
-              <div className="stage__n">02</div><div className="stage__city">KUALA LUMPUR</div>
-              <div className="stage__ctry">Malaysia</div>
-              <div className="stage__tag">WEBINARS · WORKSHOPS</div>
-            </div>
-            <div className="stage-row">
-              <div className="stage__n">03</div><div className="stage__city">BALI</div>
-              <div className="stage__ctry">Indonesia</div>
-              <div className="stage__tag">DMSS · ~200 AUDIENCE</div>
-            </div>
-            <div className="stage-row">
-              <div className="stage__n">04</div><div className="stage__city">PESHAWAR</div>
-              <div className="stage__ctry">Pakistan</div>
-              <div className="stage__tag">G-DAY X · DURSHAL</div>
-            </div>
-            <div className="stage-row">
-              <div className="stage__n">05</div><div className="stage__city">DUBAI</div>
-              <div className="stage__ctry">UAE</div>
-              <div className="stage__tag">Astrolabs · IN5 · MPS2016</div>
-            </div>
-            <div className="stage-row">
-              <div className="stage__n">06</div><div className="stage__city">WEBINARS</div>
-              <div className="stage__ctry">US / UK</div>
-              <div className="stage__tag">12+ SESSIONS</div>
-            </div>
-            <div className="stage-row">
-              <div className="stage__n">07</div><div className="stage__city">US PODCASTS</div>
-              <div className="stage__ctry">Remote</div>
-              <div className="stage__tag">GUEST SPOTS</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══ § 05 SERVICES ══ */}
-      <section className="services">
-        <div className="sec-idx">
-          <span className="sec-idx__n">§ 05</span>
-          <div className="sec-idx__rule"></div>
-          <span className="sec-idx__label">WHAT I DO</span>
-
-        </div>
-        <h2 className="section-h2">Three ways to work,<br/>plainly stated.</h2>
-        <div className="services-grid">
-          <div className="service-card">
-            <div className="service-card__num">01</div>
-            <h3 className="service-card__title">EMOS HQ</h3>
-            <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Run it yourself on the Platform, learn it in the Academy, or have it built inside your company with a Residency.</p>
-            <a href="/emoshq" className="service-card__cta">Tour EMOS HQ →</a>
-          </div>
-          <div className="service-card">
-            <div className="service-card__num">02</div>
-            <h3 className="service-card__title">Fractional CMO</h3>
-            <p className="service-card__body">For founders without a marketing leader. Weekly cadence, full strategy ownership, agency-level execution through DMR. You get a senior brain without the full-time price tag.</p>
-            <a href="/fractional-cmo" className="service-card__cta">Inquire →</a>
-          </div>
-          <div className="service-card">
-            <div className="service-card__num">03</div>
-            <h3 className="service-card__title">Done-For-You Agency</h3>
-            <p className="service-card__body">For GEO, SEO-PR, and content marketing projects handled end-to-end. Strategy, execution, reporting — all done by the team at DMR.agency.</p>
-            <a href="https://dmr.agency" target="_blank" rel="noopener noreferrer" className="service-card__cta">Visit DMR.agency ↗</a>
-          </div>
-        </div>
-        <div className="spacer-100"></div>
       </section>
 
       {/* ══ § 06 NEWSLETTER ══ */}
