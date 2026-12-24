@@ -211,28 +211,41 @@ const css = `
     border: 2px solid var(--INK);
   }
   .service-card {
-    padding: 36px 32px 32px; border-right: 2px solid var(--INK);
+    border-right: 2px solid var(--INK);
     display: flex; flex-direction: column; min-height: 380px; background: var(--BG);
   }
   .service-card:last-child { border-right: none; }
-  .service-card__num {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--RED); font-weight: 700; letter-spacing: .16em;
+  .service-card__head {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 32px; background: var(--INK);
   }
+  .service-card__num {
+    font-family: var(--sans); font-weight: 900; font-size: 52px;
+    color: var(--Y); line-height: 1; letter-spacing: -.04em;
+  }
+  .service-card__way {
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; text-align: right;
+    background: var(--Y); color: var(--INK); padding: 6px 10px;
+  }
+  .service-card__main { padding: 30px 32px 32px; flex: 1; }
   .service-card__title {
     font-family: var(--sans); font-weight: 900; font-size: 32px;
-    color: var(--INK); line-height: 1.02; letter-spacing: -.02em; margin: 20px 0 0;
+    color: var(--INK); line-height: 1.02; letter-spacing: -.02em; margin: 0;
   }
   .service-card__body {
     font-family: var(--sans); font-size: 16px; color: var(--I70);
-    line-height: 1.55; margin-top: 18px; flex: 1;
+    line-height: 1.55; margin-top: 18px;
   }
   .service-card__cta {
-    margin-top: 28px; font-family: var(--mono); font-size: 12px;
-    font-weight: 700; color: var(--INK); letter-spacing: .10em;
-    text-transform: uppercase; border-bottom: 2px solid var(--INK);
-    padding-bottom: 4px; align-self: flex-start;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 32px; background: var(--Y); color: var(--INK);
+    border-top: 2px solid var(--INK);
+    font-family: var(--sans); font-weight: 800; font-size: 14px;
+    letter-spacing: .08em; text-transform: uppercase;
+    transition: background .15s, color .15s;
   }
+  .service-card__cta:hover { background: var(--INK); color: var(--Y); }
 
   /* ── CASE STUDIES ───────────────────────────────────────── */
   .casework { background: var(--INK); padding: 100px 56px; }
@@ -253,8 +266,17 @@ const css = `
     background: var(--RED); color: #fff;
     font-family: var(--mono); font-size: 10px; font-weight: 700;
     letter-spacing: .14em; text-transform: uppercase;
-    align-self: flex-start; margin-bottom: 28px;
+    align-self: flex-start;
   }
+  .case-card__top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; margin-bottom: 28px; min-height: 60px;
+  }
+  .case-card__logo {
+    display: block; height: 60px; width: 60px; flex-shrink: 0;
+    object-fit: contain;
+  }
+  .case-card__logo--wide { width: 175px; }
   .case-card__metric {
     font-family: var(--sans); font-weight: 900; font-size: 80px;
     color: var(--Y); line-height: 1; letter-spacing: -.04em;
@@ -365,7 +387,7 @@ const css = `
   .main-talk__cta { font-family: var(--sans); font-weight: 800; font-size: 14px; color: var(--Y); }
   .offer-list { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--I15); }
   .offer-list li { border-bottom: 1px solid var(--I15); }
-  .offer-list a { display: block; padding: 11px 0; font-family: var(--sans); font-size: 15px; line-height: 1.4; color: var(--I70); }
+  .offer-list a, .offer-list span { display: block; padding: 11px 0; font-family: var(--sans); font-size: 15px; line-height: 1.4; color: var(--I70); }
   .offer-list strong { color: var(--INK); font-weight: 800; }
   .offer-list a:hover, .offer-list a:hover strong { color: var(--RED-AA); }
 
@@ -392,9 +414,14 @@ const css = `
   .kit-card--lead .kit-card__body { font-size: 18px; max-width: 65ch; }
   .kit-card {
     padding: 36px 32px 32px; border-right: 2px solid var(--INK); border-bottom: 2px solid var(--INK);
-    border-top: 4px solid var(--Y);
-    display: flex; flex-direction: column;
+    display: flex; flex-direction: column; background: var(--BG);
   }
+  .kit-card--lead { background: var(--INK); }
+  .kit-card--lead .kit-card__title { color: var(--Y); }
+  .kit-card--lead .kit-card__body { color: rgba(250,250,250,.75); }
+  .kit-card--lead .kit-card__footer { border-top-color: rgba(245,197,24,.25); }
+  .kit-card--lead .kit-card__cta { color: var(--BG); }
+  .kit-card--lead .kit-card__cta:hover { color: var(--Y); }
   .kit-card__badge {
     display: inline-block; padding: 6px 12px;
     background: var(--Y); border: 2px solid var(--Y);
@@ -439,7 +466,7 @@ const css = `
   }
   .kit-card__footer {
     display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center;
-    border-top: 2px solid var(--Y); padding-top: 18px; margin-top: 24px;
+    border-top: 1px solid var(--I15); padding-top: 18px; margin-top: 24px;
   }
   .kit-card__year {
     font-family: var(--mono); font-size: 11px; color: var(--I45); letter-spacing: .06em;
@@ -666,6 +693,10 @@ const css = `
     .newsletter__sub { font-size: 15px; }
     .casework .section-h2 { font-size: 36px; }
     .case-card__metric { font-size: 44px; }
+    .case-card__logo { height: 48px; width: 48px; }
+    .case-card__logo--wide { width: 104px; height: auto; }
+    .case-card__top { min-height: 48px; gap: 12px; }
+    .case-card__tag { white-space: nowrap; }
     .hero { padding: 20px 16px 0; }
     .services { padding: 44px 16px 0; }
     .casework, .testimonials, .speaking, .kits { padding: 44px 16px; }
@@ -977,7 +1008,11 @@ export default function HomePage() {
         <h2 className="section-h2">Selected casework.<br/><em>Proof you can check.</em></h2>
         <div className="cases-grid">
           <div className="case-card">
-            <div className="case-card__tag">DIGITAL PR · LINKS</div>
+            <div className="case-card__top">
+              <div className="case-card__tag">DIGITAL PR · LINKS</div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/clients/physicians_thrive_wide.png" alt="Physicians Thrive logo" width={175} height={60} loading="lazy" decoding="async" className="case-card__logo case-card__logo--wide" />
+            </div>
             <div className="case-card__metric">29K<span className="case-card__metric-mo">&thinsp;/mo</span></div>
             <div className="case-card__client">PHYSICIANS THRIVE · USA</div>
             <div className="case-card__result">734 to 29,000+ monthly organic visitors, 2020 to 2024</div>
@@ -985,7 +1020,11 @@ export default function HomePage() {
             <a href="https://dmr.agency/case-studies/physicians-thrive" target="_blank" rel="noopener noreferrer" className="case-card__link">Full case study ↗</a>
           </div>
           <div className="case-card">
-            <div className="case-card__tag">SEO · DIGITAL PR</div>
+            <div className="case-card__top">
+              <div className="case-card__tag">SEO · DIGITAL PR</div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/clients/centriq.png" alt="Centriq logo" width={60} height={60} loading="lazy" decoding="async" className="case-card__logo" />
+            </div>
             <div className="case-card__metric">6×</div>
             <div className="case-card__client">CENTRIQ · USA</div>
             <div className="case-card__result">Six times more average daily signups</div>
@@ -1009,27 +1048,52 @@ export default function HomePage() {
         <h2 className="section-h2">Three ways to work,<br/>plainly stated.</h2>
         <div className="services-grid">
           <div className="service-card">
-            <div className="service-card__num">01</div>
-            <h3 className="service-card__title">EMOS HQ</h3>
-            <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Pick how you want to run it:</p>
-            <ul className="offer-list">
-              <li><a href="/emos-academy"><strong>Academy →</strong> Learn it with me in a 4 to 8 week group. From $2,000.</a></li>
-              <li><a href="/emos-platform"><strong>Platform →</strong> Run it yourself with the software.</a></li>
-              <li><a href="/emos-residency"><strong>Residency →</strong> I build it inside your company.</a></li>
-            </ul>
-            <a href="/emoshq" className="service-card__cta">Tour EMOS HQ →</a>
+            <div className="service-card__head">
+              <span className="service-card__num">01</span>
+              <span className="service-card__way">Use my system</span>
+            </div>
+            <div className="service-card__main">
+              <h3 className="service-card__title">EMOS HQ</h3>
+              <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Pick how you want to run it:</p>
+              <ul className="offer-list">
+                <li><a href="/emos-academy"><strong>Academy →</strong> Learn it with me in a 4 to 8 week group. From $2,000.</a></li>
+                <li><a href="/emos-platform"><strong>Platform →</strong> Run it yourself with the software.</a></li>
+                <li><a href="/emos-residency"><strong>Residency →</strong> I build it inside your company.</a></li>
+              </ul>
+            </div>
+            <a href="/emoshq" className="service-card__cta">Tour EMOS HQ <span className="mono-arrow">→</span></a>
           </div>
           <div className="service-card">
-            <div className="service-card__num">02</div>
-            <h3 className="service-card__title">Fractional CMO</h3>
-            <p className="service-card__body">For founders without a marketing leader. Weekly cadence, full strategy ownership, agency-level execution through DMR. You get a senior brain without the full-time price tag.</p>
-            <a href="/fractional-cmo" className="service-card__cta">Inquire →</a>
+            <div className="service-card__head">
+              <span className="service-card__num">02</span>
+              <span className="service-card__way">Hire me</span>
+            </div>
+            <div className="service-card__main">
+              <h3 className="service-card__title">Fractional CMO</h3>
+              <p className="service-card__body">For founders without a marketing leader. You get a senior brain without the full-time price tag.</p>
+              <ul className="offer-list">
+                <li><span><strong>Rhythm:</strong> weekly cadence.</span></li>
+                <li><span><strong>Strategy:</strong> full ownership.</span></li>
+                <li><span><strong>Execution:</strong> agency-level, through DMR.</span></li>
+              </ul>
+            </div>
+            <a href="/fractional-cmo" className="service-card__cta">Inquire <span className="mono-arrow">→</span></a>
           </div>
           <div className="service-card">
-            <div className="service-card__num">03</div>
-            <h3 className="service-card__title">Done-For-You Agency</h3>
-            <p className="service-card__body">For GEO, SEO-PR, and content marketing projects handled end-to-end. Strategy, execution, reporting — all done by the team at DMR.agency.</p>
-            <a href="https://dmr.agency" target="_blank" rel="noopener noreferrer" className="service-card__cta">Visit DMR.agency ↗</a>
+            <div className="service-card__head">
+              <span className="service-card__num">03</span>
+              <span className="service-card__way">Hire my team</span>
+            </div>
+            <div className="service-card__main">
+              <h3 className="service-card__title">Done-For-You Agency</h3>
+              <p className="service-card__body">Projects handled end-to-end by the team at DMR.agency: strategy, execution and reporting.</p>
+              <ul className="offer-list">
+                <li><span><strong>GEO:</strong> get found in AI answers.</span></li>
+                <li><span><strong>SEO-PR:</strong> earn coverage and links.</span></li>
+                <li><span><strong>Content marketing:</strong> planned, written and published.</span></li>
+              </ul>
+            </div>
+            <a href="https://dmr.agency" target="_blank" rel="noopener noreferrer" className="service-card__cta">Visit DMR.agency <span className="mono-arrow">↗</span></a>
           </div>
         </div>
         <div className="spacer-100"></div>
