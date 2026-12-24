@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/check-site-essentials.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Old-version guard: stops a commit that puts old versions of files back.
+# The rules are in scripts/check-no-old-versions.mjs.
+# Switched on by: git config core.hooksPath .githooks
+# ("npm install" does this too, through the "prepare" script in package.json.)
+if ! command -v node >/dev/null 2>&1; then
+  echo "WARNING: the old-version guard was skipped because node was not found. This commit was NOT checked." >&2
+  exit 0
+fi
+exec node scripts/check-no-old-versions.mjs "$1"

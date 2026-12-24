@@ -127,6 +127,11 @@ Authenticated EMOS tool. Engine lives in `src/lib/factcheck/`, routes under `src
 - Never replace a whole existing file from a copy, backup, export or earlier chat. Read the current file in this repo and edit only what changes. On 28 Nov 2026 (3766499) old copies of six core pages overwrote the current ones and broke booking for 26 days.
 - Before handing back a git block, check that every file in it belongs to the task, and stage by explicit path. A large unexpected diff in a file means stop and compare with GitHub main.
 - `npm run build` first runs `scripts/check-site-essentials.mjs`. If it fails, fix the page. Change the script only when something was removed on purpose.
+- `git commit` runs `scripts/check-no-old-versions.mjs` (through `.githooks/commit-msg`). It stops a commit that sets a file back to an exact older version of itself, two or more versions back. If it stops a commit, do not work around it: compare the files with GitHub main and tell Irfan. Put `[restore-ok]` in a commit message, or `--no-verify` in a git block, only when Irfan asked in this chat to restore an old version, and say so in the reply.
+- Never use `git stash` in any form (`stash`, `pop`, `apply`), and never put it in a git block. On 28 Nov 2026 a stash command pulled a forgotten June stash onto six current pages.
+- An unexpected merge conflict means stop. Never settle one with `git checkout --theirs` or `--ours`, and never commit to get past it. Tell Irfan which files conflict and wait.
+- A build that fails right after a small or unrelated commit means stop. Compare the failing file with GitHub main before changing it. On 29 Nov 2026 a patch for such an error (`cfeb65d`) is what put the old pages live.
+- Never rerun a git block from an earlier chat, and never re-apply an earlier chat's version of a file. When closing out or triaging an old chat, its code is history: read the current file in this repo first.
 - `"use server"` files may ONLY export async functions. No object exports, no type re-exports. Types live in `src/lib/emos-stage-config.ts`.
 - Always fetch `org_id` from the `organizations` table before any INSERT — never rely on RLS to inject it.
 - Use `createSupabaseServiceClient()` in API routes and background jobs. Use `createSupabaseServerClient(token)` in Server Actions with Clerk JWT.
