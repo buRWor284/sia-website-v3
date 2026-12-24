@@ -33,6 +33,8 @@ const COLS: ReadonlyArray<FooterCol> = [
       { label: "KSA Retail Radar",   href: "/ksa-retail-radar" },
       { label: "KSA Culture Radar",  href: "/ksa-culture-radar" },
       { label: "Founder Movers",     href: "/founder-movers" },
+      { label: "Tourism Radar (Arabic)", href: "/ar/ksa-tourism-radar" },
+      { label: "Retail Radar (Arabic)",  href: "/ar/ksa-retail-radar" },
     ],
   },
   {

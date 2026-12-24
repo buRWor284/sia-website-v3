@@ -225,8 +225,16 @@ const css = `
   }
   .service-card__way {
     font-family: var(--mono); font-size: 11px; font-weight: 700;
-    letter-spacing: .14em; text-transform: uppercase; text-align: right;
-    background: var(--Y); color: var(--INK); padding: 6px 10px;
+    letter-spacing: .14em; text-transform: uppercase;
+    background: var(--Y); color: var(--INK); padding: 6px 12px;
+    display: inline-block; margin-bottom: 20px;
+  }
+  /* Brand tiles. min-height beats the phone-wide img height:auto rule. */
+  .service-card__mark {
+    display: flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; min-height: 56px; flex-shrink: 0;
+    background: var(--Y); color: var(--INK);
+    font-family: var(--sans); font-weight: 900; font-size: 20px; letter-spacing: -.02em;
   }
   .service-card__main { padding: 30px 32px 32px; flex: 1; }
   .service-card__title {
@@ -1039,9 +1047,11 @@ export default function HomePage() {
           <div className="service-card">
             <div className="service-card__head">
               <span className="service-card__num">01</span>
-              <span className="service-card__way">Use my system</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/brands/emos-monogram.svg" alt="EMOS logo" width={56} height={56} loading="lazy" decoding="async" className="service-card__mark" />
             </div>
             <div className="service-card__main">
+              <span className="service-card__way">Use my system</span>
               <h3 className="service-card__title">EMOS HQ</h3>
               <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Pick how you want to run it:</p>
               <ul className="offer-list">
@@ -1055,9 +1065,10 @@ export default function HomePage() {
           <div className="service-card">
             <div className="service-card__head">
               <span className="service-card__num">02</span>
-              <span className="service-card__way">Hire me</span>
+              <span className="service-card__mark" aria-hidden="true">SIA</span>
             </div>
             <div className="service-card__main">
+              <span className="service-card__way">Hire me</span>
               <h3 className="service-card__title">Fractional CMO</h3>
               <p className="service-card__body">For founders without a marketing leader. You get a senior brain without the full-time price tag.</p>
               <ul className="offer-list">
@@ -1071,9 +1082,11 @@ export default function HomePage() {
           <div className="service-card">
             <div className="service-card__head">
               <span className="service-card__num">03</span>
-              <span className="service-card__way">Hire my team</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/brands/dmr-knot.png" alt="DMR.agency logo" width={56} height={56} loading="lazy" decoding="async" className="service-card__mark" />
             </div>
             <div className="service-card__main">
+              <span className="service-card__way">Hire my team</span>
               <h3 className="service-card__title">Done-For-You Agency</h3>
               <p className="service-card__body">Projects handled end-to-end by the team at DMR.agency: strategy, execution and reporting.</p>
               <ul className="offer-list">
