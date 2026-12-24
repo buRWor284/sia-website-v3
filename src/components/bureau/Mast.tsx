@@ -11,7 +11,7 @@ import {
   PAPER,
   SERIF,
 } from "@/lib/tokens";
-import { availabilityLabel } from "@/lib/site-config";
+import { Availability } from "@/components/Availability";
 import {
   DoubleRule,
   HRule,
@@ -113,7 +113,7 @@ export const Mast = ({
                   textTransform: "uppercase",
                 }}
               >
-                {availabilityLabel}
+                <Availability show="projects" />
               </span>
             </Mark>
           </div>

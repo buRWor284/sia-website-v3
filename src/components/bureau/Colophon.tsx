@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cmoSpotsLabel } from "@/lib/site-config";
+import { Availability } from "@/components/Availability";
 
 type FooterLink = {
   label: string;
@@ -217,7 +217,7 @@ export const Colophon = () => (
 
       <div className="colophon-bottom-group" style={S.monoFlex}>
         <span>SIA[@]SYEDIRFANAJMAL[DOT]COM</span>
-        <a href="/fractional-cmo" style={S.open}>● {cmoSpotsLabel}</a>
+        <a href="/fractional-cmo" style={S.open}>● <Availability /></a>
         <a href="/emos-academy" style={S.open}>● EMOS FOUNDING CLASS · APPLY NOW</a>
       </div>
 

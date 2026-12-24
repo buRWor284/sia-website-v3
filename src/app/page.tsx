@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Subscriptions, CTATicker } from '@/components/bureau';
-import { cmoSpotsLabel } from '@/lib/site-config';
+import { Availability } from '@/components/Availability';
 
 /**
  * Homepage v4 Cream edition (SIA-homepage-v3 design)
@@ -1066,7 +1066,7 @@ export default function HomePage() {
           <div className="footer__copy">© 2026 SYED IRFAN AJMAL · SIA ENTERPRISES INC · WYOMING C-CORP</div>
           <div className="footer__contact">
             <span>SIA[@]SYEDIRFANAJMAL[DOT]COM</span>
-            <a href="/fractional-cmo" className="footer__open">● {cmoSpotsLabel}</a>
+            <a href="/fractional-cmo" className="footer__open">● <Availability /></a>
             <a href="/emos" className="footer__open">● EMOS FOUNDING CLASS · APPLY NOW</a>
           </div>
         </div>

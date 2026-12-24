@@ -1,6 +1,7 @@
 "use client";
 
 import { Colophon, Subscriptions } from "@/components/bureau";
+import { Availability } from "@/components/Availability";
 import { ScrollButtons } from "@/components/ScrollButtons";
 import {
   DoubleRule,
@@ -752,7 +753,7 @@ function ClosingCTA() {
         SIA
       </div>
 
-      <SectionMast n="03" label="Working Together · Open for Projects, Q4 2026" dark />
+      <SectionMast n="03" label={<>Working Together · <Availability show="projects" /></>} dark />
 
       <div
         style={{

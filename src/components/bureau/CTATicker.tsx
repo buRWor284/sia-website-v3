@@ -5,7 +5,7 @@
  * Props:
  *   topOnly  — removes top/bottom margin (for placement at page top, e.g. below SiteHeader)
  */
-import { cmoSpotsLabel } from "@/lib/site-config";
+import { Availability } from "@/components/Availability";
 
 interface CTATickerProps {
   topOnly?: boolean;
@@ -22,7 +22,7 @@ export const CTATicker = ({ topOnly = false }: CTATickerProps) => (
       <span key={i} className="sia-ticker-track" aria-hidden={i > 0 ? true : undefined}>
         <span className="sia-ticker__dot">●</span>
         <span className="sia-ticker__bold">
-          <a href="/fractional-cmo" tabIndex={i > 0 ? -1 : undefined}>{cmoSpotsLabel}</a>
+          <a href="/fractional-cmo" tabIndex={i > 0 ? -1 : undefined}><Availability /></a>
         </span>
         <span className="sia-ticker__sep">&nbsp;////&nbsp;</span>
         <span>

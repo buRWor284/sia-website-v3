@@ -4,6 +4,8 @@ import { getRadarData } from "@/lib/radar/data";
 import { delta7 } from "@/lib/radar/types";
 import RadarModule from "./RadarModule";
 import { Colophon } from "@/components/bureau";
+import { Availability } from "@/components/Availability";
+import { SITE } from "@/lib/site-config";
 import "./radar.css";
 
 export const revalidate = 43200; // 12h; the coverage scan runs daily
@@ -368,7 +370,7 @@ export default async function RadarPage() {
             building companies since 2004, 13 of them running DMR.agency &mdash; the same team behind every result here.
           </p>
           <p style={{ marginTop: 20 }}>
-            <span className="emr-pill">2 CMO spots open &middot; Q4 2026</span>
+            <span className="emr-pill">{SITE.availability.seatsOpen} CMO spots open &middot; <Availability show="quarter" /></span>
           </p>
         </div>
       </div>

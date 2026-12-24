@@ -1,15 +1,16 @@
 /**
- * Site-wide configuration — update this file each quarter.
- * One place to change: availability quarter/year, seats open, and service.
+ * Site-wide configuration.
+ * The availability quarter is worked out from today's date, so nothing here
+ * needs a quarterly update. Show it with <Availability /> (src/components),
+ * which also corrects pages that were built before the quarter changed.
  */
 
 export const SITE = {
   availability: {
-    /** Current open quarter: "Q1" | "Q2" | "Q3" | "Q4" */
-    quarter: "Q4",
-    year: 2026,
-    /** Number of Fractional CMO seats open this quarter */
+    /** Fractional CMO seats offered every quarter */
     seatsOpen: 2,
+    /** Start showing the next quarter this many days before the current one ends */
+    leadDays: 14,
     service: "Fractional CMO",
   },
   speaking: {
@@ -21,14 +22,8 @@ export const SITE = {
 /** "2027 bookings open" — /speaking hero and booking copy */
 export const speakingBookingLabel = `${SITE.speaking.bookingYear} bookings open`;
 
-/** "Open for projects, Q4 2026" */
-export const availabilityLabel =
-  `Open for projects, ${SITE.availability.quarter} ${SITE.availability.year}`;
-
-/** "1 seats open · Fractional CMO" */
-export const seatsLabel =
-  `${SITE.availability.seatsOpen} seats open · ${SITE.availability.service}`;
-
-/** "2 FRACTIONAL CMO SPOTS · Q4 2026" — footer, CTA ticker, /fractional-cmo */
-export const cmoSpotsLabel =
-  `${SITE.availability.seatsOpen} FRACTIONAL CMO SPOTS · ${SITE.availability.quarter} ${SITE.availability.year}`;
+/** "Q1 2027": the quarter being sold on the given date (UTC). */
+export function openQuarter(now: Date = new Date()): string {
+  const d = new Date(now.getTime() + SITE.availability.leadDays * 86_400_000);
+  return `Q${Math.floor(d.getUTCMonth() / 3) + 1} ${d.getUTCFullYear()}`;
+}

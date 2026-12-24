@@ -8,12 +8,14 @@ import {
   SERIF,
   YEL,
 } from "@/lib/tokens";
+import type { ReactNode } from "react";
+import { Availability } from "@/components/Availability";
 import { HRule, Mark, SCaps, SectionMast } from "@/components/bureau/primitives";
 
 type Service = {
   dept: string;
   t: string;
-  body: string;
+  body: ReactNode;
   foot: string;
   cta: string;
   href?: string;
@@ -51,9 +53,11 @@ const SERVICES: ReadonlyArray<Service> = [
     dept: "Department 03",
     t: "Fractional CMO",
     body:
-      "For founders without a marketing leader. Weekly cadence, full " +
-      "strategy ownership, agency-level execution through DMR.agency. " +
-      "Six months minimum. ● 2 FRACTIONAL CMO SPOTS · Q4 2026.",
+      <>
+        For founders without a marketing leader. Weekly cadence, full strategy
+        ownership, agency-level execution through DMR.agency. Six months
+        minimum. ● <Availability />.
+      </>,
     foot: "For Series A / B founders",
     cta: "Inquire",
     href: "/fractional-cmo",

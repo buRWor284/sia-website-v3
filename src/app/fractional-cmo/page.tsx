@@ -7,7 +7,8 @@ import { LazyCalInline } from "@/components/LazyCalInline";
 import { Colophon, Subscriptions } from "@/components/bureau";
 import { RadarCallout } from "@/components/bureau/RadarCallout";
 import { Turnstile } from "@/components/Turnstile";
-import { SITE, cmoSpotsLabel } from "@/lib/site-config";
+import { Availability } from "@/components/Availability";
+import { SITE } from "@/lib/site-config";
 import {
   DoubleRule,
   HRule,
@@ -198,7 +199,7 @@ const Hero = () => (
           {SITE.availability.seatsOpen}
         </div>
         <div style={{ marginTop: 10, fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: INK55, lineHeight: 1.6 }}>
-          ● {SITE.availability.seatsOpen} CMO SPOTS<br />{SITE.availability.quarter} {SITE.availability.year}
+          ● {SITE.availability.seatsOpen} CMO SPOTS<br /><Availability show="quarter" />
         </div>
       </div>
 
@@ -309,7 +310,7 @@ const CMOLead = () => (
       <aside style={{ background: PAPER2, border: `1px solid ${INK}`, padding: 24 }}>
         <Pill size={11} ls="0.20em">Availability</Pill>
         <div style={{ marginTop: 14, fontFamily: SERIF, fontSize: 22, lineHeight: 1.25, color: INK, fontWeight: 700 }}>
-          ● {cmoSpotsLabel}
+          ● <Availability />
         </div>
         <div style={{ marginTop: 16, paddingTop: 16, borderTop: `1px solid ${INK15}`, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 18px" }}>
           {AVAILABILITY_SPECS.map(([k, v]) => (
@@ -1255,7 +1256,7 @@ const BookCall = () => (
             whiteSpace: "nowrap",
           }}
         >
-          ● {SITE.availability.seatsOpen} CMO SPOTS · {SITE.availability.quarter} {SITE.availability.year}
+          ● {SITE.availability.seatsOpen} CMO SPOTS · <Availability show="quarter" />
         </div>
       </div>
 

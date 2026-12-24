@@ -113,7 +113,7 @@ export const SectionMast = ({
   noVol = false,
 }: {
   n: string;
-  label: string;
+  label: ReactNode;
   dark?: boolean;
   noVol?: boolean;
 }) => {
