@@ -26,23 +26,26 @@ export interface PipelineTool {
   status: Status;
 }
 
-export interface AdjacentTool {
+/** Any tool or radar outside the six steps; built from resources-content.ts. */
+export interface ExtraTool {
   id: string;
-  kind: "tool" | "radar";
+  kind: "tool" | "soon" | "radar";
   badge: string;
   name: string;
-  role: string;
   blurb: string;
+  note?: string;
+  cta: string;
   href: string;
 }
 
-type Tab = "all" | "emos" | "howitworks" | "other";
+type Tab = "all" | "emos" | "howitworks" | "other" | "radars";
 
 const TABS: { key: Tab; label: string }[] = [
   { key: "all", label: "All" },
   { key: "emos", label: "EMOS Pipeline" },
   { key: "howitworks", label: "How It Works" },
   { key: "other", label: "Other Tools" },
+  { key: "radars", label: "Radars" },
 ];
 
 /** Same card colours as /resources: yellow = free, dashed = paid or not open yet. */
@@ -52,34 +55,38 @@ const STATUS_CARD: Record<Status, { kind: "tool" | "soon"; label: string; note?:
   soon:     { kind: "soon", label: "Coming soon" },
 };
 
-// 6 pipeline cards sit 3 across, 4 other cards sit 4 across, so no row is left
-// with an empty gap at any width.
+// Three across on desktop: 6 steps, 3 other tools and 6 radars all fill their rows.
 const GRID_CSS = `
   .tl-grid { grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 700px) { .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1060px) { .tl-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1240px) { .tl-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .tl-step { display: flex; align-items: center; gap: 14px; }
   .tl-num { font-family: ${SERIF}; font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -.03em; }
 `;
 
-function CardText({ name, role, blurb }: { name: string; role: string; blurb: string }) {
+function NoteTag({ text }: { text: string }) {
+  return (
+    <span style={{ alignSelf: "flex-start", marginTop: 12, padding: "3px 8px 4px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>{text}</span>
+  );
+}
+
+function CardText({ name, role, blurb }: { name: string; role?: string; blurb: string }) {
   return (
     <>
       <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 700, fontSize: 24, lineHeight: 1.15, letterSpacing: "-0.01em" }}>{name}</h3>
-      <div style={{ marginTop: 6, fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: INK70 }}>{role}</div>
+      {role && <div style={{ marginTop: 6, fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: INK70 }}>{role}</div>}
       <p style={{ margin: "10px 0 0", flex: 1, fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.5, color: INK70 }}>{blurb}</p>
     </>
   );
 }
 
-export function ToolsClientShell({ pipeline, adjacent }: { pipeline: PipelineTool[]; adjacent: AdjacentTool[] }) {
+export function ToolsClientShell({ pipeline, otherTools, radars }: { pipeline: PipelineTool[]; otherTools: ExtraTool[]; radars: ExtraTool[] }) {
   const [tab, setTab] = useState<Tab>("all");
 
-  // Honour a shared #emos / #howitworks / #other / #all link on first load.
+  // Honour a shared #emos / #howitworks / #other / #radars / #all link on first load.
   useEffect(() => {
     const hash = window.location.hash.replace("#", "").toLowerCase();
-    if (hash === "emos" || hash === "howitworks" || hash === "other" || hash === "all") {
+    if (TABS.some((t) => t.key === hash)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from URL hash on first load
       setTab(hash as Tab);
     }
@@ -91,7 +98,10 @@ export function ToolsClientShell({ pipeline, adjacent }: { pipeline: PipelineToo
   };
 
   const showPipeline = tab === "all" || tab === "emos" || tab === "howitworks";
-  const showAdjacent = tab === "all" || tab === "other";
+  const extras = [
+    { key: "other", label: "Other tools", items: otherTools },
+    { key: "radars", label: "Radars \u00b7 What the press is covering", items: radars },
+  ].filter((g) => tab === "all" || tab === g.key);
   const isHowItWorks = tab === "howitworks";
 
   return (
@@ -147,9 +157,7 @@ export function ToolsClientShell({ pipeline, adjacent }: { pipeline: PipelineToo
                   </span>
                   <div className="bc-body">
                     <CardText name={tool.name} role={tool.role} blurb={tool.blurb} />
-                    {card.note && (
-                      <span style={{ alignSelf: "flex-start", marginTop: 12, padding: "3px 8px 4px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>{card.note}</span>
-                    )}
+                    {card.note && <NoteTag text={card.note} />}
                     {!soon && (
                       <span className="bc-cta">{isHowItWorks ? "How it works" : tool.status === "live" ? "Open the tool" : "See the preview"} →</span>
                     )}
@@ -169,29 +177,31 @@ export function ToolsClientShell({ pipeline, adjacent }: { pipeline: PipelineToo
         </section>
       )}
 
-      {/* ── Adjacent / other tools ───────────────────────────────────────── */}
-      {showAdjacent && (
-        <section style={{ padding: "20px 56px 60px" }}>
+      {/* ── Other tools, then radars ─────────────────────────────────────── */}
+      {extras.map((group, gi) => (
+        <section key={group.key} style={{ padding: `20px 56px ${gi === extras.length - 1 ? 60 : 20}px` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
-            <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 10.5, letterSpacing: "0.22em", textTransform: "uppercase", color: INK55 }}>Other Tools · Outside The Pipeline</span>
+            <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 10.5, letterSpacing: "0.22em", textTransform: "uppercase", color: INK }}>{group.label}</span>
             <div style={{ flex: 1, height: 1, background: INK15 }} />
+            <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9.5, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55 }}>{group.items.length}</span>
           </div>
-          <div className="bc-grid tl-grid tl-grid--4" style={{ padding: 0 }}>
-            {adjacent.map((tool) => (
-              <a key={tool.name} className={`bc bc--${tool.kind}`} href={tool.href}>
+          <div className="bc-grid tl-grid tl-grid--3" style={{ padding: 0 }}>
+            {group.items.map((tool) => (
+              <a key={tool.id} className={`bc bc--${tool.kind}`} href={tool.href}>
                 <span className="bc-strip">
                   {tool.badge}
-                  <ResourceDrawing id={tool.id} type={tool.kind} />
+                  <ResourceDrawing id={tool.id} type={tool.kind === "radar" ? "radar" : "tool"} />
                 </span>
                 <div className="bc-body">
-                  <CardText name={tool.name} role={tool.role} blurb={tool.blurb} />
-                  <span className="bc-cta">{tool.kind === "radar" ? "Open the radar" : "Open the tool"} →</span>
+                  <CardText name={tool.name} blurb={tool.blurb} />
+                  {tool.note && <NoteTag text={tool.note} />}
+                  <span className="bc-cta">{tool.cta} →</span>
                 </div>
               </a>
             ))}
           </div>
         </section>
-      )}
+      ))}
     </>
   );
 }

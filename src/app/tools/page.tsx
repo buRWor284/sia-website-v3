@@ -3,8 +3,9 @@ import { PageSchema } from "@/lib/seo/page-schema";
 import Link from "next/link";
 import { Colophon, Subscriptions } from "@/components/bureau";
 import { ScrollButtons } from "@/components/ScrollButtons";
+import { BUILT_ORDER, LIVE_CONTENT, type ContentItem } from "@/components/resources/resources-content";
 import { GROT, INK, PAPER, SERIF, YEL, INK70 } from "@/lib/tokens";
-import { ToolsClientShell, type PipelineTool, type AdjacentTool } from "@/components/tools/ToolsClientShell";
+import { ToolsClientShell, type PipelineTool, type ExtraTool } from "@/components/tools/ToolsClientShell";
 
 // Copy is deliberately "four free tools", not "six": AssetIQ is a platform
 // teaser and FactcheckIQ is not shipped yet (pulled out of the launch,
@@ -94,48 +95,19 @@ const PIPELINE: PipelineTool[] = [
   },
 ];
 
-const ADJACENT: AdjacentTool[] = [
-  {
-    id: "tool-collabiq",
-    kind: "tool",
-    badge: "Free tool",
-    name: "PartnerCollabIQ",
-    role: "Partnership Intelligence",
-    blurb:
-      "Discover non-obvious co-marketing partners, score them, generate personalised outreach, and export a 90-day campaign brief.",
-    href: "/tools/partnercollabiq",
-  },
-  {
-    id: "calc-authority",
-    kind: "tool",
-    badge: "Free calculator",
-    name: "Authority ROI Calculator",
-    role: "Renting vs. owning",
-    blurb:
-      "What agency retainers, bought links, and sponsored placements actually cost over a year, versus owning authority through earned media.",
-    href: "/tools/authority-calculator",
-  },
-  {
-    id: "tool-founder-movers",
-    kind: "radar",
-    badge: "Live radar",
-    name: "Founder Movers",
-    role: "Weekly topic rankings",
-    blurb:
-      "Weekly rankings of founder and Series-A topics by press-coverage momentum, powered by SignalIQ, so you pitch into rising attention before it saturates.",
-    href: "/founder-movers",
-  },
-  {
-    id: "tool-earned-media-radar",
-    kind: "radar",
-    badge: "Live radar",
-    name: "Earned Media Radar",
-    role: "Live coverage map",
-    blurb:
-      "A live radar across PR, earned-media, SEO, and GEO beats, built on the same SignalIQ data, with a lens filter to see what's still ownable.",
-    href: "/earned-media-radar",
-  },
-];
+// Everything outside the six steps comes straight from resources-content.ts, so
+// a tool or radar added there shows here too and cannot be forgotten.
+const toCard = (c: ContentItem): ExtraTool[] =>
+  c.type === "tool" || c.type === "radar"
+    ? [{ id: c.id, kind: c.type === "radar" ? "radar" : c.note ? "soon" : "tool", badge: c.badge, name: c.title, blurb: c.newsDeck, note: c.note, cta: c.cta, href: c.href }]
+    : [];
+const inOrder = (a: ExtraTool, b: ExtraTool) => {
+  const rank = (t: ExtraTool) => { const n = BUILT_ORDER.indexOf(t.id); return n < 0 ? BUILT_ORDER.length : n; };
+  return Number(a.kind === "soon") - Number(b.kind === "soon") || rank(a) - rank(b);
+};
+const EXTRA = LIVE_CONTENT.filter((c) => !PIPELINE.some((t) => t.id === c.id)).flatMap(toCard).sort(inOrder);
+const OTHER_TOOLS = EXTRA.filter((t) => t.kind !== "radar");
+const RADARS = EXTRA.filter((t) => t.kind === "radar");
 
 export default function ToolsIndexPage() {
   return (
@@ -193,7 +165,7 @@ export default function ToolsIndexPage() {
         </a>
       </section>
 
-      <ToolsClientShell pipeline={PIPELINE} adjacent={ADJACENT} />
+      <ToolsClientShell pipeline={PIPELINE} otherTools={OTHER_TOOLS} radars={RADARS} />
 
       <Subscriptions sectionNumber="07" />
       <Colophon />

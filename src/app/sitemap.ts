@@ -72,21 +72,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "resources/neuromarketing",        changeFrequency: "yearly"  as const, priority: 0.7 },
     { route: "resources/writing-tips",          changeFrequency: "yearly"  as const, priority: 0.7 },
     { route: "resources/authority-flywheel",    changeFrequency: "yearly"  as const, priority: 0.7 },
+    { route: "resources/emoscurriculum",        changeFrequency: "yearly"  as const, priority: 0.5 },
     // Infographics
     { route: "infographics",                    changeFrequency: "monthly" as const, priority: 0.6 },
     { route: "infographics/writing-benefits",   changeFrequency: "yearly"  as const, priority: 0.6 },
     { route: "infographics/journo-outreach-checklist", changeFrequency: "yearly" as const, priority: 0.6 },
     { route: "infographics/bing-seo",           changeFrequency: "yearly"  as const, priority: 0.6 },
+    { route: "infographics/bing-seo-2015",      changeFrequency: "yearly"  as const, priority: 0.4 },
     // AI Visibility Checker landing page (Chrome extension funnel)
     { route: "ai-visibility",                   changeFrequency: "monthly" as const, priority: 0.8 },
     { route: "ai-visibility/privacy",           changeFrequency: "yearly"  as const, priority: 0.3 },
     // Tools (canonical public lead-magnet tools only — redirected /tools/collabiq removed)
+    { route: "tools",                           changeFrequency: "monthly" as const, priority: 0.8 },
     { route: "tools/signaliq",                  changeFrequency: "monthly" as const, priority: 0.7 },
     { route: "tools/pressiq",                   changeFrequency: "monthly" as const, priority: 0.7 },
     { route: "tools/partnercollabiq",           changeFrequency: "monthly" as const, priority: 0.7 },
     { route: "tools/coverageiq",                changeFrequency: "monthly" as const, priority: 0.7 },
     { route: "tools/authority-calculator",      changeFrequency: "yearly"  as const, priority: 0.5 },
     { route: "tools/journocollabiq",            changeFrequency: "monthly" as const, priority: 0.7 },
+    { route: "tools/signaliq/how-it-works",          changeFrequency: "yearly"  as const, priority: 0.4 },
+    { route: "tools/pressiq/how-it-works",           changeFrequency: "yearly"  as const, priority: 0.4 },
+    { route: "tools/journocollabiq/how-it-works",    changeFrequency: "yearly"  as const, priority: 0.4 },
+    { route: "tools/coverageiq/how-it-works",        changeFrequency: "yearly"  as const, priority: 0.4 },
     { route: "tools/signaliq/about",            changeFrequency: "yearly"  as const, priority: 0.4 },
     // Platform teaser pages (marketing explainers for EMOS-Platform-only tools)
     { route: "tools/assetiq",                   changeFrequency: "monthly" as const, priority: 0.6 },

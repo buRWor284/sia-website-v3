@@ -246,7 +246,7 @@ function VenturesLead() {
       {/* Lead + SIA aside */}
       <div className="grid-hero-2col" style={{ alignItems: "start", marginTop: 40 }}>
         {/* Drop-cap lead */}
-        <div style={{ columnCount: 2, columnGap: 28, fontFamily: SERIF, fontSize: 17.5, color: INK, lineHeight: 1.55, textAlign: "justify" }}>
+        <div style={{ columnCount: 2, columnWidth: 260, columnGap: 28, fontFamily: SERIF, fontSize: 17.5, color: INK, lineHeight: 1.55, textAlign: "justify" }}>
           <p style={{ margin: 0 }}>
             <span style={{ float: "left", fontFamily: SERIF, fontWeight: 700, fontStyle: "italic", fontSize: 92, lineHeight: 0.78, marginRight: 10, marginTop: 6, color: INK, background: YEL, padding: "6px 8px 2px 8px" }}>
               E
@@ -713,7 +713,7 @@ function PastVenturesSection() {
   return (
     <section style={{ background: PAPER, padding: "80px 56px" }}>
       <SectionMast n="02" label="Past Ventures · Track Record" />
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+      <div className="ven-past-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
         {PAST.map((v, i) => (
           <PastVentureCard key={v.name} v={v} n={String(i + 1).padStart(2, "0")} />
         ))}
@@ -756,6 +756,7 @@ function ClosingCTA() {
       <SectionMast n="03" label={<>Working Together · <Availability show="projects" /></>} dark />
 
       <div
+        className="ven-work-grid"
         style={{
           display: "grid",
           gridTemplateColumns: "1.4fr 1fr",
