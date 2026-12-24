@@ -25,7 +25,7 @@ const STATS: ReadonlyArray<[string, string, string]> = [
 // [name, sub-label, anchor]
 const DISPATCH: ReadonlyArray<[string, string, string]> = [
   ["Press",      "Earned Media OS · The Method",        "/emos-academy"],
-  ["Speaking",   "Stages & Workshops · 4 Countries",    "/speaking"],
+  ["Speaking",   "Stages & Workshops · Worldwide",    "/speaking"],
   ["Resources",  "Playbooks, Kits & Podcast",           "/resources"],
   ["Casework",   "What the numbers did",                "#casework"],
 ];

@@ -26,8 +26,8 @@ export const CTATicker = ({ topOnly = false }: CTATickerProps) => (
         </span>
         <span className="sia-ticker__sep">&nbsp;////&nbsp;</span>
         <span>
-          <a href="https://dmr.agency/earnedmediaos/" target="_blank" rel="noopener noreferrer" tabIndex={i > 0 ? -1 : undefined}>
-            GET CITED BEFORE YOUR SERIES A · EMOS FOUNDING CLASS
+          <a href="/emos-academy" tabIndex={i > 0 ? -1 : undefined}>
+            GET CITED BEFORE YOUR SERIES A · EMOS ACADEMY FOUNDING CLASS
           </a>
         </span>
         <span className="sia-ticker__sep">&nbsp;////&nbsp;</span>

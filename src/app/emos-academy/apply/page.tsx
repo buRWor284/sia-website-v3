@@ -195,8 +195,8 @@ export default function EmosApplyPage() {
                     },
                     {
                       icon: "🛡️",
-                      title: "Placements-or-refund guarantee",
-                      body: "Foundation: 1 verified placement in 60 days. Accelerate: 2 in 90 days. Miss either and every dollar comes back.",
+                      title: "Extra sessions if you need them",
+                      body: "The target is 1 verified placement in 60 days on Foundation, 2 in 90 days on Accelerate. If you do the work and miss it, you get extra live sessions at no extra cost.",
                     },
                   ].map((item) => (
                     <div

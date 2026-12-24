@@ -138,7 +138,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Will I get coverage?",
-    a: "No software can promise that, and I will not pretend it can. The Platform removes the usual reasons pitches fail: the wrong story, the wrong journalist, a weak pitch. If you want a guarantee, EMOS Academy has one.",
+    a: "No software can promise that, and I will not pretend it can. The Platform removes the usual reasons pitches fail: the wrong story, the wrong journalist, a weak pitch. If you want me coaching you through it, EMOS Academy adds a live call every week, and extra sessions if placements take longer.",
     link: { text: "EMOS Academy", href: "/emos-academy" },
   },
   {

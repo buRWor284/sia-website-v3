@@ -517,7 +517,7 @@ export default function SignalIQPage() {
                     <strong style={{ color: PAPER }}>Authority Assets</strong> and{" "}
                     <strong style={{ color: PAPER }}>Proactive PR</strong>. The full Earned Media
                     Operating System gives your team the playbooks, journalist system, and
-                    guarantee to earn coverage in-house.
+                    live coaching to earn coverage in-house.
                   </>
                 }
                 applyHref={EMOS_URL}

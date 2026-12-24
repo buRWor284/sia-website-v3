@@ -945,7 +945,7 @@ export default function HomePage() {
         <div className="speaking-grid">
           <div>
             <h2 className="section-h2" style={{color:'var(--BG)',fontSize:'72px',marginBottom:0}}>
-              Stages across<br/>four countries.
+              Stages across<br/>various countries.
             </h2>
             <div className="speaking-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1011,9 +1011,9 @@ export default function HomePage() {
         <div className="services-grid">
           <div className="service-card">
             <div className="service-card__num">01</div>
-            <h3 className="service-card__title">EMOS · Earned Media OS</h3>
-            <p className="service-card__body">A productized system for landing editorial coverage — trainings, templates, journalist playbooks. For in-house teams who want the press wins without the agency retainer.</p>
-            <a href="/emos-academy" className="service-card__cta">Tour EMOS →</a>
+            <h3 className="service-card__title">EMOS HQ</h3>
+            <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Run it yourself on the Platform, learn it in the Academy, or have it built inside your company with a Residency.</p>
+            <a href="/emoshq" className="service-card__cta">Tour EMOS HQ →</a>
           </div>
           <div className="service-card">
             <div className="service-card__num">02</div>

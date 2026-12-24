@@ -58,7 +58,7 @@ const WORLD_BANK_POST = "https://blogs.worldbank.org/en/endpovertyinsouthasia/wh
 
 const OG_TITLE = "EMOS Academy · Your team learns the system";
 const OG_DESC =
-  "A group cohort over 4 to 8 weeks. Your team learns the method and does the work, with live weekly calls and a placements-or-refund guarantee.";
+  "A group cohort over 4 to 8 weeks. Your team learns the method and does the work, with live weekly calls, and extra sessions if placements take longer.";
 
 // Open Graph + Twitter set here on the deepest route segment so every scraper
 // (LinkedIn, Twitter/X, WhatsApp, Facebook) renders the EMOS-specific card
@@ -177,10 +177,10 @@ export default function EmosPage() {
                 <span className="emos-guarantee-icon">🛡</span>
                 <div className="emos-guarantee-content">
                   <span className="emos-guarantee-label">
-                    Placements-or-refund guarantee
+                    Extra sessions if you need them
                   </span>
                   <span className="emos-guarantee-body">
-                    Every dollar back if we miss what we promised.
+                    Do the work and no placement lands in time? I keep coaching you, at no extra cost.
                   </span>
                 </div>
                 <a href="#guarantee" className="emos-guarantee-see-terms">
@@ -233,7 +233,7 @@ export default function EmosPage() {
                 <div style={{ flex: "1 1 340px", minWidth: 0 }}>
                   <div style={{ fontFamily: GROT, fontWeight: 900, fontSize: 10, letterSpacing: ".22em", textTransform: "uppercase", color: INK55, marginBottom: 12 }}>The offer · 30-second read</div>
                   <p style={{ fontFamily: SERIF, fontSize: "clamp(18px,2vw,23px)", lineHeight: 1.4, color: INK, marginBottom: 18 }}>
-                    A guided cohort where you build your own earned-media system in 4 to 8 weeks, then keep it forever. <strong>Placements-or-refund guarantee.</strong>
+                    A guided cohort where you build your own earned-media system in 4 to 8 weeks, then keep it forever. <strong>If placements take longer, you get extra sessions free.</strong>
                   </p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
                     <span style={{ border: `1px solid ${INK15}`, padding: "8px 13px", fontFamily: SERIF, fontSize: 14 }}><strong>Foundation</strong> · $2,000 · 4 weeks</span>
@@ -469,7 +469,7 @@ export default function EmosPage() {
                 <thead><tr><th style={{ width: "38%" }}></th><th>Foundation</th><th>Accelerate ★ Best Value</th></tr></thead>
                 <tbody>
                   {[
-                    ["Duration","4 weeks","8 weeks"],["Investment","$2,000 one-time","$3,500 one-time"],["Slack access","30 days","90 days"],["Weekly group calls","✓","✓"],["1-on-1 calls","·","✓"],["Done-with-you first 5 placements","·","✓"],["Linkable asset build","·","✓"],["EMOS Tools","Outreach Checklist","Full suite"],["Placements guaranteed","1 in 60 days","2 in 90 days"],
+                    ["Duration","4 weeks","8 weeks"],["Investment","$2,000 one-time","$3,500 one-time"],["Slack access","30 days","90 days"],["Weekly group calls","✓","✓"],["1-on-1 calls","·","✓"],["Done-with-you first 5 placements","·","✓"],["Linkable asset build","·","✓"],["EMOS Tools","Outreach Checklist","Full suite"],["Placement target","1 in 60 days","2 in 90 days"],
                   ].map(([label,f,a],i) => (
                     <tr key={label}><td>{label}</td><td>{i===8?<strong>{f}</strong>:f}</td><td>{i===8?<strong>{a}</strong>:a}</td></tr>
                   ))}
@@ -632,7 +632,7 @@ export default function EmosPage() {
                     <div className="emos-price-features">
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>Group cohort format</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>30-day Slack access</div>
-                      <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>1 placement guaranteed in 60 days</div>
+                      <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>Target: 1 placement in 60 days</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>The Journo Outreach Checklist</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check" style={{ color: "rgba(250,250,250,.2)" }}>·</span><span className="emos-price-feat-no">Done-with-you placements</span></div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check" style={{ color: "rgba(250,250,250,.2)" }}>·</span><span className="emos-price-feat-no">Linkable asset build</span></div>
@@ -646,7 +646,7 @@ export default function EmosPage() {
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span><strong style={{ color: YEL }}>Done-with-you first 5 placements</strong></div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>Group + 1-on-1 strategy calls</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>90-day Slack access</div>
-                      <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>2 placements guaranteed in 90 days</div>
+                      <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>Target: 2 placements in 90 days</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>Priority pitch reviews (4 hrs)</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>VA sourcing module</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>Linkable asset build (Weeks 5 to 8)</div>
@@ -700,12 +700,12 @@ export default function EmosPage() {
             </div>
           </section>
 
-          {/* ── § 13: GUARANTEE ────────────────────────────────────────── */}
+          {/* ── § 13: THE PROMISE ───────────────────────────────────────── */}
           <section id="guarantee" className="sy sx">
             <div className="max">
-              <SectionMast noVol n="13" label="Risk Reversal · The Guarantee" />
-              <h2 className="sec-h2" style={{ marginBottom: 24 }}>A guarantee no PR agency will ever match.</h2>
-              <div className="emos-guarantee-banner"><p className="emos-guarantee-banner-text"><strong>1 verified media placement in 60 days</strong>, or every dollar back. No negotiation.</p></div>
+              <SectionMast noVol n="13" label="If It Takes Longer · The Promise" />
+              <h2 className="sec-h2" style={{ marginBottom: 24 }}>If placements take longer, I keep working with you.</h2>
+              <div className="emos-guarantee-banner"><p className="emos-guarantee-banner-text"><strong>Did the work and no placement in time?</strong> You get extra live sessions at no extra cost.</p></div>
               <div className="emos-commit-grid">
                 <div className="emos-commit-col">
                   <div className="emos-commit-title emos-commit-title-left">You commit:</div>
@@ -715,10 +715,10 @@ export default function EmosPage() {
                 </div>
                 <div className="emos-commit-col emos-commit-col-right">
                   <div className="emos-commit-title emos-commit-title-right">I commit:</div>
-                  <div className="emos-commit-item emos-commit-item-inv"><span className="emos-commit-check">✓</span><span><strong style={{ color: PAPER }}>Foundation:</strong> 1 verified placement within 60 days of cohort end</span></div>
-                  <div className="emos-commit-item emos-commit-item-inv"><span className="emos-commit-check">✓</span><span><strong style={{ color: PAPER }}>Accelerate:</strong> 2 verified placements within 90 days</span></div>
-                  <div className="emos-commit-item emos-commit-item-inv"><span className="emos-commit-check">✓</span><span>If I miss either: <strong style={{ color: PAPER }}>full refund of the investment</strong></span></div>
-                  <p className="emos-commit-note">EMOS is new, but the playbook behind it isn&#39;t. It&#39;s the same earned-media approach my agency has used for ~13 years, and clients who work it consistently earn placements.</p>
+                  <div className="emos-commit-item emos-commit-item-inv"><span className="emos-commit-check">✓</span><span><strong style={{ color: PAPER }}>Foundation:</strong> work with you towards 1 verified placement within 60 days of cohort end</span></div>
+                  <div className="emos-commit-item emos-commit-item-inv"><span className="emos-commit-check">✓</span><span><strong style={{ color: PAPER }}>Accelerate:</strong> work with you towards 2 verified placements within 90 days</span></div>
+                  <div className="emos-commit-item emos-commit-item-inv"><span className="emos-commit-check">✓</span><span>If the target is missed: <strong style={{ color: PAPER }}>extra live sessions, at no extra cost</strong></span></div>
+                  <p className="emos-commit-note">Editors make the final call, so nobody can honestly guarantee a placement. What I control is the teaching, the pitch reviews and my time, and I stand behind those. The playbook is the one my agency has used for ~13 years.</p>
                   <p className="emos-commit-note" style={{ marginTop: 12 }}>A &ldquo;verified placement&rdquo; counts in any earned form: an article or feature, an expert quote, a podcast interview, or a roundup inclusion, in a recognized outlet that names you. Full terms in the <a href="/refund-policy" style={{ color: "inherit", textDecoration: "underline" }}>Refund Policy</a>.</p>
                 </div>
               </div>
@@ -739,8 +739,8 @@ export default function EmosPage() {
                   { q:"Will this work for my industry?", a:"Yes, provided you have customers, results, or a defensible point of view. The system has produced placements for SaaS, fintech, healthcare, marketplaces, e-commerce, AI, mobility, education, and consumer products." },
                   { q:"When can I expect my first placement?", a:"Most participants submit their first pitches in Week 2 and land their first verified placement within 4 to 6 weeks of cohort end. Tier 1 placements generally take 60 to 120 days from a cold start." },
                   { q:"Will this still work as AI changes search?", a:"Earned media is the most resilient channel against AI-driven shifts. For AI visibility, brand mentions matter even more than backlinks: ChatGPT, Perplexity, and Google's AI Overviews surface the names credible publications talk about, linked or not. Earned coverage gets you both at once: the brand mentions AI cites you for, and the high-authority backlinks that lift your SEO and rank your domain for the terms your buyers use. EMOS doesn't just survive the AI shift; it's built to benefit from it." },
-                  { q:"How exactly does the placement guarantee work?", a:"Foundation: 15 pitches, 1 placement in 60 days. Accelerate: 30 pitches, 2 in 90 days. Miss it and I refund in full. Full terms, and what each side commits to, are in The Guarantee above." },
-                  { q:"When do I pay, and can I change my mind?", a:"Payment is due after the fit call and before the cohort starts, invoiced in USD by SIA Enterprises Inc. If you withdraw before day one you get a full refund, no questions. After day one the placements-or-refund guarantee applies as written." },
+                  { q:"What happens if I don't land a placement?", a:"You get extra live sessions at no extra cost. The targets are 1 placement within 60 days on Foundation and 2 within 90 days on Accelerate. Placements are targets, not guarantees, because editors make the final call. Your side is attending the sessions and sending the pitches: 15 on Foundation, 30 on Accelerate. Full terms are in The Promise above." },
+                  { q:"When do I pay, and can I change my mind?", a:"Payment is due after the fit call and before the cohort starts, invoiced in USD by SIA Enterprises Inc. If you withdraw before day one you get a full refund, no questions. After day one the fee is not refundable, except for anything I promised and did not deliver." },
                   { q:"What are the EMOS tools? And do I really get them free?", a:"Yes. Cohort 1 founding members get free 3-month access. The Journo Outreach Checklist tracks every pitch, follow-up, and placement, and is included on both tracks. Accelerate adds the full suite: PressIQ [Beta], the PR pitch scorer that grades your pitch on mechanics, personalization, and strength; and JournoCollabIQ [Beta], which surfaces the journalists most likely to respond by beat and coverage fit." },
                 ].map(item => (
                   <div className="emos-acc-item" key={item.q}>

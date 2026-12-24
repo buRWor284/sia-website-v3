@@ -90,15 +90,15 @@ const CURRENT: ReadonlyArray<CurrentVenture> = [
   },
   {
     tag: "Productised Framework",
-    name: "EMOS",
-    role: "Creator",
+    name: "EMOS HQ",
+    role: "Founder",
     status: "Active",
     tagline: "Own your authority. Stop renting it.",
     services: ["Earned Media Playbooks", "Digital PR Frameworks", "SEO-PR Integration", "Authority Acceleration"],
     description:
-      "EMOS — the Earned Media Operating System — is the productised version of the methodology DMR.agency has refined over a decade. It gives marketing teams and solo operators the exact frameworks, templates, and workflows to build an earned media engine without starting from scratch.",
-    cta: "Explore EMOS →",
-    ctaUrl: "https://dmr.agency/earnedmediaos/",
+      "EMOS HQ is the company behind EMOS, the Earned Media Operating System: the method DMR.agency has refined over a decade. Teams run it themselves on the EMOS Platform, learn it in the EMOS Academy, or have it built inside the company through an EMOS Residency.",
+    cta: "Explore EMOS HQ →",
+    ctaUrl: "/emoshq",
   },
 ];
 
@@ -800,7 +800,7 @@ function ClosingCTA() {
           {[
             { label: "Work With DMR.agency →", href: "https://dmr.agency", primary: true },
             { label: "Book a Speaking Slot →", href: "/speaking", primary: false },
-            { label: "Explore EMOS →", href: "https://dmr.agency/earnedmediaos/", primary: false },
+            { label: "Explore EMOS HQ →", href: "/emoshq", primary: false },
           ].map(({ label, href, primary }) => (
             <a
               key={label}

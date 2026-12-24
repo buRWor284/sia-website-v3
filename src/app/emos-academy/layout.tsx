@@ -38,8 +38,8 @@ const FAQ = [
     a: "Earned media is the most resilient channel against AI-driven shifts. For AI visibility, brand mentions matter even more than backlinks: ChatGPT, Perplexity, and Google's AI Overviews surface the names credible publications talk about, linked or not. Earned coverage gets you both at once: the brand mentions AI cites you for, and the high-authority backlinks that lift your SEO and rank your domain for the terms your buyers use. EMOS doesn't just survive the AI shift; it's built to benefit from it.",
   },
   {
-    q: "How exactly does the placement guarantee work?",
-    a: "Foundation: 15 pitches, 1 placement in 60 days. Accelerate: 30 pitches, 2 in 90 days. Miss it and I refund in full. Full terms, and what each side commits to, are in The Guarantee above.",
+    q: "What happens if I don't land a placement?",
+    a: "You get extra live sessions at no extra cost. The targets are 1 placement within 60 days on Foundation and 2 within 90 days on Accelerate. Placements are targets, not guarantees, because editors make the final call. Your side is attending the sessions and sending the pitches: 15 on Foundation, 30 on Accelerate. Full terms are in The Promise above.",
   },
   {
     q: "What are the EMOS tools? And do I really get them free?",

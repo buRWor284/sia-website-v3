@@ -44,7 +44,7 @@ const sections: { n: string; heading: string; body: React.ReactNode }[] = [
       <p>
         Refunds are governed by our{" "}
         <a href="/refund-policy" style={{ color: INK, textDecoration: "underline" }}>Refund Policy</a>,
-        which includes our placements-or-refund guarantee.
+        which also covers the extra sessions included with the EMOS Academy.
       </p>
     ),
   },

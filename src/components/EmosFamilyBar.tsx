@@ -9,7 +9,7 @@ import Link from "next/link";
 // use CSS classes, Tailwind, or inline tokens alike.
 
 const ITEMS = [
-  { key: "hub", label: "EMOS home", href: "/emoshq" },
+  { key: "hub", label: "EMOS HQ home", href: "/emoshq" },
   { key: "platform", label: "Platform · run it yourself", href: "/emos-platform" },
   { key: "academy", label: "Academy · learn it with a cohort", href: "/emos-academy" },
   { key: "residency", label: "Residency · built inside your company", href: "/emos-residency" },
@@ -46,7 +46,7 @@ export function EmosFamilyBar({ current }: { current: EmosFamilyKey }) {
           flex: "0 0 auto",
         }}
       >
-        EMOS · One method, three ways
+        EMOS HQ · One method, three ways
       </span>
       {ITEMS.map((it) => {
         const isCurrent = it.key === current;

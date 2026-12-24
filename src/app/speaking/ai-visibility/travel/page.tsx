@@ -134,7 +134,7 @@ const QA: ReadonlyArray<[string, string]> = [
 const STATS: ReadonlyArray<[string, string]> = [
   ["22", "years in tech, marketing and sales, the last 13 as CEO of DMR.agency"],
   ["1.5M", "organic visitors grown, Ridester"],
-  ["50+", "international speaking engagements, across various countries"],
+  ["20+", "talks and workshops, across various countries"],
   ["~500", "biggest live audience"],
 ];
 

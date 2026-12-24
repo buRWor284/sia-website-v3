@@ -537,7 +537,7 @@ export function PlatformLanding({ signedIn, signedInEmail }: { signedIn: boolean
             <span style={{ alignSelf: "flex-start", border: `1px solid ${INK}`, fontFamily: GROT, fontWeight: 800, fontSize: 10.5, letterSpacing: ".16em", textTransform: "uppercase", padding: "4px 10px 5px" }}>EMOS Academy · Done with you</span>
             <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 40, lineHeight: 1, margin: "20px 0 0" }}>From $2,000<span style={{ fontSize: 18, fontWeight: 400, color: INK55, whiteSpace: "nowrap" }}> one-time</span></p>
             <p style={{ ...serifBody, margin: "16px 0 18px", textWrap: "pretty" }}>
-              For founders 3 to 12 months from a Series A who want the system installed inside their team. Five founders per cohort, one live call a week, 4 to 8 weeks, and a placements-or-refund guarantee.
+              For founders 3 to 12 months from a Series A who want the system installed inside their team. Five founders per cohort, one live call a week, 4 to 8 weeks, and extra sessions if placements take longer.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 24px", display: "flex", flexDirection: "column", gap: 10 }}>
               <li style={li}><span style={tickOut} aria-hidden="true" />Founding cohort members get EMOS tools free for three months</li>

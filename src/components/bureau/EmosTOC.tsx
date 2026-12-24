@@ -18,7 +18,7 @@ const ITEMS: ReadonlyArray<{ id: string; label: string }> = [
   { id: "fit", label: "§ 10 · Fit Check" },
   { id: "calculator", label: "§ 11 · The Math" },
   { id: "pricing", label: "§ 12 · Investment" },
-  { id: "guarantee", label: "§ 13 · Guarantee" },
+  { id: "guarantee", label: "§ 13 · The Promise" },
   { id: "faq", label: "§ 14 · FAQ" },
 ];
 

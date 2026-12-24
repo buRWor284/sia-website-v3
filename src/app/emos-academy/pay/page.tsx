@@ -186,7 +186,7 @@ export default function EmosPayPage() {
                   {[
                     "Group cohort format",
                     "30-day Slack access",
-                    "1 placement guaranteed in 60 days",
+                    "Target: 1 placement in 60 days",
                     "The Journo Outreach Checklist",
                   ].map((feat) => (
                     <div
@@ -316,7 +316,7 @@ export default function EmosPayPage() {
                     "Done-with-you first 5 placements",
                     "Group + 1-on-1 strategy calls",
                     "90-day Slack access",
-                    "2 placements guaranteed in 90 days",
+                    "Target: 2 placements in 90 days",
                     "Priority pitch reviews (4 hrs)",
                     "VA sourcing module",
                     "Linkable asset build (Weeks 5 to 8)",
@@ -382,7 +382,7 @@ export default function EmosPayPage() {
               </div>
             </div>
 
-            {/* ── Guarantee reminder ── */}
+            {/* ── Extra sessions promise ── */}
             <div
               style={{
                 marginTop: 40,
@@ -401,9 +401,10 @@ export default function EmosPayPage() {
                   margin: 0,
                 }}
               >
-                <strong>Placements-or-refund guarantee.</strong> Foundation: 1
-                verified placement in 60 days. Accelerate: 2 in 90 days. Miss
-                either target and every dollar comes back.
+                <strong>Extra sessions if you need them.</strong> Targets: 1 verified
+                placement in 60 days on Foundation, 2 in 90 days on Accelerate. If
+                you do the work and miss the target, you get extra live sessions at
+                no extra cost.
               </p>
             </div>
 

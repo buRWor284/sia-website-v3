@@ -111,7 +111,7 @@ export default function CredentialRows() {
           lineHeight: 1.5,
         }}
       >
-        Four countries on stage. Live audiences up to ~500.
+        Various countries on stage. Live audiences up to ~500.
       </p>
 
       {/* ── Press ── */}

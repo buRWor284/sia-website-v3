@@ -25,7 +25,7 @@ import {
 } from "@/lib/tokens";
 
 // ── EMOS apply URL (separate from bureau Calendly) ───────────────────────────
-const EMOS_APPLY = "https://dmr.agency/earnedmediaos/apply/";
+const EMOS_APPLY = "/emos-academy/apply";
 
 // ── Semantic spot colours ────────────────────────────────────────────────────
 const GREEN = "#3e6b45";   // positive / owned / EMOS
@@ -391,7 +391,7 @@ const EMOSReveal = ({ st, set }: { st: CalcState; set: (p: Partial<CalcState>) =
           }}>
             <span style={{ fontFamily: GROT, fontSize: 14 }}>🛡</span>
             <span style={{ fontFamily: SERIF, fontSize: 14, color: INK }}>
-              <strong>1 verified placement in 60 days</strong>, or every dollar back.
+              <strong>Do the work and no placement in time?</strong> Extra live sessions, free.
             </span>
           </div>
         </div>
@@ -638,8 +638,8 @@ const CTABlock = ({ st, variant }: { st: CalcState; variant: "mid" | "close" }) 
                 color: "rgba(250,250,250,.85)", lineHeight: 1.55, maxWidth: 600,
               }}>
                 The system, the contacts, and the live placements, all in one cohort.
-                Alumni have gone on to land Forbes, HBR, HuffPost, and 50+ publications
-                without ever paying an agency again.
+                It is the same method that has earned my agency&apos;s clients coverage in
+                Forbes, Yahoo, Business Insider and MSN.
               </p>
               <div style={{ marginTop: 32, display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
                 <a href={EMOS_APPLY} target="_blank" rel="noopener noreferrer" style={{

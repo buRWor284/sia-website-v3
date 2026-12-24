@@ -21,12 +21,12 @@ import "./emoshq.css";
 // screenshots under /assets/emos-platform, testimonial photos, the headshot.
 // emoshq.com/* fallback redirects here (next.config.ts).
 export const metadata: Metadata = {
-  title: "EMOS · Earned Media Operating System · Platform, Academy, Residency",
+  title: "EMOS HQ · Earned Media Operating System · Platform, Academy, Residency",
   description:
-    "One earned media method, used on 300+ client accounts since 2013, available three ways: run it yourself on the EMOS Platform, learn it in the EMOS Academy, or have it built inside your company in an EMOS Residency.",
+    "EMOS HQ is the home of EMOS: one earned media method, used on 300+ client accounts since 2013, available three ways: run it yourself on the EMOS Platform, learn it in the EMOS Academy, or have it built inside your company in an EMOS Residency.",
   alternates: { canonical: "/emoshq" },
   openGraph: {
-    title: "EMOS · Earned Media Operating System",
+    title: "EMOS HQ · Earned Media Operating System",
     description: "Find the story. Pitch the right journalist. Keep the proof. Three ways to run it: Platform, Academy, Residency.",
     url: "https://www.syedirfanajmal.com/emoshq",
     type: "website",
@@ -102,7 +102,7 @@ export default function EmosHubPage() {
             <div style={{ maxWidth: "1312px", margin: "0 auto", padding: "12px clamp(20px,4vw,56px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px 24px" }}>
               <Link href="/emoshq" style={{ display: "flex", alignItems: "center", gap: "14px", textDecoration: "none", flex: "0 0 auto" }}>
                 <span style={{ background: "#1a1410", color: "#f5b81f", fontFamily: "var(--font-grot)", fontWeight: "900", fontSize: "15px", letterSpacing: ".28em", padding: "8px 8px 8px 12px", lineHeight: "1" }}>
-                  EMOS
+                  EMOS HQ
                 </span>
                 <span className="hq-wide">
                   <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", letterSpacing: ".12em", textTransform: "uppercase", color: "rgba(26,20,16,.7)" }}>
@@ -331,7 +331,7 @@ export default function EmosHubPage() {
                       You get
                     </span>
                     <span>
-                      Five founders per cohort, one live call a week, real pitches to real journalists from week two, the EMOS tools included, and a placements-or-refund guarantee.
+                      Five founders per cohort, one live call a week, real pitches to real journalists from week two, the EMOS tools included, and extra sessions if placements take longer.
                     </span>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "76px 1fr", gap: "12px", padding: "14px 0", fontSize: "16px", lineHeight: "1.45" }}>
@@ -494,13 +494,13 @@ export default function EmosHubPage() {
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1.15fr 1.15fr 1.15fr", borderTop: "1px solid rgba(26,20,16,.15)" }}>
                       <div style={{ padding: "14px 18px", fontFamily: "var(--font-mono)", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase" }}>
-                        Guarantee
+                        If it is not working
                       </div>
                       <div style={{ padding: "14px 18px", borderLeft: "1px solid rgba(26,20,16,.15)" }}>
                         Cancel any time
                       </div>
                       <div style={{ padding: "14px 18px", borderLeft: "1px solid rgba(26,20,16,.15)", background: "#e8e0cc" }}>
-                        Placements or a full refund
+                        Extra live sessions, free
                       </div>
                       <div style={{ padding: "14px 18px", borderLeft: "1px solid rgba(26,20,16,.15)" }}>
                         Agreed per company
@@ -751,7 +751,7 @@ export default function EmosHubPage() {
                     SPEAKER
                   </span>
                   <span style={{ padding: "12px 14px", fontSize: "15px", lineHeight: "1.4", alignSelf: "center" }}>
-                    50+ international talks
+                    20+ talks and workshops
                   </span>
                 </div>
               </div>
@@ -835,7 +835,7 @@ export default function EmosHubPage() {
                 </Link>
                 <Link href="/emos-academy" style={{ textDecoration: "none", border: "1px solid #1a1410", padding: "28px", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "space-between" }} className="hq-h3">
                   <p style={{ margin: "0", fontSize: "clamp(22px,2vw,28px)", lineHeight: "1.3", fontStyle: "italic", textWrap: "pretty" }}>
-                    &quot;I want to learn the method properly, with other founders, and I want a guarantee.&quot;
+                    &quot;I want to learn the method properly, with other founders and someone coaching me through it.&quot;
                   </p>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
                     <span style={{ background: "#f5b81f", border: "1px solid #1a1410", fontFamily: "var(--font-mono)", fontSize: "11px", letterSpacing: ".12em", padding: "5px 10px" }}>
@@ -906,7 +906,7 @@ export default function EmosHubPage() {
           <footer style={{ background: "#f1ebde", borderTop: "1px solid #1a1410" }}>
             <div style={{ maxWidth: "1312px", margin: "0 auto", padding: "22px clamp(20px,4vw,56px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 28px" }}>
               <Link href="/emoshq" style={{ textDecoration: "none", background: "#1a1410", color: "#f5b81f", fontFamily: "var(--font-grot)", fontWeight: "900", fontSize: "13px", letterSpacing: ".28em", padding: "7px 7px 7px 11px", lineHeight: "1" }}>
-                EMOS
+                EMOS HQ
               </Link>
               <a href="https://www.syedirfanajmal.com/" style={{ fontFamily: "var(--font-grot)", fontWeight: "700", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase" }}>
                 Built and run by Syed Irfan Ajmal ↗

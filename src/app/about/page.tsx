@@ -814,10 +814,10 @@ const Outro = () => (
           Free resources →
         </a>
         <a
-          href="/emos-academy"
+          href="/emoshq"
           style={{ padding: "16px 26px", background: YEL, color: INK, textDecoration: "none", fontFamily: GROT, fontWeight: 800, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase" }}
         >
-          EMOS →
+          EMOS HQ →
         </a>
         <a
           href={CALENDLY}

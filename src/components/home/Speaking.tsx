@@ -56,7 +56,7 @@ export const SpeakingBand = () => (
         >
           Stages across
           <br />
-          <span style={{ fontStyle: "italic", color: YEL }}>four countries.</span>
+          <span style={{ fontStyle: "italic", color: YEL }}>various countries.</span>
         </h2>
         <p
           style={{

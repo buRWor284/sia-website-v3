@@ -278,7 +278,7 @@ export default function EmosResidencyPage() {
             <div>
               <img src="/assets/headshot.jpg" alt="Syed Irfan Ajmal" loading="lazy" />
               <div className="res-cred"><span>Written and cited in</span><a href={FORBES_AUTHOR_PAGE} target="_blank" rel="noopener noreferrer">Forbes Middle East</a>, HuffPost, TNW, <a href={HBR_CASE_STUDY} target="_blank" rel="noopener noreferrer">HBR (case study)</a></div>
-              <div className="res-cred"><span>Speaker</span>50+ international talks</div>
+              <div className="res-cred"><span>Speaker</span>20+ talks and workshops</div>
             </div>
             <div>
               <h2 className="res-h3" style={{ fontSize: 30, marginTop: 0 }}>Someone who has been on both sides of the journalist&apos;s inbox.</h2>

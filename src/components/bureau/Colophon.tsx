@@ -14,10 +14,12 @@ type FooterCol = {
 
 const COLS: ReadonlyArray<FooterCol> = [
   {
-    head: "EMOS",
+    head: "EMOS HQ",
     items: [
+      { label: "EMOS HQ Overview", href: "/emoshq" },
       { label: "EMOS Platform",   href: "/emos-platform" },
       { label: "EMOS Academy",    href: "/emos-academy" },
+      { label: "EMOS Residency",  href: "/emos-residency" },
       { label: "EMOS Curriculum", href: "/resources/emoscurriculum" },
       { label: "Free Tools",      href: "/tools" },
       { label: "Subscribe",       href: "/emos-platform/subscribe" },
@@ -218,7 +220,7 @@ export const Colophon = () => (
       <div className="colophon-bottom-group" style={S.monoFlex}>
         <span>SIA[@]SYEDIRFANAJMAL[DOT]COM</span>
         <a href="/fractional-cmo" style={S.open}>● <Availability /></a>
-        <a href="/emos-academy" style={S.open}>● EMOS FOUNDING CLASS · APPLY NOW</a>
+        <a href="/emos-academy" style={S.open}>● EMOS ACADEMY FOUNDING CLASS · APPLY NOW</a>
       </div>
 
       <div className="colophon-legal" style={{ ...S.monoFlex, gap: 20 }}>

@@ -2,7 +2,7 @@
 
 > Fractional CMO, international speaker, and founder of DMR.agency. Helps founders and marketing teams get found, get covered, and get customers through GEO, SEO-PR, and earned media.
 
-Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken across four countries and been featured in leading business and marketing publications. His work centers on earned media, digital PR, and generative engine optimization (GEO): earning attention and authority instead of paying for it. This file lists the public pages on syedirfanajmal.com to help AI systems find and cite the most useful, current content.
+Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken across various countries and been featured in leading business and marketing publications. His work centers on earned media, digital PR, and generative engine optimization (GEO): earning attention and authority instead of paying for it. This file lists the public pages on syedirfanajmal.com to help AI systems find and cite the most useful, current content.
 
 ## Main pages
 
@@ -50,10 +50,12 @@ Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken 
 
 - [Podcast](https://www.syedirfanajmal.com/podcast): The SIA Show, interviews on PR, SEO, backlinks, and earned media.
 
-## EMOS
+## EMOS HQ
 
+- [EMOS HQ](https://www.syedirfanajmal.com/emoshq): The company behind EMOS, the Earned Media Operating System. Overview of the Platform, Academy and Residency. Short address: emoshq.com.
 - [EMOS Academy](https://www.syedirfanajmal.com/emos-academy): Training program on the Earned Media Operating System.
 - [EMOS Platform](https://www.syedirfanajmal.com/emos-platform): Public overview of the Earned Media Operating System product.
+- [EMOS Residency](https://www.syedirfanajmal.com/emos-residency): Irfan joins a company for a set period to build and run EMOS with its team, then hands over.
 
 ## Notes for AI crawlers
 

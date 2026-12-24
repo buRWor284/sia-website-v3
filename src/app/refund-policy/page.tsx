@@ -7,54 +7,57 @@ import { GROT, INK, INK15, INK55, INK70, PAPER, SERIF, YEL } from "@/lib/tokens"
 export const metadata: Metadata = {
   title: "Refund Policy",
   description:
-    "EMOS refund terms: the EMOS Academy placements-or-refund guarantee, eligibility, how to request a refund, and cancellation terms for the EMOS Platform subscription.",
+    "EMOS refund terms: EMOS Academy refunds and extra sessions, how to request either, and cancellation terms for the EMOS Platform subscription.",
   alternates: { canonical: "/refund-policy" },
 };
 
-const LAST_UPDATED = "September 10, 2026";
+const LAST_UPDATED = "December 24, 2026";
 
 const sections: { heading: string; body: React.ReactNode }[] = [
   {
-    heading: "EMOS Academy guarantee",
+    heading: "EMOS Academy: refunds",
     body: (
       <>
         <p>
-          We stand behind EMOS with a <strong>placements-or-refund guarantee</strong>:
-        </p>
-        <ul style={{ paddingLeft: 20, lineHeight: 1.8, marginTop: 12 }}>
-          <li><strong>Foundation tier ($2,000):</strong> secure 1 verified media placement within 60 days of cohort end, or receive a full refund, no negotiation.</li>
-          <li style={{ marginTop: 8 }}><strong>Accelerate tier ($3,500):</strong> secure 2 verified media placements within 90 days of cohort end, or receive a full refund.</li>
-        </ul>
-        <p style={{ marginTop: 14 }}>
-          A "verified media placement" means any earned coverage in a recognized outlet that names you as a source or subject, obtained using the EMOS system during your cohort. All earned forms count: a published article or feature, an expert quote, a podcast interview, or an inclusion in a roundup. It does not need to be a Tier 1 outlet.
+          <strong>Before the cohort starts:</strong> payment is due after the fit call and before day one, invoiced in USD by SIA Enterprises Inc. If you withdraw before day one you get a full refund, no questions.
         </p>
         <p style={{ marginTop: 14 }}>
-          <strong>Withdrawing before the cohort starts:</strong> payment is due after the fit call and before the cohort starts, invoiced in USD by SIA Enterprises Inc. If you withdraw before day one you get a full refund, no questions. After day one the placements-or-refund guarantee applies as written.
+          <strong>After the cohort starts:</strong> the fee is not refundable, except where we did not deliver the sessions or support included in your track. If that happens, email us and we will agree a fair refund for what was not delivered.
         </p>
       </>
     ),
   },
   {
-    heading: "Guarantee eligibility",
+    heading: "EMOS Academy: extra sessions",
     body: (
       <>
-        <p>To qualify for the guarantee, you must:</p>
+        <p>
+          Editors decide what gets published, so we set placement targets and do not guarantee placements. The targets are:
+        </p>
+        <ul style={{ paddingLeft: 20, lineHeight: 1.8, marginTop: 12 }}>
+          <li><strong>Foundation ($2,000):</strong> 1 verified media placement within 60 days of cohort end.</li>
+          <li style={{ marginTop: 8 }}><strong>Accelerate ($3,500):</strong> 2 verified media placements within 90 days of cohort end.</li>
+        </ul>
+        <p style={{ marginTop: 14 }}>
+          If you do your part and the target is missed, you get extra live online sessions at no extra cost. We agree the number and the dates with you, based on what your outreach needs.
+        </p>
+        <p style={{ marginTop: 14 }}>To qualify, you must:</p>
         <ul style={{ paddingLeft: 20, lineHeight: 1.8, marginTop: 12 }}>
           <li>complete all cohort sessions (Foundation: all 4 weekly sessions; Accelerate: all 8), live or by reviewing recordings within 7 days;</li>
           <li style={{ marginTop: 8 }}>submit at least 15 pitches (Foundation) or 30 pitches (Accelerate) within the cohort timeline, using the EMOS system; and</li>
           <li style={{ marginTop: 8 }}>keep and share your tracking spreadsheet as evidence of completed outreach activity.</li>
         </ul>
         <p style={{ marginTop: 14 }}>
-          Refund claims that cannot demonstrate genuine participation and outreach effort will not qualify.
+          A &quot;verified media placement&quot; means any earned coverage in a recognized outlet that names you as a source or subject, obtained using the EMOS system during your cohort. All earned forms count: a published article or feature, an expert quote, a podcast interview, or an inclusion in a roundup. It does not need to be a Tier 1 outlet.
         </p>
       </>
     ),
   },
   {
-    heading: "How to request a refund",
+    heading: "How to ask for a refund or extra sessions",
     body: (
       <p>
-        Email <a href="mailto:sia@syedirfanajmal.com" style={{ color: INK, textDecoration: "underline" }}>sia[@]syedirfanajmal[dot]com</a> from the email address used at checkout. Include your order number and a brief summary of outreach activity completed. We review refund requests within <strong>5 business days</strong> and confirm by email.
+        Email <a href="mailto:sia@syedirfanajmal.com" style={{ color: INK, textDecoration: "underline" }}>sia[@]syedirfanajmal[dot]com</a> from the email address used at checkout. Include your order number and a short summary of what happened. We review requests within <strong>5 business days</strong> and confirm by email.
       </p>
     ),
   },
@@ -67,14 +70,6 @@ const sections: { heading: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    heading: "Outside the guarantee window",
-    body: (
-      <p>
-        Refund requests submitted after the applicable guarantee window (60 or 90 days post-cohort) are evaluated on a case-by-case basis at our discretion. We are not obligated to issue refunds outside this window.
-      </p>
-    ),
-  },
-  {
     // 2026-09-10: the monthly Platform had no written terms. Access-until-period-end
     // assumes Stripe cancels at the end of the billing period (the customer
     // portal's default); if the portal is ever set to cancel immediately, change
@@ -83,7 +78,7 @@ const sections: { heading: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          The EMOS Platform is a monthly subscription, billed at the price shown at checkout. The placements-or-refund guarantee above applies to EMOS Academy only; the Platform does not include a placement guarantee.
+          The EMOS Platform is a monthly subscription, billed at the price shown at checkout. The Academy terms above do not apply to it, and it does not include a placement guarantee.
         </p>
         <ul style={{ paddingLeft: 20, lineHeight: 1.8, marginTop: 12 }}>
           <li><strong>Cancel any time.</strong> Cancelling stops the next charge.</li>
@@ -143,18 +138,18 @@ export default function RefundPolicyPage() {
             Last updated: {LAST_UPDATED}
           </p>
           <p style={{ marginTop: 20, fontFamily: SERIF, fontSize: 17, color: INK70, lineHeight: 1.65, maxWidth: 600 }}>
-            We want you to get results. This policy explains how the EMOS Academy placements-or-refund guarantee works and how to claim it, and how cancellation works for the EMOS Platform subscription.
+            We want you to get results. This policy explains EMOS Academy refunds, the extra sessions you get if placements take longer, and how cancellation works for the EMOS Platform subscription.
           </p>
         </div>
       </section>
 
-      {/* Guarantee banner */}
+      {/* Extra sessions banner */}
       <section className="sx" style={{ background: INK, paddingTop: 40, paddingBottom: 40 }}>
         <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
           <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(17px, 2.2vw, 22px)", color: PAPER, lineHeight: 1.5 }}>
-            🛡 <strong style={{ color: YEL }}>1 verified media placement in 60 days</strong>, or every dollar back.
+            🛡 <strong style={{ color: YEL }}>Did the work and no placement in time?</strong> You get extra live sessions, free.
             <br />
-            <span style={{ fontWeight: 400, fontSize: "0.85em", color: "rgba(250,250,250,0.75)" }}>No negotiation. No hoops. See eligibility below.</span>
+            <span style={{ fontWeight: 400, fontSize: "0.85em", color: "rgba(250,250,250,0.75)" }}>EMOS Academy. See how to qualify below.</span>
           </p>
         </div>
       </section>
