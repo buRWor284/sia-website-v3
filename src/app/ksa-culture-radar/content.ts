@@ -13,6 +13,9 @@
  * TO REFRESH: change WINDOW, then re-run for each topic key in `keys`:
  *   select topic, sum(article_count) from signaliq_daily_counts
  *   where day between '<from>' and '<to>' group by topic;
+ * The Grand Prix English key is 'saudi arabian grand prix', the official name
+ * English papers use. 'saudi grand prix' (the first version of this page) finds
+ * about 1 in 19 of those articles and wrongly put Arabic ahead.
  * Every ratio, total, percentage and chart is calculated from these numbers.
  * The prose is a judgement about them, so re-read it after each refresh.
  *
@@ -58,7 +61,7 @@ export const PRESS = {
   cinema: { en: 30, ar: 124, arChecked: true },
   film: { en: 13, ar: 12, arChecked: false },
   motorsport: { en: 22, arChecked: false },
-  grandPrix: { en: 5, ar: 10, arChecked: true },
+  grandPrix: { en: 96, ar: 10, arChecked: true },
   esports: { en: 12, ar: 5, arChecked: false },
 } satisfies Record<string, Press>;
 
@@ -68,6 +71,8 @@ const PART = {
   nationalDayFirst8: 410,
   /** Saudi football, Arabic, 7 to 13 Dec 2026. */
   footballBusiestWeek: 61,
+  /** Arabic phrase "Saudi films" (ar:الأفلام السعودية), whole window. */
+  saudiFilmsArabic: 120,
 };
 
 export interface CultureSignal {
@@ -159,7 +164,7 @@ export const SIGNALS: CultureSignal[] = [
     group: "entertainment",
     press: PRESS.esportsWorldCup,
     forBrands:
-      "The one clear English story here. Use it to reach the world. If you need a Saudi audience, plan around the weeks the event is in Riyadh, and confirm the host city before you commit.",
+      "Once the event is over, this is an English story. Use it to reach the world. If you need a Saudi audience, plan around the weeks the event is in Riyadh, and confirm the host city before you commit.",
     facts:
       "The 2026 edition moved from Riyadh to Paris, its first outside Saudi Arabia, with a $75 million prize pool. AG.AL won the club title and ended Team Falcons' two-year run. Riyadh is still due to host in 2027.",
     sources: [
@@ -167,7 +172,7 @@ export const SIGNALS: CultureSignal[] = [
       S("Dot Esports, Aug 2026", "https://dotesports.com/general/news/esports-world-cup-2026-championship"),
       S("The Esports Advocate, 10 Dec 2026", "https://esportsadvocate.net/2026/12/esl-pro-league-season-25-saudi-arabia-stockholm/"),
     ],
-    note: "This is the quiet part of the year. The event ran in July and August; section 03 compares those months.",
+    note: "This is the quiet part of the year. The event ran in July and August; section 04 compares those months.",
   },
   {
     id: "saudi-cinema",
@@ -184,15 +189,15 @@ export const SIGNALS: CultureSignal[] = [
   },
   {
     id: "saudi-grand-prix",
-    name: "Saudi Grand Prix",
+    name: "Saudi Arabian Grand Prix",
     ar: "جائزة السعودية الكبرى",
     group: "sport",
-    thin: true,
     press: PRESS.grandPrix,
     forBrands:
-      "Out of season. The 2026 race was cancelled, and Jeddah is due to return on 19 to 21 March 2027. In past race months the bigger story was in Arabic.",
-    facts: "",
+      "A global story that happens to be held in Jeddah. English led by a wide margin in both race months we could compare, so use it to reach the world. Do not count on it to reach Saudi readers in Arabic.",
+    facts: "The 2026 race was cancelled. Jeddah is due to return on 19 to 21 March 2027.",
     sources: [S("List Magazine, Sep 2026", "https://www.listmag.com/en/see-do/events-entertainment/saudi-arabian-grand-prix-jeddah-corniche-details")],
+    note: "Out of season, and Arabic is only ten articles here. Section 04 compares the race months. We count \"Saudi Arabian Grand Prix\", the name English papers use.",
   },
   {
     id: "saudi-film-industry",
@@ -201,7 +206,7 @@ export const SIGNALS: CultureSignal[] = [
     group: "entertainment",
     thin: true,
     press: PRESS.film,
-    forBrands: "Real money, little coverage in either language. Saudi films took more than SAR 100 million at the 2026 box office.",
+    forBrands: `Real money, little English coverage. Saudi films took more than SAR 100 million at the 2026 box office. Arabic writers mostly use another phrase, "Saudi films", which appears in ${PART.saudiFilmsArabic} articles over the same dates.`,
     facts: "",
     sources: [S("Deadline, Dec 2026", "https://deadline.com/2026/12/saudi-box-office-1b-riyals-2026-milestone-1237244097/")],
   },
@@ -254,7 +259,7 @@ export const CALENDAR = {
   ],
 };
 
-/* ---- § 03: does the language follow the event? Same nightly table, full
+/* ---- § 04: does the language follow the event? Same nightly table, full
    calendar months. Only these three topics have history before 23 Sep 2026.
    Riyadh Season = October to February. ---- */
 export interface HomeRow {
@@ -273,25 +278,89 @@ export const HOME_TEST: HomeRow[] = [
   { event: "Riyadh Season", when: "Oct 2024 to Feb 2025", where: "Riyadh", home: true, en: 1867, ar: 3337 },
   { event: "Riyadh Season", when: "Oct 2025 to Feb 2026", where: "Riyadh", home: true, en: 866, ar: 1464 },
   { event: "Riyadh Season", when: "1 Oct to 23 Dec 2026", where: "Riyadh", home: true, en: 327, ar: 786 },
-  { event: "Saudi Grand Prix", when: "Mar 2024", where: "Jeddah", home: true, en: 88, ar: 168 },
-  { event: "Saudi Grand Prix", when: "Apr 2025", where: "Jeddah", home: true, en: 51, ar: 287 },
+  { event: "Saudi Arabian Grand Prix", when: "Mar 2024", where: "Jeddah", home: true, en: 1666, ar: 168 },
+  { event: "Saudi Arabian Grand Prix", when: "Apr 2025", where: "Jeddah", home: true, en: 932, ar: 287 },
 ];
 /** Riyadh Season between editions, March to September. */
 const QUIET = { y2024: { en: 1314, ar: 2497 }, y2025: { en: 1045, ar: 863 }, y2026: { en: 376, ar: 395 } };
 
 const ewc = HOME_TEST.filter((r) => r.event === "Esports World Cup");
+const gp = HOME_TEST.filter((r) => r.event === "Saudi Arabian Grand Prix");
+/** How far a count fell, in percent. */
+const drop = (from: number, to: number): number => Math.round((1 - to / from) * 100);
+
+/** Riyadh Season on the same dates each year, 1 October to 23 December. */
+const SEASON_AUTUMN = {
+  y2023: { en: 647, ar: 2637 },
+  y2024: { en: 1077, ar: 2029 },
+  y2025: { en: 587, ar: 964 },
+  y2026: { en: 327, ar: 786 },
+};
+/** All 142 Arabic topics SignalIQ has tracked since 2023, same dates, so a fall
+ *  in one topic can be told apart from a smaller database. */
+const ALL_ARABIC_AUTUMN = { y2023: 162301, y2026: 168972 };
+/** Saudi Pro League, Arabic, all 13 Fridays and all 13 Sundays, 23 Sep to 22 Dec 2026. */
+const LEAGUE_DAYS = { friday: 511, sunday: 236 };
+
+/* ---- § 01, what stands out. Every figure is calculated from the counts in
+   this file. ---- */
+export interface Insight {
+  val: string;
+  unit: string;
+  h: string;
+  t: string;
+  src?: SourceLink[];
+}
+export const INSIGHTS: Insight[] = [
+  {
+    val: `${times(gp[0].en, gp[0].ar)}x`,
+    unit: "as many English articles as Arabic, Jeddah race month 2024",
+    h: "Held in Saudi Arabia does not mean an Arabic story.",
+    t: `Formula 1 in Jeddah had ${fmt(gp[0].en)} English articles and ${gp[0].ar} Arabic in March 2024, then ${gp[1].en} and ${gp[1].ar} in April 2025. Riyadh Season, football and National Day run the other way. Our reading: global brands make English news, and home-grown events make Arabic news.`,
+  },
+  {
+    val: `${drop(ewc[1].ar, ewc[2].ar)}%`,
+    unit: "fewer Arabic articles on the Esports World Cup, 2025 to 2026",
+    h: "The move to Paris barely touched the English coverage.",
+    t: `English went from ${ewc[1].en} articles to ${ewc[2].en}, down ${drop(ewc[1].en, ewc[2].en)} percent. Arabic went from ${ewc[1].ar} to ${ewc[2].ar}. Arabic had already fallen the year before, so the move may not be the only cause.`,
+  },
+  {
+    val: `${drop(SEASON_AUTUMN.y2023.ar, SEASON_AUTUMN.y2026.ar)}%`,
+    unit: "fewer Arabic articles on Riyadh Season, autumn 2023 to autumn 2026",
+    h: "Press coverage is a poor guide to crowds.",
+    t: `From 1 October to 23 December, Riyadh Season had ${fmt(SEASON_AUTUMN.y2023.ar)} Arabic articles in 2023, ${fmt(SEASON_AUTUMN.y2024.ar)} in 2024, ${SEASON_AUTUMN.y2025.ar} in 2025 and ${SEASON_AUTUMN.y2026.ar} in 2026. Yet the 2024-25 edition drew a record 20 million visitors. The database did not shrink: Arabic coverage of everything we track rose ${Math.round((ALL_ARABIC_AUTUMN.y2026 / ALL_ARABIC_AUTUMN.y2023 - 1) * 100)} percent over the same dates.`,
+    src: [S("SPA, 18 Feb 2025", "https://www.spa.gov.sa/en/N2265408")],
+  },
+  {
+    val: `${PRESS.cinema.en}`,
+    unit: "English articles naming Saudi cinema, in 92 days",
+    h: "Cinema is big money and small news in English.",
+    t: `The Saudi box office passed SAR 1 billion this year. Over the same 92 days the Saudi Pro League had ${PRESS.league.en} English articles. For a brand that wants to be noticed in English, cinema is the less crowded story.`,
+    src: [S("Deadline, Dec 2026", "https://deadline.com/2026/12/saudi-box-office-1b-riyals-2026-milestone-1237244097/")],
+  },
+  {
+    val: "Friday",
+    unit: "the busiest day for the league in Arabic",
+    h: "Football news in Arabic has a weekly rhythm.",
+    t: `Fridays brought ${times(LEAGUE_DAYS.friday, LEAGUE_DAYS.sunday)} times as many Arabic league articles as Sundays. Thursday and Saturday are the next busiest. If you publish around the league, be ready by Thursday.`,
+  },
+];
 export const HOME_READ: { b: string; t: string }[] = [
   {
     b: "The home story.",
-    t: `Arabic led every time the event was in Saudi Arabia: four Riyadh Seasons, counting the one running now, two Grands Prix and two Esports World Cups.`,
+    t: "Riyadh Season belongs to Arabic. Arabic led in all four editions we could compare, counting the one running now.",
   },
   {
     b: "The export story.",
-    t: `The Esports World Cup had ${times(ewc[0].en, ewc[0].ar)} Arabic articles for each English one in 2024, and ${times(ewc[1].en, ewc[1].ar)} in 2025. In 2026 it went to Paris and English led, ${times(ewc[2].en, ewc[2].ar)} to 1. A brand that reads only the English press gets the export story and misses the home one.`,
+    t: `Formula 1 belongs to English, even in Jeddah. English led ${times(gp[0].en, gp[0].ar)} to 1 in 2024 and ${times(gp[1].en, gp[1].ar)} to 1 in 2025.`,
+  },
+  {
+    b: "The one that switched.",
+    t: `The Esports World Cup had ${times(ewc[0].en, ewc[0].ar)} Arabic articles for each English one in 2024, and ${times(ewc[1].en, ewc[1].ar)} in 2025. In 2026 it went to Paris and English led, ${times(ewc[2].en, ewc[2].ar)} to 1.`,
   },
   {
     b: "What this does not prove.",
-    t: `Paris is one summer, so this is a pattern and not a rule. Between seasons, Riyadh Season is less clear: Arabic led ${times(QUIET.y2024.en, QUIET.y2024.ar)} to 1 in 2024, English led ${times(QUIET.y2025.en, QUIET.y2025.ar)} to 1 in 2025, and 2026 was about level.`,
+    t: `Three events are a pattern and not a rule, and Paris is only one summer. Between seasons, Riyadh Season is less clear: Arabic led ${times(QUIET.y2024.en, QUIET.y2024.ar)} to 1 in 2024, English led ${times(QUIET.y2025.en, QUIET.y2025.ar)} to 1 in 2025, and 2026 was about level.`,
   },
 ];
 
@@ -393,7 +462,7 @@ export const TREND_SEARCHES: Record<string, { lang: "EN" | "AR"; lead: string; q
   },
 };
 
-/* ---- § 04, what people search. Ends on TRENDS_END. ---- */
+/* ---- § 05, what people search. Ends on TRENDS_END. ---- */
 const leagueTrend = TRENDS["saudi-pro-league"];
 export const SEARCH_READ = {
   points: [
@@ -415,7 +484,7 @@ export const SEARCH_READ = {
   src: [S("Google Trends, Saudi Arabia, Sep 2023 to 23 Dec 2026", "https://trends.google.com/trends/explore?geo=SA&date=2023-09-01%202026-12-23&q=Saudi%20Pro%20League,Esports%20World%20Cup,Riyadh%20Season,Saudi%20Grand%20Prix,Saudi%20National%20Day")],
 };
 
-/* ---- § 05, how to read the numbers ---- */
+/* ---- § 06, how to read the numbers ---- */
 export const HOW_TO_READ: { h: string; t: string }[] = [
   {
     h: "What is counted",
@@ -431,7 +500,7 @@ export const HOW_TO_READ: { h: string; t: string }[] = [
   },
   {
     h: "Exact names miss some articles",
-    t: "A story that says only \"Roshn Saudi League\" is not in the Saudi Pro League count. Treat every figure as a sample of the coverage, not all of it.",
+    t: "The choice of name matters. English papers write \"Saudi Arabian Grand Prix\", so that is the name we count. A story that says only \"Roshn Saudi League\" is not in the Saudi Pro League count. Treat every figure as a sample of the coverage, not all of it.",
   },
   {
     h: "Two phrases are not checked yet",
@@ -443,17 +512,17 @@ export const HOW_TO_READ: { h: string; t: string }[] = [
   },
 ];
 
-/* ---- § 06, what to do with it ---- */
+/* ---- § 07, what to do with it ---- */
 export const CLOSING = {
   label: "What to do with this",
   points: [
-    "Write the Arabic first for any event held in Saudi Arabia. In every home period we could compare, that is where the bigger story was.",
+    "Ask whose story it is before you pick a language. For home-grown events such as Riyadh Season, National Day and the league, write the Arabic first. For a global brand such as Formula 1, expect the bigger story in English, even when it is in Jeddah.",
     "Work to the moment. National Day coverage fades in about a week, Riyadh Season searches are about tickets and opening dates, and the league gives you a reason to publish every week.",
-    "Use English for the export story: events abroad, global fans and international partners. Do not use it to judge what Saudi audiences are reading.",
+    "Use English for the export story: global sports, events abroad and international partners. Do not use it to judge what Saudi audiences are reading.",
   ],
 };
 
-/* ---- § 07, sources: built from the cards above, so none can be missed ---- */
+/* ---- § 08, sources: built from the cards above, so none can be missed ---- */
 export const SRC_GROUPS: { h: string; links: SourceLink[] }[] = [
   {
     h: "Facts by topic",

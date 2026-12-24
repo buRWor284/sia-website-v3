@@ -275,7 +275,7 @@ export const CONTENT: ContentItem[] = [
     href: "/ksa-culture-radar",
     y: "2026",
     newsHeadline: "The Culture Desk",
-    newsDeck: "When it happens in Saudi Arabia, the bigger story is in Arabic",
+    newsDeck: "Football is an Arabic story. Formula 1 is an English one",
     cta: "Open the Radar",
     hook: "The home story and the export story, side by side",
   },
@@ -327,6 +327,23 @@ export const CONTENT: ContentItem[] = [
     newsDeck: "Turn a SignalIQ story into a report, calculator or quiz worth citing",
     cta: "See How It Works",
     hook: "Give journalists something to cite",
+  },
+
+  {
+    id: "tool-factcheckiq",
+    type: "tool",
+    badge: "Platform Tool",
+    note: "Coming soon",
+    topics: ["pr", "content-marketing"],
+    title: "FactCheckIQ: Claim Checker",
+    sub: "Check every claim before a journalist does.",
+    blurb: "Runs the claims in a draft through ten checks and grades each one. Not open yet; the page shows how it works.",
+    href: "/tools/factcheckiq",
+    y: "2026",
+    newsHeadline: "The Fact Desk",
+    newsDeck: "Check every claim in a draft before a journalist does",
+    cta: "See How It Works",
+    hook: "Catch the made up statistic before your reader does",
   },
 
   {
@@ -676,6 +693,6 @@ export const BUILT_ORDER = [
   "radar-ksa-tourism", "radar-ksa-retail", "radar-ksa-culture", "radar-ksa-arabic",
   "tool-signaliq", "tool-pressiq", "tool-journocollabiq",
   "tool-earned-media-radar", "tool-founder-movers", "video-emos-tools",
-  "tool-coverageiq", "tool-assetiq", "tool-ai-visibility-checker",
+  "tool-coverageiq", "tool-assetiq", "tool-factcheckiq", "tool-ai-visibility-checker",
   "tool-collabiq", "video-pressiq-explainer",
 ];

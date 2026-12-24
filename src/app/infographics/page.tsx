@@ -57,17 +57,36 @@ const INFOGRAPHICS: InfographicCard[] = [
   {
     n: "03",
     tag: "Guide + Infographic",
-    title: "The Ultimate Bing SEO Guide",
+    title: "How to Win on Bing and the AI Answer Engines It Feeds",
     blurb:
-      "Bing keeps growing — and now feeds Microsoft Copilot and AI answer engines. " +
-      "The original illustrated guide, restored in full: submit your site, follow the " +
-      "guidelines, earn the right links, and diversify your content formats.",
+      "Bing now feeds Microsoft Copilot and other AI answer engines. The 2026 field guide: " +
+      "submit your site, earn the right links, and diversify your content formats.",
     href: "/infographics/bing-seo",
-    year: "2015 · Restored 2026",
+    year: "2026",
     status: "live",
   },
   {
     n: "04",
+    tag: "Interactive",
+    title: "The Authority Flywheel",
+    blurb:
+      "Six compounding returns of earned media in one interactive model, and why each " +
+      "turn of the wheel makes the next one easier.",
+    href: "/resources/authority-flywheel",
+    year: "2026",
+    status: "live",
+  },
+  {
+    n: "05",
+    tag: "Archive",
+    title: "Bing SEO: The 2015 Original",
+    blurb: "The original illustrated Bing SEO guide from 2015, restored in full.",
+    href: "/infographics/bing-seo-2015",
+    year: "2015 · Updated 2021",
+    status: "live",
+  },
+  {
+    n: "06",
     tag: "Infographic",
     title: "Managing Remote Teams with HubStaff",
     blurb:
@@ -78,7 +97,7 @@ const INFOGRAPHICS: InfographicCard[] = [
     status: "coming",
   },
   {
-    n: "05",
+    n: "07",
     tag: "Infographic",
     title: "How to Form Writing Habits for Success",
     blurb:
@@ -89,7 +108,7 @@ const INFOGRAPHICS: InfographicCard[] = [
     status: "coming",
   },
   {
-    n: "06",
+    n: "08",
     tag: "Infographic",
     title: "Getting Content Ideas from Your Customers",
     blurb:
@@ -111,7 +130,7 @@ const Hero = () => (
       {/* Left: count */}
       <div className="res-hero-left">
         <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(52px, 7vw, 84px)", lineHeight: 0.85, letterSpacing: "-0.04em", color: INK }}>
-          6
+          {INFOGRAPHICS.filter((c) => c.status === "live").length}
         </div>
         <div style={{ marginTop: 10, fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: INK55, lineHeight: 1.6 }}>
           Visual<br />essays

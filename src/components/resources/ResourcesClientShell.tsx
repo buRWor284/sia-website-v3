@@ -801,6 +801,7 @@ const GUIDED_VIEW_USED_IDS = new Set<string>([
   "tool-collabiq",
   "tool-coverageiq", // already pipeline step 4
   "tool-assetiq",    // already pipeline step 6
+  "tool-factcheckiq", // already pipeline step 7
 ]);
 
 const RELATED_ASSETS: ContentItem[] = LIVE_CONTENT.filter((c) => !GUIDED_VIEW_USED_IDS.has(c.id));

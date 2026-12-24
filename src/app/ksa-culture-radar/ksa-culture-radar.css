@@ -233,3 +233,23 @@
   .dsg-home thead th { font-size: 9.5px; letter-spacing: 0.04em; }
   .dsg-home .dsg-chip { padding: 3px 5px; font-size: 9.5px; }
 }
+
+/* § 01, what stands out: number on the left, finding on the right */
+.dsg-ins { list-style: none; margin: 0 0 30px; padding: 0; border: 1px solid var(--color-ink); }
+.dsg-ins li { display: grid; grid-template-columns: 210px 1fr; border-bottom: 1px solid var(--color-ink); }
+.dsg-ins li:last-child { border-bottom: 0; }
+.dsg-ins-num { padding: 16px 20px 18px; background: var(--color-paper-2); border-right: 1px solid var(--color-ink-15); }
+.dsg-ins-num .dsg-stat-val { margin-top: 0; }
+.dsg-ins-body { padding: 18px 24px 18px; }
+.dsg-ins-body p { font-size: 15px; line-height: 1.6; color: var(--color-ink-70); margin: 8px 0 0; max-width: 68ch; }
+.dsg-ins-body .dsg-card-srcs { margin: 10px 0 0; }
+@media (max-width: 640px) {
+  .dsg-ins li { grid-template-columns: 1fr; }
+  .dsg-ins-num { border-right: 0; border-bottom: 1px solid var(--color-ink-15); padding: 14px 18px; }
+  .dsg-ins-body { padding: 14px 18px 18px; }
+}
+/* an odd last card takes the whole row, so the grid has no empty box */
+@media (min-width: 721px) { 
+  .dsg-grid > .dsg-card:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+  .dsg-grid > .dsg-card:nth-child(even):nth-last-child(2) { border-bottom: 1px solid var(--color-ink-15); }
+}

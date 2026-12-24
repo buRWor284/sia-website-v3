@@ -9,8 +9,8 @@ import {
   HOME_READ,
   HOME_TEST,
   HOW_TO_READ,
+  INSIGHTS,
   PAGE_NAME,
-  PRESS,
   SEARCH_READ,
   SIGNALS,
   SRC_GROUPS,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ksa-culture-radar" },
   openGraph: {
     title: `${PAGE_NAME} · Syed Irfan Ajmal`,
-    description: "When it happens in Saudi Arabia, the bigger story is in Arabic. Ten sport and entertainment topics, English and Arabic press compared.",
+    description: "Football is an Arabic story. Formula 1 is an English one. Ten sport and entertainment topics, English and Arabic press compared.",
     url: "/ksa-culture-radar",
   },
 };
@@ -158,7 +158,7 @@ function SplitBar({ s }: { s: CultureSignal }) {
 }
 
 /** Google Trends, monthly, one line per language. The two lines use different
- *  scales (see § 04), so only their shapes compare. */
+ *  scales (see § 05), so only their shapes compare. */
 function Sparkline({ id }: { id: string }) {
   const t = TRENDS[id];
   if (!t) return null;
@@ -204,7 +204,7 @@ function TrendBlock({ id }: { id: string }) {
   if (!t) return null;
   const enPk = trendPeak(t.en);
   const arPk = trendPeak(t.ar);
-  if (enPk.val === 0 || arPk.val === 0) return null; // no usable data under that name; § 04 says so
+  if (enPk.val === 0 || arPk.val === 0) return null; // no usable data under that name; § 05 says so
   const q = TREND_SEARCHES[id];
   return (
     <div className="dsg-trend">
@@ -335,7 +335,7 @@ function WatchList({ items }: { items: CultureSignal[] }) {
   );
 }
 
-/** § 03: the same events, at home and abroad. */
+/** § 04: the same events, at home and abroad. */
 function HomeTable() {
   return (
     <div className="dsg-home-wrap" tabIndex={0} role="region" aria-label="English and Arabic articles by event and host city">
@@ -387,7 +387,6 @@ export default function KsaCultureRadarPage() {
   const totalAr = SIGNALS.reduce((sum, s) => sum + (s.press.ar ?? 0), 0);
   const arLeads = cards.filter((s) => (s.press.ar ?? 0) > s.press.en);
   const widest = [...arLeads].sort((a, b) => (b.press.ar ?? 0) / b.press.en - (a.press.ar ?? 0) / a.press.en)[0];
-  const { season, esportsWorldCup } = PRESS;
 
   return (
     <>
@@ -395,11 +394,11 @@ export default function KsaCultureRadarPage() {
       <main className="dsg-wrap">
         <section className="dsg-hero">
           <div className="dsg-scaps">{PAGE_NAME} · Sport and entertainment · English and Arabic press</div>
-          <h1 className="dsg-h1">When it happens in Saudi Arabia, the bigger story is in Arabic.</h1>
+          <h1 className="dsg-h1">Football is an Arabic story. Formula 1 is an English one.</h1>
           <p className="dsg-hero-sub">
             Ten topics, {WINDOW.days} days, both languages: {fmt(totalEn)} English articles and {fmt(totalAr)} Arabic.
-            Riyadh Season runs {times(season.en, season.ar)} to 1 in Arabic. The Esports World Cup, out of season and
-            held in Paris this year, runs {times(esportsWorldCup.en, esportsWorldCup.ar)} to 1 in English.
+            The same country makes two different sets of headlines, and a brand that reads only one language misses the
+            other.
           </p>
           <p className="dsg-hero-line">Each topic starts with what it means for a brand.</p>
           <p className="dsg-hero-tool">
@@ -409,6 +408,23 @@ export default function KsaCultureRadarPage() {
         </section>
 
         <div className="dsg-double" />
+
+        <Mast n="01" title="Five things that stand out" right="2023 to 2026" first />
+        <ol className="dsg-ins">
+          {INSIGHTS.map((i) => (
+            <li key={i.h}>
+              <div className="dsg-ins-num">
+                <div className="dsg-stat-val">{i.val}</div>
+                <div className="dsg-stat-sub">{i.unit}</div>
+              </div>
+              <div className="dsg-ins-body">
+                <h3 className="dsg-h3">{i.h}</h3>
+                <p>{i.t}</p>
+                {i.src ? <SourceLinks links={i.src} /> : null}
+              </div>
+            </li>
+          ))}
+        </ol>
 
         <div className="dsg-anchor-row">
           <div className="dsg-anchor">
@@ -433,7 +449,7 @@ export default function KsaCultureRadarPage() {
 
         <div className="dsg-double" />
 
-        <Mast n="01" title="Main topics and a watch list" right={WINDOW.label} first />
+        <Mast n="02" title="Main topics and a watch list" right={WINDOW.label} first />
         <div className="dsg-stats four">
           <div className="dsg-stat-cell">
             <div className="dsg-stat-label">English articles</div>
@@ -476,10 +492,10 @@ export default function KsaCultureRadarPage() {
         </div>
         <WatchList items={watch} />
 
-        <Mast n="02" title="All ten topics, side by side" right={WINDOW.label} />
+        <Mast n="03" title="All ten topics, side by side" right={WINDOW.label} />
         <VolumeChart signals={SIGNALS} />
 
-        <Mast n="03" title="The home story and the export story" right="Selected months, 2023 to 2026" />
+        <Mast n="04" title="The home story and the export story" right="Selected months, 2023 to 2026" />
         <div className="dsg-honesty">
           {HOME_READ.map((p) => (
             <p key={p.b}>
@@ -493,7 +509,7 @@ export default function KsaCultureRadarPage() {
           race was cancelled.
         </p>
 
-        <Mast n="04" title="What people search for" right={TRENDS_LABEL} />
+        <Mast n="05" title="What people search for" right={TRENDS_LABEL} />
         <div className="dsg-attention">
           {SEARCH_READ.points.map((p) => (
             <p key={p.b}>
@@ -507,7 +523,7 @@ export default function KsaCultureRadarPage() {
           <SourceLinks links={SEARCH_READ.src} />
         </div>
 
-        <Mast n="05" title="How to read these numbers" />
+        <Mast n="06" title="How to read these numbers" />
         <div className="dsg-legs">
           {HOW_TO_READ.map((m) => (
             <div className="dsg-leg" key={m.h}>
@@ -517,7 +533,7 @@ export default function KsaCultureRadarPage() {
           ))}
         </div>
 
-        <Mast n="06" title={CLOSING.label} />
+        <Mast n="07" title={CLOSING.label} />
         <div className="dsg-close">
           <ul>
             {CLOSING.points.map((pt) => (
@@ -529,7 +545,7 @@ export default function KsaCultureRadarPage() {
         <div className="dsg-sources">
           <details className="dsg-src-details">
             <summary>
-              <span className="dsg-pill">§ 07</span>
+              <span className="dsg-pill">§ 08</span>
               <span className="dsg-scaps">Every source, in one place</span>
             </summary>
             <div className="dsg-src-grid">
