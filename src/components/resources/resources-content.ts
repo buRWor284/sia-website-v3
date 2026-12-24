@@ -44,6 +44,8 @@ export interface ContentBase {
   underReview?: boolean;
   /** Older work: listed in the Archive at the bottom of /resources. */
   archive?: boolean;
+  /** Listed, but the tool itself cannot be used yet, so it is left out of every count. */
+  notOpenYet?: boolean;
   /** Small status tag on the card. The item stays clickable. */
   note?: string;
   hook: string;
@@ -337,6 +339,7 @@ export const CONTENT: ContentItem[] = [
     type: "tool",
     badge: "Platform Tool",
     note: "Coming soon",
+    notOpenYet: true,
     topics: ["pr", "content-marketing"],
     title: "FactCheckIQ: Claim Checker",
     sub: "Check every claim before a journalist does.",
@@ -354,6 +357,7 @@ export const CONTENT: ContentItem[] = [
     type: "tool",
     badge: "Chrome Extension",
     note: "Coming soon · early access open",
+    notOpenYet: true,
     topics: ["seo", "pr"],
     title: "AI Visibility Checker",
     sub: "Can AI see your website?",
@@ -691,7 +695,8 @@ export const LIVE_CONTENT: ContentItem[] = CONTENT.filter((c) => !c.private && !
 export const isOfType = (c: ContentItem, type: ContentType): boolean => c.type === type || c.alsoType === type;
 
 // Single source of truth for the count on /resources and the homepage.
-export const RESOURCE_COUNT = LIVE_CONTENT.length;
+export const countOpen = (items: ContentItem[]): number => items.filter((c) => !c.notOpenYet).length;
+export const RESOURCE_COUNT = countOpen(LIVE_CONTENT);
 
 // Order of the "Built in 2026" cards on /resources. A new 2026 tool, radar or
 // video that is not named here still shows, after these.
@@ -720,6 +725,6 @@ export const START_HERE: { type: ContentType; id: string }[] = [
 export const OWN_TOOLS: { id: string; badge: string; name: string; blurb: string; note: string }[] = [
   { id: "own-seeniq", badge: "AI answer tracker", name: "SeenIQ", blurb: "Asks ChatGPT, Gemini and Google AI Mode the questions your buyers ask, several times over, and records who gets named and which sites get cited. English and Arabic.", note: "Available with client projects" },
   { id: "own-showiq", badge: "Video maker", name: "ShowIQ", blurb: "Turns a short written brief into an animated, on-brand video for LinkedIn. English and Arabic.", note: "Available with client projects" },
-  { id: "own-botreadiq", badge: "PDF converter", name: "BotReadIQ", blurb: "Turns PDFs, scanned pages included, into clean text files that AI tools can read.", note: "Coming soon" },
+  { id: "own-botreadiq", badge: "PDF converter", name: "BotReadIQ", blurb: "Turns a whole folder of PDFs into clean text for AI, without using up your ChatGPT or Claude limits. Then checks each file against the original and adds back lines the converter missed.", note: "Coming soon" },
   { id: "own-read-receipts", badge: "Gmail extension", name: "SIA Read Receipts", blurb: "Logs email opens and link clicks from Gmail in a Google Sheet, so you know which conversations to follow up.", note: "Coming soon" },
 ];

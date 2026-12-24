@@ -9,6 +9,7 @@ import { GROT, INK, INK15, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib
 import {
   BUILT_ORDER,
   START_HERE,
+  countOpen,
   isOfType,
   CONTENT,
   LIVE_CONTENT,
@@ -508,7 +509,7 @@ function ResourceLedger({
             </h2>
             <div style={{ flex: 1, height: 1, background: INK15 }} />
             <span style={{ flexShrink: 0, fontFamily: GROT, fontWeight: 700, fontSize: 9.5, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(26,20,16,.68)" }}>
-              {group.items.length} {group.items.length === 1 ? "item" : "items"}
+              {countOpen(group.items)} {countOpen(group.items) === 1 ? "item" : "items"}
             </span>
           </div>
           {group.start ? (
@@ -604,8 +605,8 @@ function FilterBar({
         {TYPE_TABS.map((tab) => {
           const isActive = activeType === tab.key;
           const cnt = tab.key === "all"
-            ? LIVE_CONTENT.length
-            : LIVE_CONTENT.filter((c) => isOfType(c, tab.key as ContentType)).length;
+            ? countOpen(LIVE_CONTENT)
+            : countOpen(LIVE_CONTENT.filter((c) => isOfType(c, tab.key as ContentType)));
           if (cnt === 0) return null; // no empty tabs
           return (
             <button
@@ -1221,7 +1222,7 @@ export function ResourcesClientShell({ defaultView = "browse", episodeCount }: {
             activeTopics={activeTopics}
             toggleTopic={toggleTopic}
             clearTopics={clearTopics}
-            count={filtered.length}
+            count={countOpen(filtered)}
           />
           <ResourceLedger filtered={filtered} activeType={activeType} overview={activeType === "all" && activeTopics.size === 0} />
         </>
