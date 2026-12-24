@@ -702,3 +702,14 @@ export const BUILT_ORDER = [
   "tool-coverageiq", "tool-assetiq", "tool-factcheckiq", "tool-ai-visibility-checker",
   "tool-collabiq", "video-pressiq-explainer",
 ];
+
+// "Start here" row at the top of the unfiltered /resources view: one item of
+// each type, chosen by hand. These are not repeated further down the page.
+export const START_HERE: { type: ContentType; id: string }[] = [
+  { type: "radar", id: "radar-ksa-culture" },
+  { type: "tool", id: "tool-pressiq" },
+  { type: "guide", id: "guide-bing-seo-2026" },
+  { type: "infographic", id: "ig-authority-flywheel" },
+  { type: "playbook", id: "play-personal-branding" },
+  { type: "video", id: "video-emos-tools" },
+];

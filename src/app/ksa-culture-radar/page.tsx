@@ -26,6 +26,7 @@ import {
   trendPeak,
   type CultureSignal,
 } from "./content";
+import { CultureDial } from "./CultureDial";
 import "./ksa-culture-radar.css";
 
 // Public since 2026-12-24 (was the hidden /decoding-saudi, which redirects
@@ -406,6 +407,8 @@ export default function KsaCultureRadarPage() {
             Snapshot, {WINDOW.label}.
           </p>
         </section>
+
+        <CultureDial />
 
         <div className="dsg-double" />
 

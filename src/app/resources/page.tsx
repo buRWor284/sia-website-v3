@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resources" },
 };
 import { ResourcesClientShell, RESOURCE_COUNT } from "@/components/resources/ResourcesClientShell";
+import { IntentLine } from "@/components/resources/IntentLine";
 import { getAllEpisodes } from "@/lib/podcast";
 import { GROT, INK, INK55, INK70, PAPER, SERIF, YEL } from "@/lib/tokens";
 import { ScrollButtons } from "@/components/ScrollButtons";
@@ -70,6 +71,7 @@ export default function ResourcesPage() {
       />
       <main>
       <Hero />
+      <IntentLine />
       <ResourcesClientShell episodeCount={getAllEpisodes().length} />
       <Subscriptions sectionNumber="07" />
       </main>

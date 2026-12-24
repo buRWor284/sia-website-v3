@@ -6,6 +6,7 @@ import { GROT, INK, INK15, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib
 
 import {
   BUILT_ORDER,
+  START_HERE,
   isOfType,
   CONTENT,
   LIVE_CONTENT,
@@ -148,9 +149,9 @@ function getCardHref(item: ContentItem): string | null {
 }
 
 function getCardCta(item: ContentItem): string {
-  if (item.type === "playbook") return "Read the Guide";
+  if (item.type === "playbook") return "Read the Playbook";
   if (item.type === "guide") return "Read the Guide";
-  if (item.type === "infographic") return "View Original";
+  if (item.type === "infographic") return "View the Infographic";
   if (item.type === "video") return "Watch on YouTube";
   const interactive = item as InteractiveContent;
   return interactive.cta;
@@ -381,6 +382,41 @@ function BuiltCard({ item }: { item: ContentItem }) {
   );
 }
 
+/** "Start here" row: black, yellow and cream cards. The colour order changes
+ *  with the number of columns so that two of the same colour never touch. */
+const START_CSS = `
+  .sh-grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 22px 0 20px; }
+  .sh-card { display: flex; flex-direction: column; min-width: 0; padding: 22px 24px 18px; border: 1px solid ${INK}; text-decoration: none; background: var(--sh-bg); color: var(--sh-fg); }
+  .sh-card:nth-child(3n+1) { --sh-bg: ${INK}; --sh-fg: ${PAPER}; --sh-tag: ${YEL}; --sh-tag-fg: ${INK}; }
+  .sh-card:nth-child(3n+2) { --sh-bg: ${YEL}; --sh-fg: ${INK}; --sh-tag: ${INK}; --sh-tag-fg: ${YEL}; }
+  .sh-card:nth-child(3n)   { --sh-bg: ${PAPER2}; --sh-fg: ${INK}; --sh-tag: ${INK}; --sh-tag-fg: ${PAPER}; }
+  .sh-tag { align-self: flex-start; padding: 5px 10px 6px; background: var(--sh-tag); color: var(--sh-tag-fg); font-family: ${GROT}; font-weight: 800; font-size: 11px; line-height: 1; letter-spacing: .16em; text-transform: uppercase; }
+  .sh-cta { margin-top: 18px; padding-top: 13px; border-top: 1px solid currentColor; font-family: ${GROT}; font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .sh-card:hover .sh-cta { text-decoration: underline; text-underline-offset: 4px; }
+  .sh-card:focus-visible { outline: 3px solid ${INK}; outline-offset: 3px; }
+  @media (min-width: 700px) { .sh-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1060px) {
+    .sh-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .sh-card:nth-child(4) { --sh-bg: ${YEL}; --sh-fg: ${INK}; --sh-tag: ${INK}; --sh-tag-fg: ${YEL}; }
+    .sh-card:nth-child(5) { --sh-bg: ${PAPER2}; --sh-fg: ${INK}; --sh-tag: ${INK}; --sh-tag-fg: ${PAPER}; }
+    .sh-card:nth-child(6) { --sh-bg: ${INK}; --sh-fg: ${PAPER}; --sh-tag: ${YEL}; --sh-tag-fg: ${INK}; }
+  }
+`;
+
+function StartCard({ item }: { item: ContentItem }) {
+  const href = getCardHref(item);
+  const ext = isExternal(item);
+  if (!href) return null;
+  return (
+    <a className="sh-card" href={href} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined}>
+      <span className="sh-tag">{TYPE_NAME[item.type]}</span>
+      <h3 style={{ margin: "16px 0 0", fontFamily: SERIF, fontWeight: 700, fontSize: 25, lineHeight: 1.15, letterSpacing: "-0.015em" }}>{item.title}</h3>
+      <p style={{ margin: "9px 0 0", fontFamily: SERIF, fontSize: 16.5, lineHeight: 1.45, flex: 1 }}>{item.newsDeck}</p>
+      <span className="sh-cta">{getCardCta(item)} {ext ? "↗" : "→"}</span>
+    </a>
+  );
+}
+
 const isBuilt2026 = (c: ContentItem) =>
   c.y === "2026" && !c.archive && (c.type === "tool" || c.type === "radar" || c.type === "video");
 
@@ -389,13 +425,17 @@ const builtRank = (c: ContentItem) => {
   return i === -1 ? BUILT_ORDER.length : i;
 };
 
+const TYPE_NAME: Record<ContentType, string> = {
+  kit: "Kit", tool: "Tool", radar: "Radar", quiz: "Quiz", playbook: "Playbook", guide: "Guide", infographic: "Infographic", video: "Video",
+};
+
 const typeRank = (c: ContentItem) => GROUP_ORDER.indexOf(c.type);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // RESOURCE LEDGER — grouped newspaper ledger
 // ─────────────────────────────────────────────────────────────────────────────
 
-type LedgerGroup = { key: string; anchor: string; label: string; accent: string; items: ContentItem[]; cards?: boolean };
+type LedgerGroup = { key: string; anchor: string; label: string; accent: string; items: ContentItem[]; cards?: boolean; /** The coloured "Start here" row. */ start?: boolean };
 
 function ResourceLedger({
   filtered,
@@ -422,13 +462,16 @@ function ResourceLedger({
   }
 
   const current = filtered.filter((c) => !c.archive);
+  const picks = START_HERE.flatMap((p) => current.find((c) => c.id === p.id) ?? []);
+  const rest = current.filter((c) => !picks.includes(c));
   const archive: LedgerGroup = { key: "archive", anchor: "archive", label: "Archive · Older work, still useful", accent: INK55, items: filtered.filter((c) => c.archive) };
 
   const groups: LedgerGroup[] = (
     overview
       ? [
-          { key: "built", anchor: "new", label: "Built in 2026 · Tools, radars and videos", accent: YEL, items: current.filter(isBuilt2026).sort((a, b) => builtRank(a) - builtRank(b)), cards: true },
-          { key: "guides", anchor: "guides-playbooks", label: "Guides, checklists and playbooks", accent: INK, items: current.filter((c) => !isBuilt2026(c)).sort((a, b) => Number(b.y) - Number(a.y) || typeRank(a) - typeRank(b)) },
+          { key: "start", anchor: "start-here", label: "Start here · One of each", accent: YEL, items: picks, cards: true, start: true },
+          { key: "guides", anchor: "guides-playbooks", label: "More guides, checklists and playbooks", accent: INK, items: rest.filter((c) => !isBuilt2026(c)).sort((a, b) => Number(b.y) - Number(a.y) || typeRank(a) - typeRank(b)) },
+          { key: "built", anchor: "new", label: "More built in 2026 · Tools, radars and videos", accent: YEL, items: rest.filter(isBuilt2026).sort((a, b) => builtRank(a) - builtRank(b)), cards: true },
           archive,
         ]
       : [
@@ -445,7 +488,7 @@ function ResourceLedger({
       {groups.map((group, gi) => (
         <div key={group.key}>
           <div id={group.anchor} style={{ scrollMarginTop: 120, display: "flex", alignItems: "center", gap: 16, padding: "28px 0 12px", borderBottom: `1px solid ${INK}` }}>
-            <h2 style={{ margin: 0, fontFamily: GROT, fontWeight: 700, fontSize: 11.5, letterSpacing: "0.18em", lineHeight: 1.4, textTransform: "uppercase", color: INK, borderLeft: `3px solid ${group.accent}`, paddingLeft: 10 }}>
+            <h2 style={{ margin: 0, fontFamily: GROT, fontWeight: group.start ? 800 : 700, fontSize: group.start ? "clamp(17px, 1.8vw, 22px)" : 11.5, letterSpacing: group.start ? "0.08em" : "0.18em", lineHeight: 1.4, textTransform: "uppercase", color: INK, borderLeft: `${group.start ? 6 : 3}px solid ${group.accent}`, paddingLeft: 10 }}>
               {group.label}
             </h2>
             <div style={{ flex: 1, height: 1, background: INK15 }} />
@@ -453,7 +496,14 @@ function ResourceLedger({
               {group.items.length} {group.items.length === 1 ? "item" : "items"}
             </span>
           </div>
-          {group.cards ? (
+          {group.start ? (
+            <>
+              <style>{START_CSS}</style>
+              <div className="sh-grid">
+                {group.items.map((item) => <StartCard key={item.id} item={item} />)}
+              </div>
+            </>
+          ) : group.cards ? (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 290px), 1fr))", gap: 16, padding: "20px 0 16px" }}>
               {group.items.map((item) => <BuiltCard key={item.id} item={item} />)}
             </div>
