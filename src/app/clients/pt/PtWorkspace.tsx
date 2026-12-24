@@ -109,6 +109,7 @@ function SectionToggle({
 
   return (
     <button
+      className="pt-toggle"
       onClick={onToggle}
       style={{
         width: "100%", display: "flex", alignItems: "center", gap: 12,
@@ -176,10 +177,27 @@ export function PtWorkspace() {
       <style>{`
         .doc-cta:hover { opacity: 0.85 !important; }
         .toc-btn:hover { background: rgba(245,184,31,.06) !important; }
+
+        /* Phones. Every rule here overrides an inline style, hence !important.
+           The side menu is hidden: the section headers below it do the same job. */
+        @media (max-width: 640px) {
+          .pt-side { display: none !important; }
+          .pt-masthead { padding: 13px 20px 11px !important; gap: 10px !important; }
+          .pt-masthead-title { font-size: 17px !important; }
+          .pt-toggle { padding: 16px 20px !important; }
+          .pt-sec-body { padding: 0 20px 36px !important; }
+          .pt-card-row { grid-template-columns: 1fr !important; gap: 14px !important; padding: 22px 20px !important; }
+          .pt-card-row-sm { grid-template-columns: 1fr !important; gap: 10px !important; padding: 18px 20px !important; }
+          .pt-tag { justify-self: start; }
+          .pt-roadmap-row { padding: 16px 20px !important; }
+          .pt-years { row-gap: 10px !important; }
+          .pt-footer { flex-direction: column !important; align-items: flex-start !important; padding: 20px !important; gap: 12px !important; }
+          .doc-cta { min-height: 44px; display: inline-flex !important; align-items: center; }
+        }
       `}</style>
 
       {/* ── TOC Sidebar ─────────────────────────────────────────────────── */}
-      <aside style={{
+      <aside className="pt-side" style={{
         width: 210, flexShrink: 0,
         position: "sticky", top: 0, height: "100vh", overflowY: "auto",
         background: "#131210",
@@ -254,11 +272,11 @@ export function PtWorkspace() {
       <main style={{ flex: 1, minWidth: 0 }}>
 
         {/* Hero — compact masthead */}
-        <section style={{ background: INK, padding: "16px 48px 14px", borderBottom: "1px solid rgba(250,250,250,.10)", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+        <section className="pt-masthead" style={{ background: INK, padding: "16px 48px 14px", borderBottom: "1px solid rgba(250,250,250,.10)", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
           <span style={{ fontFamily: GROT, fontWeight: 800, fontSize: 8, letterSpacing: "0.18em", textTransform: "uppercase", color: INK, background: YEL, padding: "4px 8px", flexShrink: 0 }}>
             PRIVATE WORKSPACE
           </span>
-          <h1 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 22, lineHeight: 1.1, letterSpacing: "-0.02em", color: PAPER, margin: 0 }}>
+          <h1 className="pt-masthead-title" style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 22, lineHeight: 1.1, letterSpacing: "-0.02em", color: PAPER, margin: 0 }}>
             Tools ecosystem &amp; <em>growth strategy</em>
           </h1>
           <span style={{ fontFamily: GROT, fontWeight: 600, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: P25, border: `1px solid rgba(250,250,250,.12)`, padding: "4px 9px", flexShrink: 0 }}>
@@ -270,11 +288,11 @@ export function PtWorkspace() {
         <section id="tools" style={{ background: PAPER, borderBottom: `1px solid ${INK15}` }}>
           <SectionToggle label="Active Tools" count={LIVE_TOOLS.length} isOpen={open.tools} onToggle={() => toggle("tools")} />
           {open.tools && (
-            <div style={{ padding: "0 48px 48px" }}>
+            <div className="pt-sec-body" style={{ padding: "0 48px 48px" }}>
               <DoubleRule />
               <div style={{ border: `1px solid ${INK}` }}>
                 {LIVE_TOOLS.map((tool, i) => (
-                  <div key={tool.title} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 24, padding: "32px 36px", alignItems: "start", borderBottom: i < LIVE_TOOLS.length - 1 ? `1px solid ${INK}` : "none" }}>
+                  <div key={tool.title} className="pt-card-row" style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 24, padding: "32px 36px", alignItems: "start", borderBottom: i < LIVE_TOOLS.length - 1 ? `1px solid ${INK}` : "none" }}>
                     <div>
                       <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 24, lineHeight: 1.15, letterSpacing: "-0.01em", color: INK, marginBottom: 10 }}>{tool.title}</h2>
                       <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 15, lineHeight: 1.6, color: INK70, marginBottom: 20 }}>{tool.body}</p>
@@ -282,7 +300,7 @@ export function PtWorkspace() {
                         {tool.cta}
                       </a>
                     </div>
-                    <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: INK, background: YEL, border: `1px solid ${INK}`, padding: "5px 10px", whiteSpace: "nowrap" }}>
+                    <span className="pt-tag" style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: INK, background: YEL, border: `1px solid ${INK}`, padding: "5px 10px", whiteSpace: "nowrap" }}>
                       {tool.tag}
                     </span>
                   </div>
@@ -296,16 +314,16 @@ export function PtWorkspace() {
         <section id="potential" style={{ background: PAPER2, borderBottom: `1px solid ${INK15}` }}>
           <SectionToggle label="Other Potential Tools" count={COMING_TOOLS.length} isOpen={open.potential} onToggle={() => toggle("potential")} />
           {open.potential && (
-            <div style={{ padding: "0 48px 48px" }}>
+            <div className="pt-sec-body" style={{ padding: "0 48px 48px" }}>
               <DoubleRule />
               <div style={{ border: `1px solid ${INK35}` }}>
                 {COMING_TOOLS.map((tool, i) => (
-                  <div key={tool.title} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 24, padding: "28px 36px", alignItems: "start", borderBottom: i < COMING_TOOLS.length - 1 ? `1px solid ${INK35}` : "none", opacity: 0.65 }}>
+                  <div key={tool.title} className="pt-card-row-sm" style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 24, padding: "28px 36px", alignItems: "start", borderBottom: i < COMING_TOOLS.length - 1 ? `1px solid ${INK35}` : "none", opacity: 0.65 }}>
                     <div>
                       <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 20, lineHeight: 1.2, letterSpacing: "-0.01em", color: INK, marginBottom: 8 }}>{tool.title}</h2>
                       <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 14, lineHeight: 1.6, color: INK55, margin: 0 }}>{tool.body}</p>
                     </div>
-                    <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55, background: PAPER2, border: `1px solid ${INK35}`, padding: "5px 10px", whiteSpace: "nowrap" }}>
+                    <span className="pt-tag" style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55, background: PAPER2, border: `1px solid ${INK35}`, padding: "5px 10px", whiteSpace: "nowrap" }}>
                       COMING SOON
                     </span>
                   </div>
@@ -319,11 +337,11 @@ export function PtWorkspace() {
         <section id="strategy" style={{ background: PAPER, borderBottom: `1px solid ${INK15}` }}>
           <SectionToggle label="Strategy Assets" count={STRATEGY_ASSETS.length} isOpen={open.strategy} onToggle={() => toggle("strategy")} />
           {open.strategy && (
-            <div style={{ padding: "0 48px 48px" }}>
+            <div className="pt-sec-body" style={{ padding: "0 48px 48px" }}>
               <DoubleRule />
               <div style={{ border: `1px solid ${INK}` }}>
                 {STRATEGY_ASSETS.map((asset, i) => (
-                  <div key={asset.title} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 24, padding: "32px 36px", alignItems: "start", borderBottom: i < STRATEGY_ASSETS.length - 1 ? `1px solid ${INK}` : "none" }}>
+                  <div key={asset.title} className="pt-card-row" style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 24, padding: "32px 36px", alignItems: "start", borderBottom: i < STRATEGY_ASSETS.length - 1 ? `1px solid ${INK}` : "none" }}>
                     <div>
                       <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 24, lineHeight: 1.15, letterSpacing: "-0.01em", color: INK, marginBottom: 10 }}>{asset.title}</h2>
                       <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 15, lineHeight: 1.6, color: INK70, marginBottom: 20 }}>{asset.body}</p>
@@ -331,7 +349,7 @@ export function PtWorkspace() {
                         {asset.cta}
                       </a>
                     </div>
-                    <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55, background: PAPER2, border: `1px solid ${INK35}`, padding: "5px 10px", whiteSpace: "nowrap" }}>
+                    <span className="pt-tag" style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55, background: PAPER2, border: `1px solid ${INK35}`, padding: "5px 10px", whiteSpace: "nowrap" }}>
                       {asset.tag}
                     </span>
                   </div>
@@ -345,7 +363,7 @@ export function PtWorkspace() {
         <section id="data" style={{ background: INK, borderBottom: "1px solid rgba(250,250,250,.06)" }}>
           <SectionToggle label="Data Foundation" isOpen={open.data} onToggle={() => toggle("data")} dark />
           {open.data && (
-            <div style={{ padding: "0 48px 56px" }}>
+            <div className="pt-sec-body" style={{ padding: "0 48px 56px" }}>
               <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(22px, 3vw, 36px)", lineHeight: 1.05, letterSpacing: "-0.02em", color: PAPER, marginBottom: 14 }}>
                 The data asset behind everything
               </h2>
@@ -353,7 +371,7 @@ export function PtWorkspace() {
                 PT&rsquo;s multi-year compensation dataset is the only free, source-cited, longitudinal physician compensation resource in the market.{" "}
                 <em>No competitor has 4 years of clean, citable data.</em>
               </p>
-              <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 0 }}>
+              <div className="pt-years" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 0 }}>
                 {[
                   { label: "2021 Report", done: true },
                   { label: "2022 Report", done: true },
@@ -377,11 +395,11 @@ export function PtWorkspace() {
         <section id="roadmap" style={{ background: PAPER2, borderBottom: `1px solid ${INK15}` }}>
           <SectionToggle label="Roadmap" count={ROADMAP.length} isOpen={open.roadmap} onToggle={() => toggle("roadmap")} />
           {open.roadmap && (
-            <div style={{ padding: "0 48px 48px" }}>
+            <div className="pt-sec-body" style={{ padding: "0 48px 48px" }}>
               <DoubleRule />
               <div style={{ border: `1px solid ${INK35}` }}>
                 {ROADMAP.map((item, i) => (
-                  <div key={item.title} style={{ padding: "24px 36px", borderBottom: i < ROADMAP.length - 1 ? `1px solid ${INK35}` : "none" }}>
+                  <div key={item.title} className="pt-roadmap-row" style={{ padding: "24px 36px", borderBottom: i < ROADMAP.length - 1 ? `1px solid ${INK35}` : "none" }}>
                     <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 18, letterSpacing: "-0.01em", color: INK, marginBottom: 6 }}>{item.title}</h3>
                     <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 14, lineHeight: 1.6, color: INK55, margin: 0 }}>{item.desc}</p>
                   </div>
@@ -392,7 +410,7 @@ export function PtWorkspace() {
         </section>
 
         {/* ── Footer ────────────────────────────────────────────────────── */}
-        <footer style={{ background: PAPER2, borderTop: `1px solid ${INK15}`, padding: "20px 48px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24 }}>
+        <footer className="pt-footer" style={{ background: PAPER2, borderTop: `1px solid ${INK15}`, padding: "20px 48px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24 }}>
           <p style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, fontSize: 12.5, lineHeight: 1.5, color: INK55, margin: 0, maxWidth: 520 }}>
             All materials prepared exclusively for Physicians Thrive. Built on the EMOS framework by Syed Irfan Ajmal, shared privately for review.
           </p>
