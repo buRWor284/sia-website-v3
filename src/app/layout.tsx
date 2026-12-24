@@ -68,6 +68,13 @@ export default function RootLayout({
         {children}
       </body>
       <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
+      {/* Cal.com queue stub. LazyCalInline (/speaking, /fractional-cmo) and
+          /strategy-call wait for window.Cal; the stub only defines the queue,
+          and embed.js (~2 MB) is fetched on the first Cal(...) call. Without
+          this every booking calendar on the site renders as an empty box. */}
+      <Script id="cal-stub" strategy="lazyOnload">{`
+        (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      `}</Script>
       {/* Mailchimp embedded form validation — jQuery required by mc-validate.js */}
       <Script
         src="https://code.jquery.com/jquery-3.7.1.min.js"
