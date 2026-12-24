@@ -140,7 +140,7 @@ const PLATFORMS: ReadonlyArray<[string, string]> = [
 
 const STATS: ReadonlyArray<[string, string]> = [
   ["38",   "episodes shipped"],
-  ["04",   "seasons (2018–2022)"],
+  ["04",   "seasons"],
   ["11",   "expert guests"],
   ["$2.3M","biggest case study covered"],
 ];
@@ -258,7 +258,7 @@ const Hero = () => (
           PODCAST
         </div>
         <SCaps size={10} ls="0.24em" color={INK55}>
-          The SIA Business Podcast &nbsp;·&nbsp; Est. 2018 &nbsp;·&nbsp; Returning 2026
+          The SIA Business Podcast &nbsp;·&nbsp; New season coming soon
         </SCaps>
         <h1 style={{ marginTop: 12, fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px, 3.8vw, 52px)", lineHeight: 1.02, letterSpacing: "-0.028em", color: INK }}>
           Conversations on<br />
@@ -284,17 +284,17 @@ const Hero = () => (
             textTransform: "uppercase",
           }}
         >
-          New season in 2026 · Get notified ↓
+          New season coming soon · Get notified ↓
         </a>
       </div>
 
       {/* Right: topic index */}
       <div className="res-hero-right">
         {[
-          { label: "Season 4 · 2021–22", sub: "Link building & tools" },
-          { label: "Season 3 · 2020", sub: "SEO & outreach" },
-          { label: "Season 2 · 2019", sub: "Growth & strategy" },
-          { label: "Season 1 · 2018", sub: "Foundations" },
+          { label: "Season 4", sub: "Link building & tools" },
+          { label: "Season 3", sub: "SEO & outreach" },
+          { label: "Season 2", sub: "Growth & strategy" },
+          { label: "Season 1", sub: "Foundations" },
         ].map(t => (
           <div key={t.label}>
             <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 17, color: INK, lineHeight: 1.2, letterSpacing: "-0.008em" }}>{t.label}</div>
@@ -317,7 +317,9 @@ const PodcastLead = () => (
     <div className="grid-hero-2col" style={{ alignItems: "start" }}>
       <div
         style={{
+          // Two columns only when each can be 260px wide, so phones get one.
           columnCount: 2,
+          columnWidth: 260,
           columnGap: 28,
           fontFamily: SERIF,
           fontSize: 17.5,
@@ -342,9 +344,9 @@ const PodcastLead = () => (
               padding: "6px 8px 2px 8px",
             }}
           >
-            S
+            A
           </span>
-          ince 2018, a show about the practical end of digital marketing:
+          {" "}show about the practical end of digital marketing:
           digital PR, SEO, content, agency operations, and the awkward
           economics of remote work. Four seasons, thirty-eight episodes,
           most of them with guests, all of them under an hour.
@@ -358,8 +360,7 @@ const PodcastLead = () => (
           my desk.
         </p>
         <p style={{ marginTop: "0.7em", fontStyle: "italic" }}>
-          On pause through 2024–25 while DMR.agency grew. Returning in late
-          2026 with a fifth season focused on EMOS, earned media at scale,
+          New season coming soon, focused on EMOS, earned media at scale,
           and conversations with the in-house teams running both.
         </p>
       </div>
@@ -407,13 +408,14 @@ const PodcastLead = () => (
       {STATS.map(([n, l], i) => (
         <div
           key={n}
+          className="pod-stat"
           style={{
             padding: "24px 28px 6px",
             borderRight: i < 3 ? `1px solid ${INK35}` : "none",
             textAlign: "center",
           }}
         >
-          <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 60, color: INK, lineHeight: 1, letterSpacing: "-0.02em" }}>
+          <div className="pod-stat-n" style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 60, color: INK, lineHeight: 1, letterSpacing: "-0.02em" }}>
             {n}
           </div>
           <div style={{ marginTop: 8 }}>
@@ -549,6 +551,7 @@ const Guests = () => (
 
     <div className="grid-intro" style={{ marginBottom: 40 }}>
       <h2
+        className="pod-h2"
         style={{
           margin: 0,
           fontFamily: SERIF,

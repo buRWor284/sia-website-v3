@@ -1,4 +1,5 @@
 'use client';
+import { ResourceDrawing } from "@/components/resources/ResourceDrawing";
 import { useEffect } from 'react';
 import { Subscriptions, CTATicker, Colophon } from '@/components/bureau';
 import { Reveal } from '@/components/motion/Reveal';
@@ -435,8 +436,11 @@ const css = `
     background: var(--Y); border: 2px solid var(--Y);
     font-family: var(--mono); font-size: 10px; font-weight: 700;
     letter-spacing: .14em; text-transform: uppercase; color: var(--INK);
-    align-self: flex-start; margin-bottom: 24px;
+    align-self: flex-start;
   }
+  .kit-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .kit-card__art { display: flex; gap: 18px; flex-shrink: 0; color: var(--INK); }
+  .kit-card--lead .kit-card__art { color: var(--Y); }
   .kit-card__paper {
     border: 1px solid var(--INK); padding: 16px;
     background: rgba(14,13,10,.05); margin-bottom: 24px;
@@ -666,6 +670,7 @@ const css = `
     .kit-card, .kit-card:nth-child(n+5) { grid-column: 1 / -1; }
     .kits .section-h2 { font-size: 40px; }
     .kit-card--lead .kit-card__title { font-size: 30px; }
+    .kit-card--lead .kit-card__head { flex-direction: column; }
     .kit-card--lead .kit-card__body { font-size: 16px; }
     .kit-card__paper-cols { grid-template-columns: 1fr; }
 
@@ -1114,7 +1119,10 @@ export default function HomePage() {
         </Reveal>
         <div className="kits-grid">
           <Reveal className="kit-card kit-card--lead">
-            <div className="kit-card__badge">RADARS · SAUDI ARABIA</div>
+            <div className="kit-card__head">
+              <div className="kit-card__badge">RADARS · SAUDI ARABIA</div>
+              <span className="kit-card__art"><ResourceDrawing id="radar-ksa-tourism" type="radar" size={44} /><ResourceDrawing id="radar-ksa-retail" type="radar" size={44} /><ResourceDrawing id="radar-ksa-culture" type="radar" size={44} /></span>
+            </div>
             <h3 className="kit-card__title">Saudi Tourism, Retail and Culture Radars</h3>
             <p className="kit-card__body">53 sourced signals on where the Saudi tourism and consumer economies are moving, matched with live press coverage. Plus a new look at Saudi sport and entertainment in the English and Arabic press.</p>
             <div className="kit-card__footer">
@@ -1125,7 +1133,10 @@ export default function HomePage() {
             </div>
           </Reveal>
           <Reveal className="kit-card">
-            <div className="kit-card__badge">AI-POWERED TOOL</div>
+            <div className="kit-card__head">
+              <div className="kit-card__badge">AI-POWERED TOOL</div>
+              <span className="kit-card__art"><ResourceDrawing id="tool-signaliq" type="tool" size={44} /></span>
+            </div>
             <h3 className="kit-card__title">SignalIQ</h3>
             <p className="kit-card__body">Finds the story before the press does. Built on press data in 13 languages; the tool covers English topics for now.</p>
             <div className="kit-card__footer">
@@ -1133,7 +1144,10 @@ export default function HomePage() {
             </div>
           </Reveal>
           <Reveal className="kit-card" delay={120}>
-            <div className="kit-card__badge">AI-POWERED TOOL</div>
+            <div className="kit-card__head">
+              <div className="kit-card__badge">AI-POWERED TOOL</div>
+              <span className="kit-card__art"><ResourceDrawing id="tool-pressiq" type="tool" size={44} /></span>
+            </div>
             <h3 className="kit-card__title">PressIQ</h3>
             <p className="kit-card__body">Scores your media pitch on a 32-point system and shows the three fixes that matter most.</p>
             <div className="kit-card__footer">
@@ -1141,7 +1155,10 @@ export default function HomePage() {
             </div>
           </Reveal>
           <Reveal className="kit-card" delay={240}>
-            <div className="kit-card__badge">LIVE RADARS · PRESS COVERAGE</div>
+            <div className="kit-card__head">
+              <div className="kit-card__badge">LIVE RADARS · PRESS COVERAGE</div>
+              <span className="kit-card__art"><ResourceDrawing id="tool-earned-media-radar" type="radar" size={44} /></span>
+            </div>
             <h3 className="kit-card__title">What the press is covering</h3>
             <p className="kit-card__body">Two live views of press attention: PR, SEO and AI search topics, and the founder topics rising each week.</p>
             <div className="kit-card__footer">
@@ -1150,7 +1167,10 @@ export default function HomePage() {
             </div>
           </Reveal>
           <Reveal className="kit-card">
-            <div className="kit-card__badge">GUIDE · AI SEARCH</div>
+            <div className="kit-card__head">
+              <div className="kit-card__badge">GUIDE · AI SEARCH</div>
+              <span className="kit-card__art"><ResourceDrawing id="guide-bing" type="guide" size={44} /></span>
+            </div>
             <h3 className="kit-card__title">Win on Bing and AI answers</h3>
             <p className="kit-card__body">Bing feeds Microsoft Copilot and other AI answer engines. The 2026 guide to getting found there.</p>
             <div className="kit-card__footer">
@@ -1158,7 +1178,10 @@ export default function HomePage() {
             </div>
           </Reveal>
           <Reveal className="kit-card" delay={120}>
-            <div className="kit-card__badge">VIDEOS</div>
+            <div className="kit-card__head">
+              <div className="kit-card__badge">VIDEOS</div>
+              <span className="kit-card__art"><ResourceDrawing id="video-emos-tools" type="video" size={44} /></span>
+            </div>
             <h3 className="kit-card__title">EMOS Tools Explained</h3>
             <p className="kit-card__body">Six videos, one for each tool, from finding the story to tracking the coverage.</p>
             <div className="kit-card__footer">

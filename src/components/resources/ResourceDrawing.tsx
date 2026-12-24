@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { ContentType } from "./resources-content";
 
-// Small line drawings for the tool, radar and video cards on /resources.
+// Small line drawings for the cards on /resources, /tools, /ar and home section 5.
 // Keyed by the item id in resources-content.ts. A new item without its own
 // drawing falls back to the one for its type. They take the text colour.
 
@@ -60,6 +60,7 @@ const DRAWINGS: Record<string, ReactNode> = {
       <path d="M39 39l15 15M18 26l6 6 11-12" />
     </>
   ),
+  "guide-bing": <path d="M42 26a16 16 0 1 1-32 0 16 16 0 0 1 32 0zM38 38l16 16M18 22h16M18 30h10" />,
   "tool-ai-visibility-checker": (
     <>
       <path d="M3 30s10-17 27-17 27 17 27 17-10 17-27 17S3 30 3 30z" />
@@ -68,7 +69,7 @@ const DRAWINGS: Record<string, ReactNode> = {
   ),
 };
 
-export function ResourceDrawing({ id, type }: { id: string; type: ContentType }) {
+export function ResourceDrawing({ id, type, size = 56 }: { id: string; type: ContentType; size?: number }) {
   // The Arabic card shows the word "radar" in Arabic instead of a drawing.
   if (id === "radar-ksa-arabic") {
     return (
@@ -79,7 +80,7 @@ export function ResourceDrawing({ id, type }: { id: string; type: ContentType })
   }
   const fallback = type === "radar" ? RADAR : type === "video" ? PLAY : CHECKLIST;
   return (
-    <svg aria-hidden="true" width={56} height={56} viewBox="0 0 60 60" fill="none" stroke="currentColor" strokeWidth={2.5} style={{ flexShrink: 0 }}>
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 60 60" fill="none" stroke="currentColor" strokeWidth={2.5} style={{ flexShrink: 0 }}>
       {DRAWINGS[id] ?? fallback}
     </svg>
   );

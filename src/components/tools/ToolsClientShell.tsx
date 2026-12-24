@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
-import { GROT, INK, INK15, INK35, INK55, INK70, PAPER, PAPER2, YEL, SERIF } from "@/lib/tokens";
+import { useEffect, useState } from "react";
+import { BUILT_CSS } from "@/components/resources/built-cards";
+import { ResourceDrawing } from "@/components/resources/ResourceDrawing";
+import { GROT, INK, INK15, INK55, INK70, PAPER, YEL, SERIF } from "@/lib/tokens";
 
 /**
- * "soon" = announced but not yet buyable. The card renders dimmed, tagged
+ * "soon" = announced but not yet buyable. The card renders dashed, tagged
  * "Coming soon", and is NOT a link — nothing on /tools should click through to
  * a page that implies you can use the tool today (FactcheckIQ was pulled out of
  * the launch on 30 Jul 2026). To relaunch a tool, flip its status back to
@@ -13,6 +15,8 @@ import { GROT, INK, INK15, INK35, INK55, INK70, PAPER, PAPER2, YEL, SERIF } from
 type Status = "live" | "platform" | "soon";
 
 export interface PipelineTool {
+  /** Picks the drawing in ResourceDrawing.tsx. */
+  id: string;
   step: string;
   name: string;
   role: string;
@@ -23,6 +27,9 @@ export interface PipelineTool {
 }
 
 export interface AdjacentTool {
+  id: string;
+  kind: "tool" | "radar";
+  badge: string;
   name: string;
   role: string;
   blurb: string;
@@ -38,30 +45,31 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "other", label: "Other Tools" },
 ];
 
-const STATUS_TAG: Record<Status, { label: string; bg: string; fg: string }> = {
-  live:     { label: "Live · Free",          bg: "#3e6b45",     fg: "#fff" },
-  platform: { label: "Teaser · Inside EMOS", bg: INK,           fg: YEL    },
-  soon:     { label: "Coming soon",          bg: "transparent", fg: INK55  },
+/** Same card colours as /resources: yellow = free, dashed = paid or not open yet. */
+const STATUS_CARD: Record<Status, { kind: "tool" | "soon"; label: string; note?: string }> = {
+  live:     { kind: "tool", label: "Free" },
+  platform: { kind: "soon", label: "Preview", note: "Inside EMOS Platform" },
+  soon:     { kind: "soon", label: "Coming soon" },
 };
 
-function StatusTag({ status }: { status: Status }) {
-  const tag = STATUS_TAG[status];
+// 6 pipeline cards sit 3 across, 4 other cards sit 4 across, so no row is left
+// with an empty gap at any width.
+const GRID_CSS = `
+  .tl-grid { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 700px) { .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1060px) { .tl-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1240px) { .tl-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tl-step { display: flex; align-items: center; gap: 14px; }
+  .tl-num { font-family: ${SERIF}; font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -.03em; }
+`;
+
+function CardText({ name, role, blurb }: { name: string; role: string; blurb: string }) {
   return (
-    <span
-      style={{
-        fontFamily: GROT,
-        fontWeight: 800,
-        fontSize: 8.5,
-        letterSpacing: "0.14em",
-        textTransform: "uppercase",
-        padding: "3px 7px",
-        background: tag.bg,
-        color: tag.fg,
-        border: status === "soon" ? `1px solid ${INK35}` : "none",
-      }}
-    >
-      {tag.label}
-    </span>
+    <>
+      <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 700, fontSize: 24, lineHeight: 1.15, letterSpacing: "-0.01em" }}>{name}</h3>
+      <div style={{ marginTop: 6, fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: INK70 }}>{role}</div>
+      <p style={{ margin: "10px 0 0", flex: 1, fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.5, color: INK70 }}>{blurb}</p>
+    </>
   );
 }
 
@@ -88,6 +96,7 @@ export function ToolsClientShell({ pipeline, adjacent }: { pipeline: PipelineToo
 
   return (
     <>
+      <style>{BUILT_CSS + GRID_CSS}</style>
       {/* ── Filter tabs ──────────────────────────────────────────────────── */}
       <section style={{ padding: "20px 56px 0", display: "flex", gap: 8, flexWrap: "wrap" }}>
         {TABS.map((t) => {
@@ -126,41 +135,34 @@ export function ToolsClientShell({ pipeline, adjacent }: { pipeline: PipelineToo
             <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9.5, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55 }}>6 Steps</span>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 1, background: INK15, border: `1px solid ${INK15}` }}>
-            {pipeline.map((tool, i) => {
+          <div className="bc-grid tl-grid tl-grid--3" style={{ padding: 0 }}>
+            {pipeline.map((tool) => {
+              const card = STATUS_CARD[tool.status];
               const soon = tool.status === "soon";
-              // Annotated: hoisting the style out of JSX loses contextual typing,
-              // so without CSSProperties `display` widens to string and fails tsc.
-              const cardStyle: CSSProperties = { display: "block", background: PAPER, padding: "22px 22px 24px", textDecoration: "none", color: INK, position: "relative", opacity: soon ? 0.55 : 1 };
               const body = (
                 <>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-                    <span style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 20, color: INK35, letterSpacing: "-0.02em" }}>{tool.step}</span>
-                    <StatusTag status={tool.status} />
-                    {isHowItWorks && !soon && (
-                      <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 8.5, letterSpacing: "0.12em", textTransform: "uppercase", color: INK55 }}>
-                        How it works →
-                      </span>
+                  <span className="bc-strip">
+                    <span className="tl-step"><span className="tl-num">{Number(tool.step)}</span>{card.label}</span>
+                    <ResourceDrawing id={tool.id} type="tool" />
+                  </span>
+                  <div className="bc-body">
+                    <CardText name={tool.name} role={tool.role} blurb={tool.blurb} />
+                    {card.note && (
+                      <span style={{ alignSelf: "flex-start", marginTop: 12, padding: "3px 8px 4px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>{card.note}</span>
+                    )}
+                    {!soon && (
+                      <span className="bc-cta">{isHowItWorks ? "How it works" : tool.status === "live" ? "Open the tool" : "See the preview"} →</span>
                     )}
                   </div>
-                  <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 21, color: INK, marginBottom: 4 }}>{tool.name}</div>
-                  <div style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9.5, letterSpacing: "0.12em", textTransform: "uppercase", color: INK55, marginBottom: 10 }}>{tool.role}</div>
-                  <p style={{ fontFamily: SERIF, fontSize: 14, lineHeight: 1.55, color: INK70, margin: 0 }}>{tool.blurb}</p>
-                  {!isHowItWorks && i < pipeline.length - 1 && (
-                    <div style={{ position: "absolute", right: -1, top: "50%", transform: "translateY(-50%)", fontFamily: SERIF, fontSize: 14, color: INK35, background: PAPER, border: `1px solid ${INK15}`, width: 22, height: 22, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1 }}>
-                      →
-                    </div>
-                  )}
                 </>
               );
 
-              // A "soon" tool renders as a plain div, not an anchor: no link, no
-              // hover affordance, dimmed. It stays in the strip so the six-step
-              // pipeline story survives, but it cannot be clicked into.
+              // A "soon" tool renders as a plain div, not an anchor: no link and
+              // no button. It stays in the grid so the six-step story survives.
               return soon ? (
-                <div key={tool.name} style={cardStyle} aria-disabled="true">{body}</div>
+                <div key={tool.name} className={`bc bc--${card.kind}`}>{body}</div>
               ) : (
-                <a key={tool.name} href={isHowItWorks ? tool.howItWorksHref : tool.href} style={cardStyle}>{body}</a>
+                <a key={tool.name} className={`bc bc--${card.kind}`} href={isHowItWorks ? tool.howItWorksHref : tool.href}>{body}</a>
               );
             })}
           </div>
@@ -174,12 +176,17 @@ export function ToolsClientShell({ pipeline, adjacent }: { pipeline: PipelineToo
             <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 10.5, letterSpacing: "0.22em", textTransform: "uppercase", color: INK55 }}>Other Tools · Outside The Pipeline</span>
             <div style={{ flex: 1, height: 1, background: INK15 }} />
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+          <div className="bc-grid tl-grid tl-grid--4" style={{ padding: 0 }}>
             {adjacent.map((tool) => (
-              <a key={tool.name} href={tool.href} style={{ display: "block", border: `1px solid ${INK15}`, background: PAPER2, padding: "18px 20px 20px", textDecoration: "none", color: INK }}>
-                <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 17 }}>{tool.name}</div>
-                <div style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: INK55, margin: "4px 0 8px" }}>{tool.role}</div>
-                <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 13.5, lineHeight: 1.55, color: INK70, margin: 0 }}>{tool.blurb}</p>
+              <a key={tool.name} className={`bc bc--${tool.kind}`} href={tool.href}>
+                <span className="bc-strip">
+                  {tool.badge}
+                  <ResourceDrawing id={tool.id} type={tool.kind} />
+                </span>
+                <div className="bc-body">
+                  <CardText name={tool.name} role={tool.role} blurb={tool.blurb} />
+                  <span className="bc-cta">{tool.kind === "radar" ? "Open the radar" : "Open the tool"} →</span>
+                </div>
               </a>
             ))}
           </div>

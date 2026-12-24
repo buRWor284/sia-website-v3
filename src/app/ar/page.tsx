@@ -9,7 +9,9 @@
 
 import type { Metadata } from "next";
 import { preloadArabicFonts } from "@/lib/preload-fonts";
-import { INK, INK70, PAPER, YEL } from "@/lib/tokens";
+import { BUILT_CSS } from "@/components/resources/built-cards";
+import { ResourceDrawing } from "@/components/resources/ResourceDrawing";
+import { INK, INK70 } from "@/lib/tokens";
 import { AR_GROT, AR_SERIF, ArabicFooter, ArabicHeader, DraftBanner } from "./_components/chrome";
 import "../fonts-ar.css";
 import "./radar-ar.css";
@@ -26,11 +28,15 @@ const NOTE =
 
 const PAGES = [
   {
+    id: "radar-ksa-tourism",
+    tag: "السياحة",
     href: "/ar/ksa-tourism-radar",
     title: "رادار السياحة والضيافة في السعودية",
     body: "28 إشارة موثقة حول السياحة السعودية: المشاريع الكبرى والفعاليات والضيافة والطيران وسياحة الحج والعمرة، مع بيانات تغطية صحفية حية.",
   },
   {
+    id: "radar-ksa-retail",
+    tag: "التجزئة",
     href: "/ar/ksa-retail-radar",
     title: "رادار التجزئة والاستهلاك في السعودية",
     body: "25 إشارة موثقة حول الاقتصاد الاستهلاكي السعودي: التجارة الإلكترونية والتوصيل ومجموعات التجزئة والعلامات التجارية، مع بيانات تغطية صحفية حية.",
@@ -64,7 +70,7 @@ export default function ArabicHome() {
             <p style={{ margin: "0 0 14px" }}>
               نُشرت له مقالات في <span dir="ltr">Forbes Middle East</span> و<span dir="ltr">HuffPost</span> و<span dir="ltr">TNW</span>{" "}
               وإصدارات البنك الدولي، وظهر كدراسة حالة في <span dir="ltr">Harvard Business Review</span>، واقتُبست آراؤه في{" "}
-              <span dir="ltr">Forbes</span> الأمريكية. شارك في أكثر من <span dir="ltr">50</span> فعالية دولية متحدثاً.
+              <span dir="ltr">Forbes</span> الأمريكية. شارك متحدثاً في أكثر من <span dir="ltr">20</span> فعالية.
             </p>
             <p style={{ margin: 0 }}>
               أسّس <span dir="ltr">EMOS</span>، وهو نظام لكسب التغطية الإعلامية والظهور في إجابات أدوات الذكاء الاصطناعي.
@@ -76,16 +82,20 @@ export default function ArabicHome() {
           <h2 style={{ fontFamily: AR_SERIF, fontWeight: 700, fontSize: 26, color: INK, margin: "0 0 18px", borderTop: `1px solid ${INK}`, paddingTop: 22 }}>
             رادارات السوق السعودية
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 16 }}>
+          <style>{BUILT_CSS}</style>
+          <div className="bc-grid">
             {PAGES.map((p) => (
-              <a
-                key={p.href}
-                href={p.href}
-                style={{ display: "block", border: `1px solid ${INK}`, background: PAPER, padding: "20px 22px", textDecoration: "none", color: INK }}
-              >
-                <div style={{ fontFamily: AR_SERIF, fontWeight: 700, fontSize: 21, lineHeight: 1.4 }}>{p.title}</div>
-                <p style={{ margin: "10px 0 14px", fontFamily: AR_GROT, fontSize: 14.5, lineHeight: 1.9, color: INK70 }}>{p.body}</p>
-                <span style={{ fontFamily: AR_GROT, fontSize: 13, fontWeight: 600, borderBottom: `2px solid ${YEL}` }}>افتح الرادار ←</span>
+              <a key={p.href} href={p.href} className="bc bc--radar">
+                {/* No letter spacing: it breaks the joins between Arabic letters. */}
+                <span className="bc-strip" style={{ fontFamily: AR_GROT, fontWeight: 600, fontSize: 16, letterSpacing: 0 }}>
+                  {p.tag}
+                  <ResourceDrawing id={p.id} type="radar" />
+                </span>
+                <div className="bc-body">
+                  <h3 style={{ margin: 0, fontFamily: AR_SERIF, fontWeight: 700, fontSize: 21, lineHeight: 1.4 }}>{p.title}</h3>
+                  <p style={{ margin: "10px 0 0", flex: 1, fontFamily: AR_GROT, fontSize: 14.5, lineHeight: 1.9, color: INK70 }}>{p.body}</p>
+                  <span className="bc-cta" style={{ fontFamily: AR_GROT, fontWeight: 600, fontSize: 14, letterSpacing: 0 }}>افتح الرادار ←</span>
+                </div>
               </a>
             ))}
           </div>

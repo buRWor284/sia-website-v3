@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 const PIPELINE: PipelineTool[] = [
   {
     step: "01",
+    id: "tool-signaliq",
     name: "SignalIQ",
     role: "Find the story",
     blurb:
@@ -35,6 +36,7 @@ const PIPELINE: PipelineTool[] = [
   },
   {
     step: "02",
+    id: "tool-assetiq",
     name: "AssetIQ",
     role: "Build the asset",
     blurb:
@@ -45,6 +47,7 @@ const PIPELINE: PipelineTool[] = [
   },
   {
     step: "03",
+    id: "tool-factcheckiq",
     name: "FactCheckIQ",
     role: "Verify the claims",
     blurb:
@@ -58,6 +61,7 @@ const PIPELINE: PipelineTool[] = [
   },
   {
     step: "04",
+    id: "tool-journocollabiq",
     name: "JournoCollabIQ",
     role: "Find the journalist",
     blurb:
@@ -68,6 +72,7 @@ const PIPELINE: PipelineTool[] = [
   },
   {
     step: "05",
+    id: "tool-pressiq",
     name: "PressIQ",
     role: "Score the pitch",
     blurb:
@@ -78,6 +83,7 @@ const PIPELINE: PipelineTool[] = [
   },
   {
     step: "06",
+    id: "tool-coverageiq",
     name: "CoverageIQ",
     role: "Track the placement",
     blurb:
@@ -90,6 +96,9 @@ const PIPELINE: PipelineTool[] = [
 
 const ADJACENT: AdjacentTool[] = [
   {
+    id: "tool-collabiq",
+    kind: "tool",
+    badge: "Free tool",
     name: "PartnerCollabIQ",
     role: "Partnership Intelligence",
     blurb:
@@ -97,6 +106,9 @@ const ADJACENT: AdjacentTool[] = [
     href: "/tools/partnercollabiq",
   },
   {
+    id: "calc-authority",
+    kind: "tool",
+    badge: "Free calculator",
     name: "Authority ROI Calculator",
     role: "Renting vs. owning",
     blurb:
@@ -104,6 +116,9 @@ const ADJACENT: AdjacentTool[] = [
     href: "/tools/authority-calculator",
   },
   {
+    id: "tool-founder-movers",
+    kind: "radar",
+    badge: "Live radar",
     name: "Founder Movers",
     role: "Weekly topic rankings",
     blurb:
@@ -111,6 +126,9 @@ const ADJACENT: AdjacentTool[] = [
     href: "/founder-movers",
   },
   {
+    id: "tool-earned-media-radar",
+    kind: "radar",
+    badge: "Live radar",
     name: "Earned Media Radar",
     role: "Live coverage map",
     blurb:
@@ -159,7 +177,7 @@ export default function ToolsIndexPage() {
           4 Free · 2 Platform
         </span>
 
-        <h1 className="hub-h1" style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(20px,2.3vw,28px)", lineHeight: 1.15, letterSpacing: "-0.02em", color: INK, margin: 0, flexShrink: 0 }}>
+        <h1 className="hub-h1" style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(20px,2.3vw,28px)", lineHeight: 1.15, letterSpacing: "-0.02em", color: INK, margin: 0 }}>
           The earned-media pipeline, <em style={{ fontStyle: "italic" }}>one tool at a time.</em>
         </h1>
 

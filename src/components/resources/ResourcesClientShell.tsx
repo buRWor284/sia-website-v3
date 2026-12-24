@@ -1,6 +1,7 @@
 "use client";
 
 import { ResourceDrawing } from "./ResourceDrawing";
+import { BUILT_CSS } from "./built-cards";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Mark, SCaps, SectionMast } from "@/components/bureau/primitives";
 import { GROT, INK, INK15, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens";
@@ -364,27 +365,6 @@ const builtKind = (c: ContentItem): BuiltKind =>
 
 /** Strip colour = type: black radar, yellow free tool, dashed outline for paid
  *  or not open yet. The video is one slim full-width row. */
-const BUILT_CSS = `
-  .bc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; padding: 20px 0 16px; }
-  .bc { display: flex; flex-direction: column; min-width: 0; border: 1px solid ${INK}; background: ${PAPER2}; color: ${INK}; text-decoration: none; }
-  .bc-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 92px; padding: 0 20px; border-bottom: 1px solid ${INK}; font-family: ${GROT}; font-weight: 800; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
-  .bc-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 16px; }
-  .bc-cta { margin-top: 14px; padding-top: 12px; border-top: 1px solid ${INK15}; font-family: ${GROT}; font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-  .bc--radar .bc-strip { background: ${INK}; color: ${YEL}; }
-  .bc--tool .bc-strip { background: ${YEL}; }
-  .bc--soon { border-style: dashed; background: transparent; }
-  .bc--soon .bc-strip { border-bottom-style: dashed; }
-  .bc--video .bc-strip { background: ${INK}; color: ${PAPER}; }
-  .bc:hover .bc-cta { text-decoration: underline; text-underline-offset: 4px; }
-  .bc:focus-visible { outline: 3px solid ${INK}; outline-offset: 3px; }
-  @media (min-width: 700px) {
-    .bc--video { grid-column: 1 / -1; flex-direction: row; }
-    .bc--video .bc-strip { height: auto; min-height: 92px; width: 220px; flex-shrink: 0; border-bottom: 0; }
-    .bc--video .bc-body { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; }
-    .bc--video .bc-cta { margin: 0; padding: 0; border: 0; flex-shrink: 0; }
-  }
-`;
-
 function BuiltCard({ item }: { item: ContentItem }) {
   const href = getCardHref(item);
   const ext = isExternal(item);
@@ -716,7 +696,7 @@ function PodcastTeaser({ episodeCount }: { episodeCount: number }) {
         <div style={{ borderTop: "1px solid rgba(241,235,222,.5)" }}><div style={{ marginTop: 3, borderTop: "3px solid rgba(241,235,222,.5)" }} /></div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 0 7px" }}>
           <span style={{ display: "inline-block", padding: "4px 9px 5px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase" }}>Podcast</span>
-          <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(241,235,222,.5)" }}>{episodeCount} episodes · 2018 to 2022</span>
+          <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(241,235,222,.5)" }}>{episodeCount} episodes</span>
           <div style={{ flex: 1, height: 1, background: "rgba(241,235,222,.25)" }} />
         </div>
         <div style={{ borderTop: "1px solid rgba(241,235,222,.5)" }} />
@@ -728,7 +708,7 @@ function PodcastTeaser({ episodeCount }: { episodeCount: number }) {
             The podcast<br /><em style={{ color: YEL }}>archive.</em>
           </h2>
           <p style={{ fontFamily: SERIF, fontSize: 16, lineHeight: 1.65, color: "rgba(241,235,222,.7)", maxWidth: 380, margin: 0 }}>
-            {episodeCount} episodes on entrepreneurship and marketing, recorded from 2018 to 2022.
+            {episodeCount} episodes on entrepreneurship and marketing. New season coming soon.
           </p>
         </div>
         <div>
