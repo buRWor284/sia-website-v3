@@ -3,7 +3,7 @@ import { PageSchema } from "@/lib/seo/page-schema";
 import Link from "next/link";
 import { Colophon, Subscriptions } from "@/components/bureau";
 import { ScrollButtons } from "@/components/ScrollButtons";
-import { BUILT_ORDER, LIVE_CONTENT, type ContentItem } from "@/components/resources/resources-content";
+import { BUILT_ORDER, LIVE_CONTENT, OWN_TOOLS, type ContentItem } from "@/components/resources/resources-content";
 import { GROT, INK, PAPER, SERIF, YEL, INK70 } from "@/lib/tokens";
 import { ToolsClientShell, type PipelineTool, type ExtraTool } from "@/components/tools/ToolsClientShell";
 
@@ -108,6 +108,8 @@ const inOrder = (a: ExtraTool, b: ExtraTool) => {
 const EXTRA = LIVE_CONTENT.filter((c) => !PIPELINE.some((t) => t.id === c.id)).flatMap(toCard).sort(inOrder);
 const OTHER_TOOLS = EXTRA.filter((t) => t.kind !== "radar");
 const RADARS = EXTRA.filter((t) => t.kind === "radar");
+// No page of their own yet, so the button goes to the contact page.
+const OWN: ExtraTool[] = OWN_TOOLS.map((t) => ({ ...t, kind: "soon", cta: "Ask About It", href: "/contact" }));
 
 export default function ToolsIndexPage() {
   return (
@@ -165,7 +167,7 @@ export default function ToolsIndexPage() {
         </a>
       </section>
 
-      <ToolsClientShell pipeline={PIPELINE} otherTools={OTHER_TOOLS} radars={RADARS} />
+      <ToolsClientShell pipeline={PIPELINE} otherTools={OTHER_TOOLS} radars={RADARS} ownTools={OWN} />
 
       <Subscriptions sectionNumber="07" />
       <Colophon />

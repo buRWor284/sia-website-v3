@@ -713,3 +713,13 @@ export const START_HERE: { type: ContentType; id: string }[] = [
   { type: "playbook", id: "play-personal-branding" },
   { type: "video", id: "video-emos-tools" },
 ];
+
+// Tools Irfan built for his own work. Shown on /tools only and left out of
+// CONTENT on purpose: visitors cannot open them yet, so they must not add to
+// RESOURCE_COUNT. When one opens, give it a page and move it into CONTENT.
+export const OWN_TOOLS: { id: string; badge: string; name: string; blurb: string; note: string }[] = [
+  { id: "own-seeniq", badge: "AI answer tracker", name: "SeenIQ", blurb: "Asks ChatGPT, Gemini and Google AI Mode the questions your buyers ask, several times over, and records who gets named and which sites get cited. English and Arabic.", note: "Available with client projects" },
+  { id: "own-showiq", badge: "Video maker", name: "ShowIQ", blurb: "Turns a short written brief into an animated, on-brand video for LinkedIn. English and Arabic.", note: "Available with client projects" },
+  { id: "own-botreadiq", badge: "PDF converter", name: "BotReadIQ", blurb: "Turns PDFs, scanned pages included, into clean text files that AI tools can read.", note: "Coming soon" },
+  { id: "own-read-receipts", badge: "Gmail extension", name: "SIA Read Receipts", blurb: "Logs email opens and link clicks from Gmail in a Google Sheet, so you know which conversations to follow up.", note: "Coming soon" },
+];

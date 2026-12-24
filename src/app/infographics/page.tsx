@@ -2,6 +2,7 @@
 
 import { Colophon, Subscriptions } from "@/components/bureau";
 import { ScrollButtons } from "@/components/ScrollButtons";
+import { CONTENT, isOfType, type ContentItem } from "@/components/resources/resources-content";
 import { DoubleRule, HRule, SCaps, SectionMast } from "@/components/bureau/primitives";
 import {
   GROT,
@@ -29,96 +30,20 @@ interface InfographicCard {
   status: "live" | "coming";
 }
 
-const INFOGRAPHICS: InfographicCard[] = [
-  {
-    n: "01",
-    tag: "Interactive",
-    title: "Top 11 Scientific Benefits of Writing",
-    blurb:
-      "Reduced anxiety, stronger memory, sharper thinking — the research-backed case " +
-      "for writing as a daily practice. Eleven findings, each with its study and a " +
-      "prescription you can follow this week.",
-    href: "/infographics/writing-benefits",
-    year: "2019 · Updated 2026",
-    status: "live",
-  },
-  {
-    n: "02",
-    tag: "Interactive",
-    title: "The Journo Outreach Checklist",
-    blurb:
-      "Seven steps to a pitch reporters actually paste in. The SIA system for " +
-      "working HARO, Qwoted, Source of Sources, Featured, and Help a B2B Writer — " +
-      "with copy-clip snippets, an interactive progress meter, and a print mode.",
-    href: "/infographics/journo-outreach-checklist",
-    year: "2026",
-    status: "live",
-  },
-  {
-    n: "03",
-    tag: "Guide + Infographic",
-    title: "How to Win on Bing and the AI Answer Engines It Feeds",
-    blurb:
-      "Bing now feeds Microsoft Copilot and other AI answer engines. The 2026 field guide, " +
-      "with an interactive infographic of 10 data points.",
-    href: "/infographics/bing-seo",
-    year: "2026",
-    status: "live",
-  },
-  {
-    n: "04",
-    tag: "Interactive",
-    title: "The Authority Flywheel",
-    blurb:
-      "Six compounding returns of earned media in one interactive model, and why each " +
-      "turn of the wheel makes the next one easier.",
-    href: "/resources/authority-flywheel",
-    year: "2026",
-    status: "live",
-  },
-  {
-    n: "05",
-    tag: "Archive",
-    title: "Bing SEO Infographic: The 2015 Original",
-    blurb: "The original 2015 Bing SEO infographic, with the guide it came from.",
-    href: "/infographics/bing-seo-2015",
-    year: "2015 · Updated 2021",
-    status: "live",
-  },
-  {
-    n: "06",
-    tag: "Infographic",
-    title: "Managing Remote Teams with HubStaff",
-    blurb:
-      "Time tracking, trust, and async communication across distributed teams. " +
-      "Originally produced in partnership with HubStaff.",
-    href: "https://syedirfanajmal.com/managing-remote-teams-with-hubstaff-time-tracking/",
-    year: "2016 · Updated 2021",
-    status: "coming",
-  },
-  {
-    n: "07",
-    tag: "Infographic",
-    title: "How to Form Writing Habits for Success",
-    blurb:
-      "The science of habit formation applied specifically to a daily writing practice — " +
-      "cues, routines, rewards, and the research behind each.",
-    href: "https://syedirfanajmal.com/form-writing-habits-success-infographic/",
-    year: "—",
-    status: "coming",
-  },
-  {
-    n: "08",
-    tag: "Infographic",
-    title: "Getting Content Ideas from Your Customers",
-    blurb:
-      "Listening systems, surveys, and social mining — how to extract an endless " +
-      "editorial calendar from the people already talking to your business.",
-    href: "https://syedirfanajmal.com/content-ideas-from-customers-infographic/",
-    year: "—",
-    status: "coming",
-  },
-];
+// Built from resources-content.ts, so an infographic added there shows here too.
+// Order: newest work, then the archive, then the ones still being rebuilt.
+const place = (c: ContentItem) => (c.underReview ? 2 : c.archive ? 1 : 0);
+const INFOGRAPHICS: InfographicCard[] = CONTENT.filter((c) => isOfType(c, "infographic") && !c.private)
+  .sort((a, b) => place(a) - place(b))
+  .map((c, i) => ({
+    n: String(i + 1).padStart(2, "0"),
+    tag: c.badge,
+    title: c.title,
+    blurb: c.type === "infographic" ? c.blurb : c.newsDeck,
+    href: "href" in c && c.href ? c.href : "/resources",
+    year: c.updated ? `${c.y} \u00b7 Updated ${c.updated}` : c.y,
+    status: c.underReview ? "coming" : "live",
+  }));
 
 // =========================================================================
 // HERO
@@ -196,6 +121,8 @@ const InfographicCard = ({ card }: { card: InfographicCard }) => {
             fontSize: 48,
             lineHeight: 0.9,
             letterSpacing: "-0.03em",
+            whiteSpace: "nowrap",
+            marginRight: 14,
             color: card.status === "live" ? YEL : INK55,
           }}
         >

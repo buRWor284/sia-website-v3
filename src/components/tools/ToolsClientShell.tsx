@@ -55,11 +55,13 @@ const STATUS_CARD: Record<Status, { kind: "tool" | "soon"; label: string; note?:
   soon:     { kind: "soon", label: "Coming soon" },
 };
 
-// Three across on desktop: 6 steps, 3 other tools and 6 radars all fill their rows.
+// Three across on desktop: 6 steps, 3 other tools and 6 radars all fill their
+// rows. The 4 own-work tools sit four across.
 const GRID_CSS = `
   .tl-grid { grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 700px) { .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1060px) { .tl-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1240px) { .tl-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .tl-step { display: flex; align-items: center; gap: 14px; }
   .tl-num { font-family: ${SERIF}; font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -.03em; }
 `;
@@ -80,7 +82,7 @@ function CardText({ name, role, blurb }: { name: string; role?: string; blurb: s
   );
 }
 
-export function ToolsClientShell({ pipeline, otherTools, radars }: { pipeline: PipelineTool[]; otherTools: ExtraTool[]; radars: ExtraTool[] }) {
+export function ToolsClientShell({ pipeline, otherTools, radars, ownTools }: { pipeline: PipelineTool[]; otherTools: ExtraTool[]; radars: ExtraTool[]; ownTools: ExtraTool[] }) {
   const [tab, setTab] = useState<Tab>("all");
 
   // Honour a shared #emos / #howitworks / #other / #radars / #all link on first load.
@@ -99,9 +101,10 @@ export function ToolsClientShell({ pipeline, otherTools, radars }: { pipeline: P
 
   const showPipeline = tab === "all" || tab === "emos" || tab === "howitworks";
   const extras = [
-    { key: "other", label: "Other tools", items: otherTools },
-    { key: "radars", label: "Radars \u00b7 What the press is covering", items: radars },
-  ].filter((g) => tab === "all" || tab === g.key);
+    { key: "other", tab: "other", label: "Other tools", items: otherTools, grid: 3 },
+    { key: "radars", tab: "radars", label: "Radars \u00b7 What the press is covering", items: radars, grid: 3 },
+    { key: "own", tab: "other", label: "Built for my own work", items: ownTools, grid: 4 },
+  ].filter((g) => tab === "all" || tab === g.tab);
   const isHowItWorks = tab === "howitworks";
 
   return (
@@ -185,7 +188,7 @@ export function ToolsClientShell({ pipeline, otherTools, radars }: { pipeline: P
             <div style={{ flex: 1, height: 1, background: INK15 }} />
             <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9.5, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55 }}>{group.items.length}</span>
           </div>
-          <div className="bc-grid tl-grid tl-grid--3" style={{ padding: 0 }}>
+          <div className={`bc-grid tl-grid tl-grid--${group.grid}`} style={{ padding: 0 }}>
             {group.items.map((tool) => (
               <a key={tool.id} className={`bc bc--${tool.kind}`} href={tool.href}>
                 <span className="bc-strip">

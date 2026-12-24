@@ -60,6 +60,15 @@ const DRAWINGS: Record<string, ReactNode> = {
       <path d="M39 39l15 15M18 26l6 6 11-12" />
     </>
   ),
+  "own-seeniq": <path d="M6 10h48v32H28L16 53V42H6zM15 21h30M15 30h12M34 30l4 4 8-9" />,
+  "own-showiq": (
+    <>
+      <path d="M6 12h48v36H6zM6 21h48M15 12l5 9M29 12l5 9M43 12l5 9" />
+      <path d="M26 28l11 6.500-11 6.500z" fill="currentColor" />
+    </>
+  ),
+  "own-botreadiq": <path d="M8 6h20l10 10v18H8zM28 6v10h10M15 20h12M15 27h16M46 26v26M38 44l8 8 8-8" />,
+  "own-read-receipts": <path d="M5 14h40v30H5zM5 15l20 17 20-17M32 50l6 6 16-18" />,
   "guide-bing": <path d="M42 26a16 16 0 1 1-32 0 16 16 0 0 1 32 0zM38 38l16 16M18 22h16M18 30h10" />,
   "tool-ai-visibility-checker": (
     <>
