@@ -722,9 +722,9 @@ export const START_HERE: { type: ContentType; id: string }[] = [
 // Tools Irfan built for his own work. Shown on /tools only and left out of
 // CONTENT on purpose: visitors cannot open them yet, so they must not add to
 // RESOURCE_COUNT. When one opens, give it a page and move it into CONTENT.
-export const OWN_TOOLS: { id: string; badge: string; name: string; blurb: string; note: string }[] = [
-  { id: "own-seeniq", badge: "AI answer tracker", name: "SeenIQ", blurb: "Asks ChatGPT, Gemini and Google AI Mode the questions your buyers ask, several times over, and records who gets named and which sites get cited. English and Arabic.", note: "Available with client projects" },
-  { id: "own-showiq", badge: "Video maker", name: "ShowIQ", blurb: "Turns a short written brief into an animated, on-brand video for LinkedIn. English and Arabic.", note: "Available with client projects" },
-  { id: "own-botreadiq", badge: "PDF converter", name: "BotReadIQ", blurb: "Turns a whole folder of PDFs into clean text for AI, without using up your ChatGPT or Claude limits. Then checks each file against the original and adds back lines the converter missed.", note: "Coming soon" },
-  { id: "own-read-receipts", badge: "Gmail extension", name: "SIA Read Receipts", blurb: "Logs email opens and link clicks from Gmail in a Google Sheet, so you know which conversations to follow up.", note: "Coming soon" },
+export const OWN_TOOLS: { id: string; badge: string; name: string; benefit: string; blurb: string; note: string; ready: boolean }[] = [
+  { id: "own-seeniq", badge: "AI answer tracker", name: "SeenIQ", benefit: "See if AI recommends you or a rival.", blurb: "Asks ChatGPT, Gemini and Google AI Mode your buyers\u2019 questions, in English or Arabic, and records who gets named.", note: "Available with client projects", ready: true },
+  { id: "own-showiq", badge: "Video maker", name: "ShowIQ", benefit: "Turn a written post into a video.", blurb: "Makes an animated, on-brand LinkedIn video from a short brief, in English or Arabic.", note: "Available with client projects", ready: true },
+  { id: "own-botreadiq", badge: "PDF converter", name: "BotReadIQ", benefit: "Save your ChatGPT and Claude limits for real work.", blurb: "Turns a whole folder of PDFs into clean text for AI, then checks each one for missed lines.", note: "Coming soon", ready: false },
+  { id: "own-read-receipts", badge: "Gmail extension", name: "SIA Read Receipts", benefit: "Know which emails to follow up.", blurb: "Logs opens and link clicks from Gmail in a Google Sheet.", note: "Coming soon", ready: false },
 ];

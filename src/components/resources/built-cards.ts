@@ -23,3 +23,22 @@ export const BUILT_CSS = `
     .bc--video .bc-cta { margin: 0; padding: 0; border: 0; flex-shrink: 0; }
   }
 `;
+
+// Phones, /resources only (add "bc-grid--compact" to the grid): the drawing
+// moves to a narrow tile on the left and the button line goes, because the
+// whole card is the link. The strip label stays for screen readers.
+export const COMPACT_CSS = `
+  @media (max-width: 699px) {
+    .bc-grid--compact { gap: 10px; }
+    .bc-grid--compact .bc { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
+    .bc-grid--compact .bc-strip { position: relative; height: auto; padding: 0; justify-content: center; border-bottom: 0; border-right: 1px solid ${INK}; }
+    .bc-grid--compact .bc--soon .bc-strip { border-right-style: dashed; }
+    .bc-grid--compact .bc-strip svg { width: 42px; height: 42px; }
+    .bc-grid--compact .bc-strip [lang="ar"] { font-size: 24px !important; }
+    .bc-grid--compact .bc-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .bc-grid--compact .bc-body { padding: 12px 14px; }
+    .bc-grid--compact .bc-body h3 { font-size: 18px !important; }
+    .bc-grid--compact .bc-body p { margin-top: 4px !important; font-size: 15px !important; line-height: 1.4 !important; }
+    .bc-grid--compact .bc-cta { display: none; }
+  }
+`;

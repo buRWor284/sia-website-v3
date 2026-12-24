@@ -11,7 +11,7 @@
  *  - every link is in the server HTML, so crawlers and AI tools can read them all.
  */
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { GROT, INK, PAPER, SERIF, YEL } from "@/lib/tokens";
 
 // 5 seconds: short text needs 5 to 7 seconds to be read and clicked (Baymard).
@@ -38,7 +38,8 @@ const BTN: React.CSSProperties = {
   fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", cursor: "pointer",
 };
 
-export function IntentLine() {
+/** `top` is the page title, shown in the same black band above the line. */
+export function IntentLine({ top }: { top?: ReactNode }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
@@ -57,7 +58,7 @@ export function IntentLine() {
   }, []);
 
   return (
-    <section aria-label="What do you want to do?" className="px-page il" style={{ background: INK, borderBottom: `4px solid ${YEL}`, padding: "30px 56px 34px" }}>
+    <section className="px-page il" style={{ background: INK, borderBottom: `4px solid ${YEL}`, padding: "30px 56px 34px" }}>
       <style>{`
         .il-row { display: flex; align-items: center; gap: 12px 24px; }
         .il-line { flex: 1; min-width: 0; display: grid; }
@@ -70,13 +71,22 @@ export function IntentLine() {
         .il-btns { display: flex; gap: 8px; flex-shrink: 0; }
         @keyframes il-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .il-item.on { animation: none; } }
+        .il-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid rgba(241,235,222,.28); }
+        .il-top h1 { margin: 0; font-size: 22px; }
+        .il-count { align-self: center; margin-left: auto; }
         @media (max-width: 720px) {
+          .il { padding-top: 20px !important; padding-bottom: 22px !important; }
+          .il-top { gap: 8px 12px; margin-bottom: 16px; padding-bottom: 14px; }
+          .il-top h1 { flex-basis: 100%; font-size: 20px; }
+          .il-top p { display: none; }
+          .il-count { order: -1; margin-left: 0; }
           .il-row { flex-direction: column; align-items: flex-start; }
           .il-item { align-self: start; }
         }
       `}</style>
+      {top}
       <p style={{ margin: "0 0 12px", fontFamily: GROT, fontWeight: 800, fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: YEL }}>What do you need today?</p>
-      <div className="il-row">
+      <div className="il-row" role="group" aria-label="What do you need today?">
         <div
           className="il-line"
           onMouseEnter={() => setHeld(true)}

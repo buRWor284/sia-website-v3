@@ -1,7 +1,7 @@
 "use client";
 
 import { ResourceDrawing } from "./ResourceDrawing";
-import { BUILT_CSS } from "./built-cards";
+import { BUILT_CSS, COMPACT_CSS } from "./built-cards";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Mark, SCaps, SectionMast } from "@/components/bureau/primitives";
 import { GROT, INK, INK15, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens";
@@ -373,7 +373,7 @@ function BuiltCard({ item }: { item: ContentItem }) {
   return (
     <a className={`bc bc--${builtKind(item)}`} href={href} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined}>
       <span className="bc-strip">
-        {item.badge}
+        <span className="bc-label">{item.badge}</span>
         <ResourceDrawing id={item.id} type={item.type} />
       </span>
       <div className="bc-body">
@@ -402,6 +402,13 @@ const START_CSS = `
   .sh-cta { margin-top: 18px; padding-top: 13px; border-top: 1px solid currentColor; font-family: ${GROT}; font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
   .sh-card:hover .sh-cta { text-decoration: underline; text-underline-offset: 4px; }
   .sh-card:focus-visible { outline: 3px solid ${INK}; outline-offset: 3px; }
+  @media (max-width: 699px) {
+    .sh-grid { gap: 10px; padding: 14px 0 12px; }
+    .sh-card { padding: 14px 16px 13px; }
+    .sh-card h3 { margin-top: 10px !important; font-size: 20px !important; }
+    .sh-card p { margin-top: 5px !important; font-size: 15px !important; line-height: 1.4 !important; }
+    .sh-cta { margin-top: 10px; padding-top: 0; border-top: 0; }
+  }
   @media (min-width: 700px) { .sh-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1060px) {
     .sh-grid { grid-template-columns: 1fr 1fr 1fr; }
@@ -521,8 +528,8 @@ function ResourceLedger({
             </>
           ) : group.cards ? (
             <>
-              <style>{BUILT_CSS}</style>
-              <div className="bc-grid">
+              <style>{BUILT_CSS + COMPACT_CSS}</style>
+              <div className="bc-grid bc-grid--compact">
                 {group.items.map((item) => <BuiltCard key={item.id} item={item} />)}
               </div>
             </>
@@ -737,7 +744,7 @@ const PRESS_OUTLETS: [string, string][] = [
   ["Forbes (USA)", "Quoted"],
   ["Harvard Business Review", "Case study"],
   ["HuffPost", "Contributor"],
-  ["The Next Web (TNW)", "Contributor"],
+  ["The Next Web (TNW)", "Quoted"],
   ["Entrepreneur", "Linked from"],
   ["Search Engine Journal", "Contributor"],
   ["SEMrush Blog", "Contributor"],
