@@ -73,7 +73,7 @@ export default function ResourcesPage() {
       <Hero />
       <IntentLine />
       <ResourcesClientShell episodeCount={getAllEpisodes().length} />
-      <Subscriptions sectionNumber="07" />
+      <Subscriptions sectionNumber={null} />
       </main>
       <Colophon />
       <ScrollButtons />

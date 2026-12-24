@@ -122,7 +122,8 @@ const MailchimpForm = () => {
 export const Subscriptions = ({
   sectionNumber = "06",
 }: {
-  sectionNumber?: string;
+  /** null hides the section number and volume line. */
+  sectionNumber?: string | null;
 }) => (
   <section
     id="subscriptions"
@@ -140,7 +141,7 @@ export const Subscriptions = ({
       <SiaLogo height={360} />
     </div>
 
-    <SectionMast n={sectionNumber} label="Subscriptions Desk · Two emails a month" dark />
+    <SectionMast n={sectionNumber} label={sectionNumber === null ? "Newsletter" : "Subscriptions Desk · Two emails a month"} dark />
 
     <div className="grid-subscriptions">
       <div>

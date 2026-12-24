@@ -58,8 +58,8 @@ const GROUP_ORDER: ContentType[] = [
 const GROUP_LABEL: Record<ContentType, string> = {
   "video":        "Videos · Watch the framework in action",
   "kit":          "Kits · Interactive tools & checklists",
-  "tool":         "Tools · Use them right now",
-  "radar":        "Radars · Live coverage data, refreshed daily",
+  "tool":         "Tools · Free ones first",
+  "radar":        "Radars · What the press is covering",
   "quiz":         "Quizzes · Score your position",
   "playbook":     "Playbooks · Deep-dive guides",
   "guide":        "Guides · From the archives",
@@ -298,7 +298,6 @@ function LedgerRow({ item, n }: { item: ContentItem; n: number }) {
       <div className="res-title">
         <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 21, lineHeight: 1.15, letterSpacing: "-0.01em", color: INK }}>
           {item.title}
-          {item.beta && <span style={{ marginLeft: 7, fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.1em", color: INK55, verticalAlign: "middle" }}>β</span>}
         </div>
         <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 15, lineHeight: 1.55, color: INK70, marginTop: 6 }}>
           {item.newsDeck}
@@ -330,12 +329,9 @@ function LedgerRow({ item, n }: { item: ContentItem; n: number }) {
         )}
       </div>
 
-      {/* Source / headline */}
-      <div className="res-src" style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9.5, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55, textAlign: "right", lineHeight: 1.5 }}>
-        {item.newsHeadline}
-        <div style={{ marginTop: 4, fontFamily: GROT, fontWeight: 600, fontSize: 8.5, color: "rgba(26,20,16,.62)" }}>
-          {item.y}{item.updated ? ` · upd. ${item.updated}` : ""}
-        </div>
+      {/* Year */}
+      <div className="res-src" style={{ fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: INK70, textAlign: "right", lineHeight: 1.5 }}>
+        {item.updated ? `${item.y} · updated ${item.updated}` : item.y}
       </div>
 
       {/* CTA arrow */}
@@ -356,7 +352,7 @@ function LedgerRow({ item, n }: { item: ContentItem; n: number }) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// BUILT IN 2026 — card grid at the top of the unfiltered view
+// CARDS — tools, radars and videos, in the unfiltered and filtered views
 // ─────────────────────────────────────────────────────────────────────────────
 
 type BuiltKind = "radar" | "tool" | "soon" | "video";
@@ -456,6 +452,14 @@ const builtRank = (c: ContentItem) => {
   return i === -1 ? BUILT_ORDER.length : i;
 };
 
+const byCardOrder = (a: ContentItem, b: ContentItem) =>
+  BUILT_KINDS.indexOf(builtKind(a)) - BUILT_KINDS.indexOf(builtKind(b)) || builtRank(a) - builtRank(b);
+
+/** Types shown as cards, in the filtered views too. The rest stay as rows. */
+const CARD_TYPES: ContentType[] = ["tool", "radar", "video"];
+const sortCards = (type: ContentType, items: ContentItem[]) =>
+  CARD_TYPES.includes(type) ? [...items].sort(byCardOrder) : items;
+
 const TYPE_NAME: Record<ContentType, string> = {
   kit: "Kit", tool: "Tool", radar: "Radar", quiz: "Quiz", playbook: "Playbook", guide: "Guide", infographic: "Infographic", video: "Video",
 };
@@ -502,11 +506,11 @@ function ResourceLedger({
       ? [
           { key: "start", anchor: "start-here", label: "Start here · One of each", accent: YEL, items: picks, cards: true, start: true },
           { key: "guides", anchor: "guides-playbooks", label: "More guides, checklists and playbooks", accent: INK, items: rest.filter((c) => !isBuilt2026(c)).sort((a, b) => Number(b.y) - Number(a.y) || typeRank(a) - typeRank(b)) },
-          { key: "built", anchor: "new", label: "More built in 2026 · Tools, radars and videos", accent: YEL, items: rest.filter(isBuilt2026).sort((a, b) => BUILT_KINDS.indexOf(builtKind(a)) - BUILT_KINDS.indexOf(builtKind(b)) || builtRank(a) - builtRank(b)), cards: true },
+          { key: "built", anchor: "new", label: "More built in 2026 · Tools, radars and videos", accent: YEL, items: rest.filter(isBuilt2026).sort(byCardOrder), cards: true },
           archive,
         ]
       : [
-          ...GROUP_ORDER.map((type) => ({ key: type, anchor: GROUP_ANCHOR[type], label: GROUP_LABEL[type], accent: TYPE_ACCENT[type], items: current.filter((c) => (activeType === "all" ? c.type : activeType) === type) })),
+          ...GROUP_ORDER.map((type) => ({ key: type, anchor: GROUP_ANCHOR[type], label: GROUP_LABEL[type], accent: TYPE_ACCENT[type], items: sortCards(type, current.filter((c) => (activeType === "all" ? c.type : activeType) === type)), cards: CARD_TYPES.includes(type) })),
           archive,
         ]
   ).filter((g) => g.items.length > 0);
@@ -563,17 +567,17 @@ function ResourceLedger({
       >
         <div>
           <div style={{ fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: INK55 }}>
-            The Infographics Desk
+            All infographics
           </div>
           <div style={{ fontFamily: SERIF, fontSize: 17, color: INK, marginTop: 4 }}>
-            Every infographic has a dedicated home, with the full interactive editions.
+            Every infographic in one place, with the full interactive editions.
           </div>
         </div>
         <a
           href="/infographics"
           style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "11px 20px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", textDecoration: "none", flexShrink: 0 }}
         >
-          Open the Infographics Desk →
+          See All Infographics →
         </a>
       </div>
 
@@ -711,10 +715,9 @@ function PodcastTeaser({ episodeCount }: { episodeCount: number }) {
       <div style={{ marginBottom: 44 }}>
         <div style={{ borderTop: "1px solid rgba(241,235,222,.5)" }}><div style={{ marginTop: 3, borderTop: "3px solid rgba(241,235,222,.5)" }} /></div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 0 7px" }}>
-          <span style={{ display: "inline-block", padding: "4px 9px 5px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase" }}>§ 02</span>
-          <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(241,235,222,.5)" }}>Podcast · {episodeCount} Episodes</span>
+          <span style={{ display: "inline-block", padding: "4px 9px 5px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase" }}>Podcast</span>
+          <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(241,235,222,.5)" }}>{episodeCount} episodes · 2018 to 2022</span>
           <div style={{ flex: 1, height: 1, background: "rgba(241,235,222,.25)" }} />
-          <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(241,235,222,.65)" }}>Vol. XV · № 02</span>
         </div>
         <div style={{ borderTop: "1px solid rgba(241,235,222,.5)" }} />
       </div>
@@ -722,15 +725,15 @@ function PodcastTeaser({ episodeCount }: { episodeCount: number }) {
       <div className="res-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
         <div>
           <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(36px,5vw,64px)", lineHeight: 0.96, letterSpacing: "-0.03em", color: PAPER, margin: "0 0 28px" }}>
-            The show<br /><em style={{ color: YEL }}>on the air.</em>
+            The podcast<br /><em style={{ color: YEL }}>archive.</em>
           </h2>
           <p style={{ fontFamily: SERIF, fontSize: 16, lineHeight: 1.65, color: "rgba(241,235,222,.7)", maxWidth: 380, margin: 0 }}>
-            {episodeCount} episodes on earned media, SEO-PR, content marketing, and building a brand that gets found.
+            {episodeCount} episodes on entrepreneurship and marketing, recorded from 2018 to 2022.
           </p>
         </div>
         <div>
           <div style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(241,235,222,.6)", marginBottom: 14 }}>Browse the archive</div>
-          <p style={{ fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.65, color: "rgba(241,235,222,.7)", margin: "0 0 28px" }}>Tactics, case studies, and conversations with marketing leaders. New episodes monthly.</p>
+          <p style={{ fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.65, color: "rgba(241,235,222,.7)", margin: "0 0 28px" }}>Tactics, case studies, and conversations with founders and marketing leaders.</p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <a href="/podcast" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "11px 20px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", textDecoration: "none" }}>Go to the Podcast →</a>
             {[{ name: "Apple Podcasts", href: "https://podcasts.apple.com/us/podcast/syed-irfan-ajmal/id1347540466" }, { name: "Spotify", href: "https://open.spotify.com/show/4ZUfaOaYVckXQ7Q9JnMS92" }].map((p) => (
@@ -748,10 +751,12 @@ function PodcastTeaser({ episodeCount }: { episodeCount: number }) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PRESS_OUTLETS: [string, string][] = [
-  ["Forbes", "Contributor & featured"],
+  // Two separate credits: he writes for the Middle East edition and is quoted in the US one.
+  ["Forbes Middle East", "Contributor"],
+  ["Forbes (USA)", "Quoted"],
   ["Harvard Business Review", "Case study"],
   ["HuffPost", "Contributor"],
-  ["The Next Web (TNW)", "Featured"],
+  ["The Next Web (TNW)", "Contributor"],
   ["Entrepreneur", "Linked from"],
   ["Search Engine Journal", "Contributor"],
   ["SEMrush Blog", "Contributor"],
@@ -770,10 +775,9 @@ function PressSection() {
       <div style={{ marginBottom: 44 }}>
         <div style={{ borderTop: `1px solid ${INK}` }}><div style={{ marginTop: 3, borderTop: `3px solid ${INK}` }} /></div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 0 7px" }}>
-          <span style={{ display: "inline-block", padding: "4px 9px 5px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase" }}>§ 03</span>
+          <span style={{ display: "inline-block", padding: "4px 9px 5px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase" }}>Press</span>
           <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: INK55 }}>Bylines & Citations · Selected publications</span>
           <div style={{ flex: 1, height: 1, background: "rgba(26,20,16,.35)" }} />
-          <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55 }}>Vol. XV · № 03</span>
         </div>
         <div style={{ borderTop: `1px solid ${INK}` }} />
       </div>

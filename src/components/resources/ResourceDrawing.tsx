@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { ContentType } from "./resources-content";
 
-// Small line drawings for the "More built in 2026" cards on /resources.
+// Small line drawings for the tool, radar and video cards on /resources.
 // Keyed by the item id in resources-content.ts. A new item without its own
 // drawing falls back to the one for its type. They take the text colour.
 
@@ -21,6 +21,19 @@ const DRAWINGS: Record<string, ReactNode> = {
   "radar-ksa-retail": <path d="M12 20h36l-3 26H15zM22 20v-4a8 8 0 0 1 16 0v4" />,
   "tool-earned-media-radar": RADAR,
   "tool-founder-movers": <path d="M8 48V32h10v16M25 48V20h10v28M42 48V8h10v40" />,
+  "radar-ksa-culture": (
+    <>
+      <circle cx="30" cy="30" r="23" />
+      <path d="M30 20l10 7-4 12H24l-4-12zM30 20V7M40 27l12-4M36 39l8 10M24 39l-8 10M20 27L8 23" />
+    </>
+  ),
+  "tool-pressiq": (
+    <>
+      <path d="M6 44a24 24 0 0 1 48 0M30 44l12-17" />
+      <circle cx="30" cy="44" r="3.5" fill="currentColor" />
+    </>
+  ),
+  "calc-authority": <path d="M12 6h36v48H12zM19 13h22v9H19zM20 31h4M28 31h4M36 31h4M20 38h4M28 38h4M36 38h4M20 45h4M28 45h4M36 45h4" />,
   "tool-signaliq": (
     <>
       <path d="M4 40l12-6 10 4 10-18 8 6 11-16" />

@@ -112,7 +112,8 @@ export const SectionMast = ({
   dark = false,
   noVol = false,
 }: {
-  n: string;
+  /** null: no section number and no volume line, just the label. */
+  n: string | null;
   label: ReactNode;
   dark?: boolean;
   noVol?: boolean;
@@ -129,8 +130,12 @@ export const SectionMast = ({
           padding: "10px 0 6px",
         }}
       >
-        <Pill size={11} ls="0.18em">§ {n}</Pill>
-        <SCaps color={c} size={11.5} ls="0.22em">{label}</SCaps>
+        {n === null ? <Pill size={11} ls="0.18em">{label}</Pill> : (
+          <>
+            <Pill size={11} ls="0.18em">§ {n}</Pill>
+            <SCaps color={c} size={11.5} ls="0.22em">{label}</SCaps>
+          </>
+        )}
         <div
           style={{
             flex: 1,
@@ -138,7 +143,7 @@ export const SectionMast = ({
             background: dark ? "rgba(250,250,250,.4)" : INK35,
           }}
         />
-        {!noVol && (
+        {!noVol && n !== null && (
           <SCaps
             color={dark ? "rgba(250,250,250,.5)" : INK55}
             size={11}

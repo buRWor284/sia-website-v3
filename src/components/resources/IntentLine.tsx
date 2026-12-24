@@ -14,7 +14,8 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { GROT, INK, PAPER, SERIF, YEL } from "@/lib/tokens";
 
-const CHANGE_EVERY_MS = 2000;
+// 5 seconds: short text needs 5 to 7 seconds to be read and clicked (Baymard).
+const CHANGE_EVERY_MS = 5000;
 
 const INTENTS: { text: string; name: string; href: string }[] = [
   { text: "find a story before the press does", name: "SignalIQ", href: "/tools/signaliq" },
