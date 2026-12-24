@@ -7,8 +7,10 @@
 
 @theme {
   /* Colors */
-  --color-paper:   #FAFAFA;
-  --color-paper-2: #F0F0EE;
+  /* Cream, same values as PAPER / PAPER2 in src/lib/tokens.ts (was #FAFAFA / #F0F0EE until 24 Dec 2026,
+     which gave the site two page backgrounds). */
+  --color-paper:   #f1ebde;
+  --color-paper-2: #e8e0cc;
   --color-ink:     #1a1410;
   --color-ink-70:  rgba(26, 20, 16, 0.70);
   --color-ink-55:  rgba(26, 20, 16, 0.72); /* raised 2026-10-14 for AA (was .55 = 3.85:1) */
