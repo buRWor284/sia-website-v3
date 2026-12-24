@@ -26,11 +26,12 @@ const COLS: ReadonlyArray<FooterCol> = [
     ],
   },
   {
-    head: "Live Radars",
+    head: "Radars",
     items: [
       { label: "Earned Media Radar", href: "/earned-media-radar" },
       { label: "KSA Tourism Radar",  href: "/ksa-tourism-radar" },
       { label: "KSA Retail Radar",   href: "/ksa-retail-radar" },
+      { label: "KSA Culture Radar",  href: "/ksa-culture-radar" },
       { label: "Founder Movers",     href: "/founder-movers" },
     ],
   },

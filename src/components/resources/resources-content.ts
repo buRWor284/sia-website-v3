@@ -264,6 +264,23 @@ export const CONTENT: ContentItem[] = [
   },
 
   {
+    id: "radar-ksa-culture",
+    type: "radar",
+    badge: "Radar",
+    topics: ["pr", "strategy", "saudi-arabia"],
+    title: "KSA Culture Radar",
+    sub: "Saudi sport and entertainment, in the English and Arabic press.",
+    blurb:
+      "Ten Saudi sport and entertainment topics compared in the English and Arabic press, with sourced facts, search interest and what each one means for a brand. A dated snapshot, September to December 2026.",
+    href: "/ksa-culture-radar",
+    y: "2026",
+    newsHeadline: "The Culture Desk",
+    newsDeck: "When it happens in Saudi Arabia, the bigger story is in Arabic",
+    cta: "Open the Radar",
+    hook: "The home story and the export story, side by side",
+  },
+
+  {
     id: "radar-ksa-arabic",
     type: "radar",
     badge: "Radars in Arabic",
@@ -656,7 +673,7 @@ export const RESOURCE_COUNT = LIVE_CONTENT.length;
 // Order of the "Built in 2026" cards on /resources. A new 2026 tool, radar or
 // video that is not named here still shows, after these.
 export const BUILT_ORDER = [
-  "radar-ksa-tourism", "radar-ksa-retail", "radar-ksa-arabic",
+  "radar-ksa-tourism", "radar-ksa-retail", "radar-ksa-culture", "radar-ksa-arabic",
   "tool-signaliq", "tool-pressiq", "tool-journocollabiq",
   "tool-earned-media-radar", "tool-founder-movers", "video-emos-tools",
   "tool-coverageiq", "tool-assetiq", "tool-ai-visibility-checker",

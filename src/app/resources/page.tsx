@@ -5,7 +5,7 @@ import { Colophon, Subscriptions } from "@/components/bureau";
 export const metadata: Metadata = {
   title: "Resources · Free Tools, Live Radars & Guides",
   description:
-    "Free PR tools, live press-coverage radars (including two on Saudi Arabia), explainer videos and practical guides on earned media and AI search, by Syed Irfan Ajmal.",
+    "Free PR tools, press-coverage radars (including three on Saudi Arabia), explainer videos and practical guides on earned media and AI search, by Syed Irfan Ajmal.",
   openGraph: {
     title: "Resources · Free Tools, Live Radars & Guides",
     description: "Free PR tools, live press-coverage radars, explainer videos and guides on earned media and AI search.",

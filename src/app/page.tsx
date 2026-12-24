@@ -1048,12 +1048,13 @@ export default function HomePage() {
         </Reveal>
         <div className="kits-grid">
           <Reveal className="kit-card kit-card--lead">
-            <div className="kit-card__badge">LIVE RADARS · SAUDI ARABIA</div>
-            <h3 className="kit-card__title">Saudi Tourism and Retail Radars</h3>
-            <p className="kit-card__body">53 sourced signals on where the Saudi tourism and consumer economies are moving, matched with live press coverage. Every number links to its source.</p>
+            <div className="kit-card__badge">RADARS · SAUDI ARABIA</div>
+            <h3 className="kit-card__title">Saudi Tourism, Retail and Culture Radars</h3>
+            <p className="kit-card__body">53 sourced signals on where the Saudi tourism and consumer economies are moving, matched with live press coverage. Plus a new look at Saudi sport and entertainment in the English and Arabic press.</p>
             <div className="kit-card__footer">
                 <a href="/ksa-tourism-radar" className="kit-card__cta">TOURISM RADAR →</a>
                 <a href="/ksa-retail-radar" className="kit-card__cta">RETAIL RADAR →</a>
+                <a href="/ksa-culture-radar" className="kit-card__cta">CULTURE RADAR →</a>
                 <a href="/ar" className="kit-card__cta">IN ARABIC →</a>
             </div>
           </Reveal>

@@ -1,4 +1,4 @@
-/* Decoding Saudi (/decoding-saudi) — hidden, self-contained press signal
+/* KSA Culture Radar (/ksa-culture-radar): self-contained press signal
    cut. Uses the global SIA design tokens (globals.css) and the same § box /
    chip / black-bar visual system as /ksa-retail-radar and /ksa-tourism-radar
    (see Bureau-Design-System.md at the workspace root). Local class prefix
@@ -210,3 +210,26 @@
 .dsg-attention-legend { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--color-ink-70); border-bottom: 1px solid var(--color-ink-15); padding-bottom: 12px; margin-bottom: 14px; }
 .dsg-attention-legend-note { color: var(--color-ink-55); }
 .dsg-attention .dsg-card-srcs { margin: 0; }
+
+/* Refresh 2026-12-24: card caveat, calendar list, home and export table */
+.dsg-card-note { font-size: 13px; line-height: 1.55; color: var(--color-ink-70); border-left: 3px solid var(--color-yellow); padding-left: 10px; margin: 0 0 14px; }
+.dsg-card-note b { color: var(--color-ink); }
+.dsg-cal { margin: 0 0 12px; padding-left: 18px; }
+.dsg-cal li { font-size: 14px; line-height: 1.55; margin: 0 0 3px; }
+.dsg-home-wrap { border: 1px solid var(--color-ink); border-top: 0; overflow-x: auto; background: var(--color-paper); }
+.dsg-home { width: 100%; border-collapse: collapse; }
+.dsg-home th, .dsg-home td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--color-ink-15); font-size: 14px; }
+.dsg-home thead th { font-family: var(--font-grot); font-weight: 700; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-paper); background: var(--color-ink); }
+.dsg-home tbody th { font-family: var(--font-serif); font-weight: 700; }
+.dsg-home .num { text-align: right; font-family: var(--font-mono); }
+.dsg-home tr.away { background: var(--color-paper-2); }
+.dsg-home tbody tr:last-child th, .dsg-home tbody tr:last-child td { border-bottom: 0; }
+.dsg-home-when { display: block; font-weight: 400; font-size: 13px; color: var(--color-ink-70); margin-top: 2px; }
+.dsg-q { display: inline-block; }
+.dsg-chart-scroll { overflow-x: auto; }
+@media (max-width: 640px) {
+  .dsg-chart-scroll svg { width: 640px; max-width: none; }
+  .dsg-home th, .dsg-home td { padding: 9px 6px; font-size: 13px; }
+  .dsg-home thead th { font-size: 9.5px; letter-spacing: 0.04em; }
+  .dsg-home .dsg-chip { padding: 3px 5px; font-size: 9.5px; }
+}

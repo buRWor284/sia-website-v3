@@ -50,6 +50,7 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "Earned Media Radar", href: "/earned-media-radar",             tag: "Live", live: true },
       { label: "KSA Tourism Radar",  href: "/ksa-tourism-radar",              tag: "Live", live: true },
       { label: "KSA Retail Radar",   href: "/ksa-retail-radar",               tag: "Live", live: true },
+      { label: "KSA Culture Radar",  href: "/ksa-culture-radar",              tag: "New"            },
       { label: "Founder Movers",     href: "/founder-movers",                 tag: "New"            },
       { label: "EMOS HQ",            href: "/emoshq" },
       { label: "EMOS Platform",      href: "/emos-platform",     tag: "Do-it-yourself" },

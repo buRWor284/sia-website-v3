@@ -69,6 +69,9 @@ const nextConfig: NextConfig = {
       { source: "/speaking/earned-media-ai/:path*",          destination: "/speaking/ai-visibility/:path*", permanent: p },
       { source: "/ar/speaking/earned-media-ai/:path*",       destination: "/ar/speaking/ai-visibility/:path*", permanent: p },
 
+      // Hidden page renamed and moved (2026-12-24)
+      { source: "/decoding-saudi", destination: "/ksa-culture-radar", permanent: p },
+
       // Speaker one-sheet refreshed (2026-10-20): June PDF replaced by the October
       // one. Old pitch emails link to the June URL, so keep it alive. statusCode
       // 301 (not permanent: true, which sends 308) because a true 301 was asked for.
