@@ -22,7 +22,7 @@ const COLS: ReadonlyArray<FooterCol> = [
       { label: "EMOS Residency",  href: "/emos-residency" },
       { label: "EMOS Curriculum", href: "/resources/emoscurriculum" },
       { label: "Free Tools",      href: "/tools" },
-      { label: "Subscribe",       href: "/emos-platform/subscribe" },
+      { label: "Subscribe to Platform", href: "/emos-platform/subscribe" },
     ],
   },
   {
@@ -42,7 +42,7 @@ const COLS: ReadonlyArray<FooterCol> = [
     items: [
       { label: "Fractional CMO", href: "/fractional-cmo" },
       { label: "Speaking",       href: "/speaking" },
-      { label: "Case Studies",   href: "/case-studies" },
+      { label: "Case Studies ↗", href: "https://dmr.agency/case-studies/", external: true },
       { label: "Resources",      href: "/resources" },
       { label: "DMR.agency ↗",   href: "https://dmr.agency", external: true },
     ],
