@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { Subscriptions, CTATicker, Colophon } from '@/components/bureau';
 import { Reveal } from '@/components/motion/Reveal';
 import { ScrollButtons } from '@/components/ScrollButtons';
-import { RadarCallout } from '@/components/bureau/RadarCallout';
 import { RESOURCE_COUNT } from '@/components/resources/resources-content';
 
 /**
@@ -351,6 +350,25 @@ const css = `
   .stage__date { font-family: var(--mono); font-size: 12px; color: rgba(245,197,24,.5); letter-spacing: .04em; }
   .stage__tag  { font-family: var(--mono); font-size: 11px; color: var(--RED); letter-spacing: .08em; font-weight: 700; }
 
+  .main-talk {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    margin-top: 28px; padding: 22px 24px; border: 2px solid var(--Y); color: var(--BG);
+    transition: background .15s;
+  }
+  .main-talk:hover { background: rgba(245,197,24,.12); }
+  .main-talk__kicker {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; background: var(--Y); color: var(--INK); padding: 5px 9px;
+  }
+  .main-talk__title { font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 28px; line-height: 1.12; }
+  .main-talk__body { font-family: var(--sans); font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.75); }
+  .main-talk__cta { font-family: var(--sans); font-weight: 800; font-size: 14px; color: var(--Y); }
+  .offer-list { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--I15); }
+  .offer-list li { border-bottom: 1px solid var(--I15); }
+  .offer-list a { display: block; padding: 11px 0; font-family: var(--sans); font-size: 15px; line-height: 1.4; color: var(--I70); }
+  .offer-list strong { color: var(--INK); font-weight: 800; }
+  .offer-list a:hover, .offer-list a:hover strong { color: var(--RED-AA); }
+
   /* ── KITS (newspaper cards) ─────────────────────────────── */
   .kits { background: var(--BG2); padding: 100px 56px; }
   .kits-header {
@@ -362,15 +380,21 @@ const css = `
     color: var(--INK); letter-spacing: .12em;
   }
   .kits-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr);
-    border: 2px solid var(--INK);
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    border-top: 2px solid var(--INK); border-left: 2px solid var(--INK);
   }
+  .kits .section-h2 { font-size: 64px; line-height: 1; }
+  /* One full-width lead card, then three across, then two across. */
+  .kit-card { grid-column: span 2; min-width: 0; }
+  .kit-card--lead { grid-column: 1 / -1; }
+  .kit-card:nth-child(n+5) { grid-column: span 3; }
+  .kit-card--lead .kit-card__title { font-size: 40px; }
+  .kit-card--lead .kit-card__body { font-size: 18px; max-width: 65ch; }
   .kit-card {
-    padding: 36px 32px 32px; border-right: 2px solid var(--INK);
+    padding: 36px 32px 32px; border-right: 2px solid var(--INK); border-bottom: 2px solid var(--INK);
     border-top: 4px solid var(--Y);
     display: flex; flex-direction: column;
   }
-  .kit-card:last-child { border-right: none; }
   .kit-card__badge {
     display: inline-block; padding: 6px 12px;
     background: var(--Y); border: 2px solid var(--Y);
@@ -414,7 +438,7 @@ const css = `
     font-style: italic; line-height: 1.5; margin-top: 10px; flex: 1;
   }
   .kit-card__footer {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center;
     border-top: 2px solid var(--Y); padding-top: 18px; margin-top: 24px;
   }
   .kit-card__year {
@@ -614,9 +638,11 @@ const css = `
     /* Kits */
     .kits { padding: 56px 20px; }
     .kits-header { flex-direction: column; gap: 14px; }
-    .kits-grid { grid-template-columns: 1fr; }
-    .kit-card { border-right: none; border-bottom: 2px solid var(--INK); }
-    .kit-card:last-child { border-bottom: none; }
+    .kits-grid { grid-template-columns: minmax(0, 1fr); }
+    .kit-card, .kit-card:nth-child(n+5) { grid-column: 1 / -1; }
+    .kits .section-h2 { font-size: 40px; }
+    .kit-card--lead .kit-card__title { font-size: 30px; }
+    .kit-card--lead .kit-card__body { font-size: 16px; }
     .kit-card__paper-cols { grid-template-columns: 1fr; }
 
     /* Newsletter */
@@ -721,7 +747,7 @@ export default function HomePage() {
             </p>
             <div className="hero-ctas">
               <a href="/strategy-call" className="btn-primary">Book a discovery call <span className="mono-arrow">→</span></a>
-              <a href="/podcast" className="btn-outline">Listen to the podcast</a>
+              <a href="/speaking" className="btn-outline">Book me to speak</a>
             </div>
           </div>
         </div>
@@ -768,9 +794,11 @@ export default function HomePage() {
               <div className="speaking-photo__caption">MPS2016 · DUBAI, UAE</div>
             </div>
             <p className="speaking__sub">Keynotes for diverse audiences in Malaysia, Indonesia, the UAE, and Pakistan. Webinars for American and British listeners. Guest spots on US podcasts.</p>
-            <a href="/speaking/ai-visibility" style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6, marginBottom: 20, textDecoration: "none" }}>
-              <span style={{ fontFamily: "var(--sans)", fontWeight: 800, fontSize: 9, letterSpacing: ".14em", textTransform: "uppercase", background: "var(--Y)", color: "var(--INK)", padding: "3px 7px", flexShrink: 0 }}>New</span>
-              <span style={{ fontFamily: "var(--sans)", fontWeight: 700, fontSize: 13, letterSpacing: ".01em", color: "var(--BG)" }}>AI Visibility Through Earned Media: my flagship session →</span>
+            <a href="/speaking/ai-visibility" className="main-talk">
+              <span className="main-talk__kicker">My main talk</span>
+              <span className="main-talk__title">AI Visibility Through Earned Media</span>
+              <span className="main-talk__body">How organisations get cited and recommended by ChatGPT, Claude and Gemini. Keynote or workshop.</span>
+              <span className="main-talk__cta">See the session →</span>
             </a>
             <a href="/speaking" className="speaking__cta">Speaker sheet &amp; topics <span className="mono-arrow">→</span></a>
           </div>
@@ -983,7 +1011,12 @@ export default function HomePage() {
           <div className="service-card">
             <div className="service-card__num">01</div>
             <h3 className="service-card__title">EMOS HQ</h3>
-            <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Run it yourself on the Platform, learn it in the Academy, or have it built inside your company with a Residency.</p>
+            <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Pick how you want to run it:</p>
+            <ul className="offer-list">
+              <li><a href="/emos-academy"><strong>Academy →</strong> Learn it with me in a 4 to 8 week group. From $2,000.</a></li>
+              <li><a href="/emos-platform"><strong>Platform →</strong> Run it yourself with the software.</a></li>
+              <li><a href="/emos-residency"><strong>Residency →</strong> I build it inside your company.</a></li>
+            </ul>
             <a href="/emoshq" className="service-card__cta">Tour EMOS HQ →</a>
           </div>
           <div className="service-card">
@@ -1003,8 +1036,6 @@ export default function HomePage() {
       </section>
 
       {/* ══ § 05 KITS / FREE RESOURCES ══ */}
-      <RadarCallout />
-
       <section className="kits">
         <div className="sec-idx">
           <span className="sec-idx__n">§ 05</span>
@@ -1012,30 +1043,59 @@ export default function HomePage() {
           <span className="sec-idx__label">FREE RESOURCES</span>
         </div>
         <Reveal className="kits-header">
-          <div>
-            <h2 className="section-h2" style={{margin:0}}>Resources.</h2>
-            <p style={{fontFamily:'var(--sans)',fontWeight:700,fontSize:'18px',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--I70)',marginTop:'12px',marginBottom:0}}>Tools · Radars · Kits · Playbooks · Calculators</p>
-            <p style={{fontFamily:'var(--sans)',fontWeight:400,fontStyle:'italic',fontSize:'15px',color:'var(--I70)',marginTop:'6px',marginBottom:0}}>Might not stay free for too long.</p>
-          </div>
-          <a href="/resources" className="kits-all" style={{color:'var(--INK)'}}>{RESOURCE_COUNT} TOTAL IN THE LIBRARY →</a>
+          <h2 className="section-h2" style={{margin:0}}>Free tools and<br/>live data I&apos;ve built.</h2>
+          <a href="/resources" className="kits-all" style={{color:'var(--INK)'}}>SEE ALL {RESOURCE_COUNT} RESOURCES →</a>
         </Reveal>
         <div className="kits-grid">
-          <Reveal className="kit-card">
-            <div className="kit-card__badge">LIVE · WEEKLY RANKINGS</div>
-            <h3 className="kit-card__title">Founder Movers</h3>
-            <p className="kit-card__body">Weekly rankings of founder and Series-A topics by press-coverage momentum, powered by SignalIQ. See what's heating up before it saturates.</p>
+          <Reveal className="kit-card kit-card--lead">
+            <div className="kit-card__badge">LIVE RADARS · SAUDI ARABIA</div>
+            <h3 className="kit-card__title">Saudi Tourism and Retail Radars</h3>
+            <p className="kit-card__body">53 sourced signals on where the Saudi tourism and consumer economies are moving, matched with live press coverage. Every number links to its source.</p>
             <div className="kit-card__footer">
-              <span className="kit-card__year">2026</span>
-              <a href="/founder-movers" className="kit-card__cta">SEE THIS WEEK'S MOVERS ↗</a>
+                <a href="/ksa-tourism-radar" className="kit-card__cta">TOURISM RADAR →</a>
+                <a href="/ksa-retail-radar" className="kit-card__cta">RETAIL RADAR →</a>
+                <a href="/ar" className="kit-card__cta">IN ARABIC →</a>
+            </div>
+          </Reveal>
+          <Reveal className="kit-card">
+            <div className="kit-card__badge">AI-POWERED TOOL</div>
+            <h3 className="kit-card__title">SignalIQ</h3>
+            <p className="kit-card__body">Finds the story before the press does. Built on press data in 13 languages; the tool covers English topics for now.</p>
+            <div className="kit-card__footer">
+                <a href="/tools/signaliq" className="kit-card__cta">FIND A STORY →</a>
             </div>
           </Reveal>
           <Reveal className="kit-card" delay={120}>
             <div className="kit-card__badge">AI-POWERED TOOL</div>
-            <h3 className="kit-card__title">PartnerCollabIQ</h3>
-            <p className="kit-card__body">Go beyond links. Drop in your niche and PartnerCollabIQ surfaces co-marketing allies, distribution partners, and collaboration opportunities — with scoring and ready-to-send outreach.</p>
+            <h3 className="kit-card__title">PressIQ</h3>
+            <p className="kit-card__body">Scores your media pitch on a 32-point system and shows the three fixes that matter most.</p>
             <div className="kit-card__footer">
-              <span className="kit-card__year">2026</span>
-              <a href="/tools/partnercollabiq" className="kit-card__cta">OPEN THE TOOL ↗</a>
+                <a href="/tools/pressiq" className="kit-card__cta">SCORE A PITCH →</a>
+            </div>
+          </Reveal>
+          <Reveal className="kit-card" delay={240}>
+            <div className="kit-card__badge">LIVE RADARS · PRESS COVERAGE</div>
+            <h3 className="kit-card__title">What the press is covering</h3>
+            <p className="kit-card__body">Two live views of press attention: PR, SEO and AI search topics, and the founder topics rising each week.</p>
+            <div className="kit-card__footer">
+                <a href="/earned-media-radar" className="kit-card__cta">EARNED MEDIA RADAR →</a>
+                <a href="/founder-movers" className="kit-card__cta">FOUNDER MOVERS →</a>
+            </div>
+          </Reveal>
+          <Reveal className="kit-card">
+            <div className="kit-card__badge">GUIDE · AI SEARCH</div>
+            <h3 className="kit-card__title">Win on Bing and AI answers</h3>
+            <p className="kit-card__body">Bing feeds Microsoft Copilot and other AI answer engines. The 2026 guide to getting found there.</p>
+            <div className="kit-card__footer">
+                <a href="/infographics/bing-seo" className="kit-card__cta">READ THE GUIDE →</a>
+            </div>
+          </Reveal>
+          <Reveal className="kit-card" delay={120}>
+            <div className="kit-card__badge">VIDEOS</div>
+            <h3 className="kit-card__title">EMOS Tools Explained</h3>
+            <p className="kit-card__body">Six videos, one for each tool, from finding the story to tracking the coverage.</p>
+            <div className="kit-card__footer">
+                <a href="https://www.youtube.com/playlist?list=PLG2yuHGf_ZNY" target="_blank" rel="noopener noreferrer" className="kit-card__cta">WATCH ON YOUTUBE ↗</a>
             </div>
           </Reveal>
         </div>

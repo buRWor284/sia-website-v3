@@ -76,12 +76,15 @@ const NAV: ReadonlyArray<NavNode> = [
     label: "Resources",
     href: "/resources",
     children: [
-      { label: "Personal Branding", href: "/resources/personal-branding" },
-      { label: "Neuromarketing",    href: "/resources/neuromarketing"    },
-      { label: "Storytelling",      href: "/resources/storytelling"      },
-      { label: "Writing Tips",      href: "/resources/writing-tips"      },
-      { label: "Infographics",      href: "/infographics"                },
-      { label: "EMOS Curriculum",   href: "/resources/emoscurriculum"    },
+      { label: "Live Radars",             href: "/resources#radars" },
+      { label: "Free Tools",              href: "/resources#tools" },
+      { label: "Tool Videos",             href: "https://www.youtube.com/playlist?list=PLG2yuHGf_ZNY", external: true },
+      { label: "Bing & AI Search Guide",  href: "/infographics/bing-seo" },
+      { label: "Authority Flywheel",      href: "/resources/authority-flywheel" },
+      { label: "Playbooks",               href: "/resources#playbooks" },
+      { label: "Infographics",            href: "/infographics" },
+      { label: "AI Visibility Checker",   href: "/ai-visibility", tag: "Soon", tagOutline: true },
+      { label: "EMOS Curriculum",         href: "/resources/emoscurriculum" },
       { label: "All resources →",   href: "/resources"                   },
     ],
   },
@@ -181,6 +184,11 @@ function DropdownLink({ c, variant, active, onNavigate }: {
       {c.tag && <NavTag label={c.tag} outline={c.tagOutline} />}
     </>
   );
+  // Section links (/resources#radars) use a plain <a>: next/link changes the
+  // hash without a hashchange event, so /resources would not switch tabs.
+  if (!c.external && c.href.includes("#")) {
+    return <a href={c.href} onClick={onNavigate} style={style}>{inner}</a>;
+  }
   return c.external ? (
     <a href={c.href} target="_blank" rel="noopener noreferrer" onClick={onNavigate} style={style}>
       {inner}

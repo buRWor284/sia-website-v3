@@ -39,6 +39,10 @@ export interface ContentBase {
   private?: boolean;
   beta?: boolean;
   underReview?: boolean;
+  /** Older work: listed in the Archive at the bottom of /resources. */
+  archive?: boolean;
+  /** Small status tag on the card. The item stays clickable. */
+  note?: string;
   hook: string;
 }
 
@@ -87,6 +91,8 @@ export interface VideoContent extends ContentBase {
   type: "video";
   blurb: string;
   youtubeId: string;
+  /** Overrides the single-video link, e.g. for a playlist. */
+  href?: string;
   newsHeadline: string;
   newsDeck: string;
 }
@@ -117,6 +123,21 @@ export const CONTENT: ContentItem[] = [
     newsHeadline: "PressIQ Explainer",
     newsDeck: "See the pitch-scoring engine in action",
     hook: "Watch it score a pitch in real time",
+  },
+  {
+    id: "video-emos-tools",
+    type: "video",
+    badge: "Video Playlist",
+    topics: ["pr", "strategy"],
+    title: "EMOS Tools Explained",
+    blurb:
+      "Six videos, one for each tool: SignalIQ, AssetIQ, FactCheckIQ, JournoCollabIQ, PressIQ and CoverageIQ.",
+    youtubeId: "",
+    href: "https://www.youtube.com/playlist?list=PLG2yuHGf_ZNY",
+    y: "2026",
+    newsHeadline: "Tool Explainers",
+    newsDeck: "Six videos, one for each EMOS tool, from finding the story to tracking the coverage",
+    hook: "See how each tool works",
   },
   // ── TOOLS ────────────────────────────────────────────────────────────────
   {
@@ -149,7 +170,7 @@ export const CONTENT: ContentItem[] = [
     href: "/tools/signaliq",
     y: "2026",
     newsHeadline: "The Foresight Desk",
-    newsDeck: "Find the data story the press hasn't written yet — and arrive first",
+    newsDeck: "Find the story before the press does. Built on press data in 13 languages; the tool covers English topics for now",
     cta: "Open the Radar",
     hook: "Find the story the press hasn't filed yet",
   },
@@ -242,6 +263,72 @@ export const CONTENT: ContentItem[] = [
     hook: "The whitespace market, mapped before the desks arrive",
   },
 
+  {
+    id: "radar-ksa-arabic",
+    type: "radar",
+    badge: "Radars in Arabic",
+    topics: ["pr", "strategy", "saudi-arabia"],
+    title: "The Saudi Radars in Arabic",
+    sub: "The tourism and retail radars, in Arabic.",
+    blurb: "Arabic editions of the KSA Tourism and KSA Retail radars.",
+    href: "/ar",
+    y: "2026",
+    newsHeadline: "The Arabic Desk",
+    newsDeck: "The tourism and retail radars, in Arabic",
+    cta: "Open in Arabic",
+    hook: "رادارات السوق السعودية",
+  },
+
+  {
+    id: "tool-coverageiq",
+    type: "tool",
+    badge: "Interactive Tool",
+    topics: ["pr"],
+    title: "CoverageIQ: Pitch Tracker",
+    sub: "Every pitch, reply and placement in one place.",
+    blurb: "Log every pitch, follow-up and outcome, and see what turns into coverage.",
+    href: "/tools/coverageiq",
+    y: "2026",
+    newsHeadline: "The Results Desk",
+    newsDeck: "Log every pitch, follow-up and result, and see what turns into coverage",
+    cta: "Track Your Pitches",
+    hook: "Know which pitches turned into coverage",
+  },
+
+  {
+    id: "tool-assetiq",
+    type: "tool",
+    badge: "Platform Tool",
+    note: "Part of the paid EMOS Platform",
+    topics: ["pr", "content-marketing"],
+    title: "AssetIQ: Content Asset Builder",
+    sub: "Turn a story into something worth citing.",
+    blurb: "Turns a SignalIQ story into a content asset pack: a report, calculator or quiz.",
+    href: "/tools/assetiq",
+    y: "2026",
+    newsHeadline: "The Asset Desk",
+    newsDeck: "Turn a SignalIQ story into a report, calculator or quiz worth citing",
+    cta: "See How It Works",
+    hook: "Give journalists something to cite",
+  },
+
+  {
+    id: "tool-ai-visibility-checker",
+    type: "tool",
+    badge: "Chrome Extension",
+    note: "Coming soon · early access open",
+    topics: ["seo", "pr"],
+    title: "AI Visibility Checker",
+    sub: "Can AI see your website?",
+    blurb: "A Chrome extension that checks whether ChatGPT, Claude, Perplexity and Gemini can see a website. Not in the Chrome Web Store yet.",
+    href: "/ai-visibility",
+    y: "2026",
+    newsHeadline: "The AI Desk",
+    newsDeck: "Check whether ChatGPT, Claude, Perplexity and Gemini can see your website",
+    cta: "Get Early Access",
+    hook: "Can AI see your website?",
+  },
+
   // ── CALCULATORS ─────────────────────────────────────────────────────────
   {
     id: "calc-authority",
@@ -317,6 +404,7 @@ export const CONTENT: ContentItem[] = [
   },
   {
     id: "kit-writing",
+    archive: true,
     type: "infographic",
     badge: "Interactive Kit",
     topics: ["writing", "content-marketing"],
@@ -408,6 +496,7 @@ export const CONTENT: ContentItem[] = [
   // ── GUIDES ───────────────────────────────────────────────────────────────
   {
     id: "art-writing-tips",
+    archive: true,
     type: "guide",
     badge: "Guide",
     topics: ["writing", "content-marketing"],
@@ -481,6 +570,7 @@ export const CONTENT: ContentItem[] = [
   },
   {
     id: "guide-bing-seo-2015",
+    archive: true,
     type: "guide",
     badge: "Archive · Guide + Infographic",
     topics: ["seo"],
@@ -556,6 +646,19 @@ export const CONTENT: ContentItem[] = [
   },
 ];
 
-// Single source of truth for the hero badge on /resources — includes the
-// "Being Updated" (private) items, which still render on the page.
-export const RESOURCE_COUNT = CONTENT.length;
+// What visitors can actually open. Items marked private or underReview stay in
+// CONTENT for later, but are not listed or counted anywhere on the site.
+export const LIVE_CONTENT: ContentItem[] = CONTENT.filter((c) => !c.private && !c.underReview);
+
+// Single source of truth for the count on /resources and the homepage.
+export const RESOURCE_COUNT = LIVE_CONTENT.length;
+
+// Order of the "Built in 2026" cards on /resources. A new 2026 tool, radar or
+// video that is not named here still shows, after these.
+export const BUILT_ORDER = [
+  "radar-ksa-tourism", "radar-ksa-retail", "radar-ksa-arabic",
+  "tool-signaliq", "tool-pressiq", "tool-journocollabiq",
+  "tool-earned-media-radar", "tool-founder-movers", "video-emos-tools",
+  "tool-coverageiq", "tool-assetiq", "tool-ai-visibility-checker",
+  "tool-collabiq", "video-pressiq-explainer",
+];

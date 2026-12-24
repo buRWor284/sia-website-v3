@@ -19,7 +19,7 @@ Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken 
 
 ## Resources and playbooks
 
-- [Resources hub](https://www.syedirfanajmal.com/resources): Guides and playbooks on earned media, PR, content, and personal branding.
+- [Resources hub](https://www.syedirfanajmal.com/resources): Free PR tools, live press-coverage radars, explainer videos, guides and playbooks on earned media, PR, content, and personal branding.
 - [Personal Branding](https://www.syedirfanajmal.com/resources/personal-branding): Building a personal brand for business results.
 - [Storytelling](https://www.syedirfanajmal.com/resources/storytelling): Brand storytelling techniques.
 - [Neuromarketing](https://www.syedirfanajmal.com/resources/neuromarketing): How neuromarketing works and how to apply it.
@@ -44,7 +44,7 @@ Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken 
 - [Authority Calculator](https://www.syedirfanajmal.com/tools/authority-calculator): Estimates the value of earned authority.
 - [AssetIQ](https://www.syedirfanajmal.com/tools/assetiq): How AssetIQ turns a SignalIQ opportunity into a linkable asset (report, calculator, quiz). The tool itself runs inside the EMOS Platform.
 - [FactCheckIQ](https://www.syedirfanajmal.com/tools/factcheckiq): How FactCheckIQ turns a draft into a graded, sourced fact-check report. Coming soon to the EMOS Platform.
-- [AI Visibility Checker](https://www.syedirfanajmal.com/ai-visibility): A free Chrome extension that scores any website 0-100 on whether ChatGPT, Claude, Perplexity and Gemini can see it.
+- [AI Visibility Checker](https://www.syedirfanajmal.com/ai-visibility): Coming soon (early access open): a free Chrome extension that scores any website 0-100 on whether ChatGPT, Claude, Perplexity and Gemini can see it.
 
 ## Podcast
 

@@ -5,7 +5,9 @@ import { Mark, SCaps, SectionMast } from "@/components/bureau/primitives";
 import { GROT, INK, INK15, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens";
 
 import {
+  BUILT_ORDER,
   CONTENT,
+  LIVE_CONTENT,
   type ContentType,
   type TopicKey,
   type ContentItem,
@@ -47,7 +49,7 @@ const TOPIC_PILLS: { id: TopicKey; label: string }[] = [
 ];
 
 const GROUP_ORDER: ContentType[] = [
-  "video", "kit", "tool", "radar", "quiz", "playbook", "guide", "infographic",
+  "radar", "tool", "video", "kit", "quiz", "infographic", "playbook", "guide",
 ];
 
 const GROUP_LABEL: Record<ContentType, string> = {
@@ -135,7 +137,10 @@ function getCardHref(item: ContentItem): string | null {
     const ig = item as InfographicContent;
     return ig.underReview ? null : ig.href;
   }
-  if (item.type === "video") return `https://youtu.be/${(item as VideoContent).youtubeId}`;
+  if (item.type === "video") {
+    const v = item as VideoContent;
+    return v.href ?? `https://youtu.be/${v.youtubeId}`;
+  }
   const interactive = item as InteractiveContent;
   if (interactive.comingSoon) return null;
   return interactive.href;
@@ -300,6 +305,11 @@ function LedgerRow({ item, n }: { item: ContentItem; n: number }) {
             Coming Soon
           </span>
         )}
+        {item.note && (
+          <span style={{ display: "inline-block", marginTop: 8, padding: "3px 8px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+            {item.note}
+          </span>
+        )}
         {item.underReview && (
           <span style={{ display: "inline-block", marginTop: 8, padding: "3px 8px", border: `1px solid ${INK15}`, color: INK55, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase" }}>
             Under Review
@@ -343,18 +353,58 @@ function LedgerRow({ item, n }: { item: ContentItem; n: number }) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// BUILT IN 2026 — card grid at the top of the unfiltered view
+// ─────────────────────────────────────────────────────────────────────────────
+
+function BuiltCard({ item }: { item: ContentItem }) {
+  const href = getCardHref(item);
+  const ext = isExternal(item);
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target={ext ? "_blank" : undefined}
+      rel={ext ? "noopener noreferrer" : undefined}
+      style={{ display: "flex", flexDirection: "column", border: `1px solid ${INK}`, borderTop: `4px solid ${YEL}`, background: PAPER2, padding: "18px 20px 16px", color: INK, textDecoration: "none", minWidth: 0 }}
+    >
+      <span style={{ fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: INK70 }}>{item.badge}</span>
+      <h3 style={{ margin: "10px 0 0", fontFamily: SERIF, fontWeight: 700, fontSize: 21, lineHeight: 1.18, letterSpacing: "-0.01em" }}>{item.title}</h3>
+      <p style={{ margin: "8px 0 0", fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.5, color: INK70, flex: 1 }}>{item.newsDeck}</p>
+      {item.note && (
+        <span style={{ alignSelf: "flex-start", marginTop: 12, padding: "3px 8px 4px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>{item.note}</span>
+      )}
+      <span style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${INK15}`, fontFamily: GROT, fontWeight: 800, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+        {getCardCta(item)} {ext ? "↗" : "→"}
+      </span>
+    </a>
+  );
+}
+
+const isBuilt2026 = (c: ContentItem) =>
+  c.y === "2026" && !c.archive && (c.type === "tool" || c.type === "radar" || c.type === "video");
+
+const builtRank = (c: ContentItem) => {
+  const i = BUILT_ORDER.indexOf(c.id);
+  return i === -1 ? BUILT_ORDER.length : i;
+};
+
+const typeRank = (c: ContentItem) => GROUP_ORDER.indexOf(c.type);
+
+// ─────────────────────────────────────────────────────────────────────────────
 // RESOURCE LEDGER — grouped newspaper ledger
 // ─────────────────────────────────────────────────────────────────────────────
 
+type LedgerGroup = { key: string; anchor: string; label: string; accent: string; items: ContentItem[]; cards?: boolean };
+
 function ResourceLedger({
   filtered,
+  overview,
 }: {
   filtered: ContentItem[];
+  /** true when no type or topic filter is on: new work first, archive last. */
+  overview: boolean;
 }) {
-  const liveItems = filtered.filter((c) => !c.private);
-  const updatingItems = filtered.filter((c) => c.private);
-
-  if (liveItems.length === 0 && updatingItems.length === 0) {
+  if (filtered.length === 0) {
     return (
       <div className="px-page" style={{ padding: "80px 56px", textAlign: "center" }}>
         <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 28, color: INK55, margin: 0 }}>
@@ -367,36 +417,47 @@ function ResourceLedger({
     );
   }
 
-  // Group live items by type
-  const groups = GROUP_ORDER
-    .map((type) => ({ type, items: liveItems.filter((c) => c.type === type) }))
-    .filter((g) => g.items.length > 0);
+  const current = filtered.filter((c) => !c.archive);
+  const archive: LedgerGroup = { key: "archive", anchor: "archive", label: "Archive · Older work, still useful", accent: INK55, items: filtered.filter((c) => c.archive) };
 
-  let globalIndex = 0;
+  const groups: LedgerGroup[] = (
+    overview
+      ? [
+          { key: "built", anchor: "new", label: "Built in 2026 · Tools, radars and videos", accent: YEL, items: current.filter(isBuilt2026).sort((a, b) => builtRank(a) - builtRank(b)), cards: true },
+          { key: "guides", anchor: "guides-playbooks", label: "Guides, checklists and playbooks", accent: INK, items: current.filter((c) => !isBuilt2026(c)).sort((a, b) => Number(b.y) - Number(a.y) || typeRank(a) - typeRank(b)) },
+          archive,
+        ]
+      : [
+          ...GROUP_ORDER.map((type) => ({ key: type, anchor: GROUP_ANCHOR[type], label: GROUP_LABEL[type], accent: TYPE_ACCENT[type], items: current.filter((c) => c.type === type) })),
+          archive,
+        ]
+  ).filter((g) => g.items.length > 0);
+
+  // Row numbers run on across the ledger groups; the card grid is not numbered.
+  const starts = groups.map((_, gi) => groups.slice(0, gi).reduce((n, g) => n + (g.cards ? 0 : g.items.length), 0));
 
   return (
     <div id="resources" className="px-page" style={{ padding: "0 56px 90px" }}>
-      {groups.map((group, gi) => {
-        const startIndex = globalIndex;
-        globalIndex += group.items.length;
-        return (
-          <div key={group.type}>
-            {/* Category header */}
-            <div id={GROUP_ANCHOR[group.type]} style={{ scrollMarginTop: 120, display: "flex", alignItems: "center", gap: 16, padding: "28px 0 12px", borderBottom: `1px solid ${INK}` }}>
-              <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 10.5, letterSpacing: "0.22em", textTransform: "uppercase", color: INK, borderLeft: `3px solid ${TYPE_ACCENT[group.type]}`, paddingLeft: 10 }}>
-                {GROUP_LABEL[group.type]}
-              </span>
-              <div style={{ flex: 1, height: 1, background: INK15 }} />
-              <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9.5, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(26,20,16,.68)" }}>
-                {group.items.length} {group.items.length === 1 ? "item" : "items"}
-              </span>
-            </div>
-            {group.items.map((item, i) => (
-              <LedgerRow key={item.id} item={item} n={startIndex + i + 1} />
-            ))}
+      {groups.map((group, gi) => (
+        <div key={group.key}>
+          <div id={group.anchor} style={{ scrollMarginTop: 120, display: "flex", alignItems: "center", gap: 16, padding: "28px 0 12px", borderBottom: `1px solid ${INK}` }}>
+            <h2 style={{ margin: 0, fontFamily: GROT, fontWeight: 700, fontSize: 11.5, letterSpacing: "0.18em", lineHeight: 1.4, textTransform: "uppercase", color: INK, borderLeft: `3px solid ${group.accent}`, paddingLeft: 10 }}>
+              {group.label}
+            </h2>
+            <div style={{ flex: 1, height: 1, background: INK15 }} />
+            <span style={{ flexShrink: 0, fontFamily: GROT, fontWeight: 700, fontSize: 9.5, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(26,20,16,.68)" }}>
+              {group.items.length} {group.items.length === 1 ? "item" : "items"}
+            </span>
           </div>
-        );
-      })}
+          {group.cards ? (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 290px), 1fr))", gap: 16, padding: "20px 0 16px" }}>
+              {group.items.map((item) => <BuiltCard key={item.id} item={item} />)}
+            </div>
+          ) : (
+            group.items.map((item, i) => <LedgerRow key={item.id} item={item} n={starts[gi] + i + 1} />)
+          )}
+        </div>
+      ))}
 
       {/* Infographics Desk link — the dedicated gallery lives at /infographics */}
       <div
@@ -428,30 +489,6 @@ function ResourceLedger({
         </a>
       </div>
 
-      {/* Being Updated section */}
-      {updatingItems.length > 0 && (
-        <div style={{ marginTop: 48 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 18 }}>
-            <h2 style={{ margin: 0, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: INK55 }}>
-              Being Updated
-            </h2>
-            <div style={{ flex: 1, height: 1, background: INK15 }} />
-            <span style={{ fontFamily: GROT, fontWeight: 600, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(26,20,16,.68)" }}>
-              {updatingItems.length} {updatingItems.length === 1 ? "item" : "items"}
-            </span>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 1, background: INK15, border: `1px solid ${INK15}` }}>
-            {updatingItems.map((item) => (
-              <div key={item.id} style={{ background: PAPER, padding: "16px 18px 14px", filter: "grayscale(1)", borderLeft: `3px solid ${TYPE_ACCENT[item.type]}` }}>
-                <div style={{ fontFamily: GROT, fontWeight: 800, fontSize: 8.5, letterSpacing: "0.16em", textTransform: "uppercase", color: INK55, marginBottom: 8 }}>{item.badge}</div>
-                <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 700, fontSize: 15, color: INK, lineHeight: 1.2, letterSpacing: "-0.01em" }}>
-                  {item.title}
-                </h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -495,8 +532,9 @@ function FilterBar({
         {TYPE_TABS.map((tab) => {
           const isActive = activeType === tab.key;
           const cnt = tab.key === "all"
-            ? CONTENT.filter((c) => !c.private).length
-            : CONTENT.filter((c) => c.type === tab.key && !c.private).length;
+            ? LIVE_CONTENT.length
+            : LIVE_CONTENT.filter((c) => c.type === tab.key).length;
+          if (cnt === 0) return null; // no empty tabs
           return (
             <button
               key={tab.key}
@@ -761,11 +799,11 @@ const GUIDED_VIEW_USED_IDS = new Set<string>([
   ...PHASE1.filter((s) => s.contentId).map((s) => s.contentId as string),
   ...PHASE2.filter((s) => s.contentId).map((s) => s.contentId as string),
   "tool-collabiq",
+  "tool-coverageiq", // already pipeline step 4
+  "tool-assetiq",    // already pipeline step 6
 ]);
 
-const RELATED_ASSETS: ContentItem[] = CONTENT.filter(
-  (c) => !GUIDED_VIEW_USED_IDS.has(c.id) && !c.private && !(c.type === "infographic" && c.underReview),
-);
+const RELATED_ASSETS: ContentItem[] = LIVE_CONTENT.filter((c) => !GUIDED_VIEW_USED_IDS.has(c.id));
 
 function resolveStepHref(step: PipeStep): string | null {
   if (step.contentId) {
@@ -1089,7 +1127,7 @@ export function ResourcesClientShell({ defaultView = "browse", episodeCount }: {
   }, []);
 
   const filtered = useMemo(() => {
-    let items = CONTENT;
+    let items = LIVE_CONTENT;
     if (activeType !== "all") items = items.filter((c) => c.type === activeType);
     if (activeTopics.size > 0)
       items = items.filter((c) => c.topics.some((t) => activeTopics.has(t)));
@@ -1110,9 +1148,9 @@ export function ResourcesClientShell({ defaultView = "browse", episodeCount }: {
             activeTopics={activeTopics}
             toggleTopic={toggleTopic}
             clearTopics={clearTopics}
-            count={filtered.filter((c) => !c.private).length}
+            count={filtered.length}
           />
-          <ResourceLedger filtered={filtered} />
+          <ResourceLedger filtered={filtered} overview={activeType === "all" && activeTopics.size === 0} />
         </>
       )}
       <PodcastTeaser episodeCount={episodeCount} />

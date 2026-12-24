@@ -3,12 +3,12 @@ import { PageSchema } from "@/lib/seo/page-schema";
 import { Colophon, Subscriptions } from "@/components/bureau";
 
 export const metadata: Metadata = {
-  title: "Resources · Playbooks, Guides & Tools",
+  title: "Resources · Free Tools, Live Radars & Guides",
   description:
-    "Free playbooks: personal branding, neuromarketing, storytelling, and SEO-PR tools. Practical guides from a fractional CMO with 22+ years in digital marketing.",
+    "Free PR tools, live press-coverage radars (including two on Saudi Arabia), explainer videos and practical guides on earned media and AI search, by Syed Irfan Ajmal.",
   openGraph: {
-    title: "Resources · Playbooks, Guides & Tools",
-    description: "Free playbooks and tools on personal branding, neuromarketing, storytelling, and SEO-PR.",
+    title: "Resources · Free Tools, Live Radars & Guides",
+    description: "Free PR tools, live press-coverage radars, explainer videos and guides on earned media and AI search.",
   },
   alternates: { canonical: "/resources" },
 };
@@ -40,11 +40,11 @@ const Hero = () => (
     </span>
 
     <h1 className="hub-h1" style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(20px,2.3vw,28px)", lineHeight: 1.15, letterSpacing: "-0.02em", color: INK, margin: 0, flexShrink: 0 }}>
-      The frameworks <em style={{ fontStyle: "italic" }}>behind the bylines.</em>
+      Free tools and live data <em style={{ fontStyle: "italic" }}>I&apos;ve built.</em>
     </h1>
 
     <p style={{ fontFamily: SERIF, fontSize: 13, lineHeight: 1.5, color: INK70, margin: 0, maxWidth: 340, flex: "1 1 260px" }}>
-      Interactive tools, playbooks, and original research on media, PR, and SEO.
+      Plus videos, guides and playbooks on earned media, PR, SEO and AI search.
     </p>
 
     <a
@@ -64,7 +64,7 @@ export default function ResourcesPage() {
       <PageSchema
         type="CollectionPage"
         path="/resources"
-        name="Resources · Playbooks, Guides & Tools"
+        name="Resources · Free Tools, Live Radars & Guides"
         description={metadata.description as string}
         crumbs={[{ name: "Resources", path: "/resources" }]}
       />

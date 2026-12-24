@@ -20,7 +20,8 @@ const CHECKS = [
   ]],
   ["src/app/page.tsx", [
     ["<Colophon", "shared footer"],
-    ["<RadarCallout", "radar callout"],
+    ["/ksa-tourism-radar", "Saudi radars card"],
+    ["/speaking/ai-visibility", "main talk link"],
     ["RESOURCE_COUNT", "automatic resource count"],
     ['href="/strategy-call"', "booking button link"],
   ]],

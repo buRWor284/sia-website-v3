@@ -11,11 +11,11 @@ import { CHECKS, COMPARE, EXAMPLES, REFUSALS, SITE_PARTS, SOURCES, TYPICAL_SET }
 export const metadata: Metadata = {
   title: "AI Visibility Checker · Can AI See Your Website?",
   description:
-    "A free Chrome extension that scores any website 0-100 on whether ChatGPT, Claude, Perplexity and Gemini can see it, grades the page on whether AI would quote it, and shows the study behind every rule.",
+    "Coming soon: a free Chrome extension that scores any website 0-100 on whether ChatGPT, Claude, Perplexity and Gemini can see it, grades the page on whether AI would quote it, and shows the study behind every rule.",
   openGraph: {
     title: "AI Visibility Checker · Can AI See Your Website?",
     description:
-      "One click shows which AI crawlers can read your site, whether the page is shaped like an answer AI would quote, and the evidence behind every verdict. Free, private, by Syed Irfan Ajmal | EMOS.",
+      "Coming soon. One click shows which AI crawlers can read your site, whether the page is shaped like an answer AI would quote, and the evidence behind every verdict. Free, private, by Syed Irfan Ajmal | EMOS.",
     images: [{ url: "/og/headshot-card.jpg", width: 1200, height: 630, alt: "AI Visibility Checker by EMOS" }],
   },
   alternates: { canonical: "/ai-visibility" },
@@ -188,7 +188,7 @@ export default function AiVisibilityPage() {
       <section style={{ background: PAPER, padding: "52px 20px 28px" }}>
         <div className="aiv-hero">
           <div className="aiv-hero-text">
-            <Pill size={11} ls="0.22em">Free Chrome Extension</Pill>
+            <Pill size={11} ls="0.22em">Chrome Extension · Coming Soon</Pill>
             <h1 style={{ marginTop: 22, fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(32px, 4.4vw, 56px)", lineHeight: 1.02, letterSpacing: "-0.028em", color: INK, maxWidth: 560, margin: "22px auto 0" }}>
               Can AI see your website?
             </h1>
@@ -205,6 +205,7 @@ export default function AiVisibilityPage() {
             </div>
             <p style={{ fontFamily: GROT, fontSize: 12.5, color: INK55, margin: "18px auto 0", maxWidth: 520 }}>
               By <Link href="/about" style={{ color: INK, fontWeight: 700, textDecoration: "none" }}>Syed Irfan Ajmal</Link>, Fractional CMO · Updated {UPDATED} · Runs in your browser, nothing leaves it
+              <br />Not in the Chrome Web Store yet. Early access is open.
             </p>
           </div>
           <div className="aiv-hero-shot">
