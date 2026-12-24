@@ -56,6 +56,17 @@ const INFOGRAPHICS: InfographicCard[] = [
   },
   {
     n: "03",
+    tag: "Guide + Infographic",
+    title: "How to Win on Bing and the AI Answer Engines It Feeds",
+    blurb:
+      "Bing now feeds Microsoft Copilot and other AI answer engines. The 2026 field guide, " +
+      "with an interactive infographic of 10 data points.",
+    href: "/infographics/bing-seo",
+    year: "2026",
+    status: "live",
+  },
+  {
+    n: "04",
     tag: "Interactive",
     title: "The Authority Flywheel",
     blurb:
@@ -66,7 +77,7 @@ const INFOGRAPHICS: InfographicCard[] = [
     status: "live",
   },
   {
-    n: "04",
+    n: "05",
     tag: "Archive",
     title: "Bing SEO Infographic: The 2015 Original",
     blurb: "The original 2015 Bing SEO infographic, with the guide it came from.",
@@ -75,7 +86,7 @@ const INFOGRAPHICS: InfographicCard[] = [
     status: "live",
   },
   {
-    n: "05",
+    n: "06",
     tag: "Infographic",
     title: "Managing Remote Teams with HubStaff",
     blurb:
@@ -86,7 +97,7 @@ const INFOGRAPHICS: InfographicCard[] = [
     status: "coming",
   },
   {
-    n: "06",
+    n: "07",
     tag: "Infographic",
     title: "How to Form Writing Habits for Success",
     blurb:
@@ -97,7 +108,7 @@ const INFOGRAPHICS: InfographicCard[] = [
     status: "coming",
   },
   {
-    n: "07",
+    n: "08",
     tag: "Infographic",
     title: "Getting Content Ideas from Your Customers",
     blurb:

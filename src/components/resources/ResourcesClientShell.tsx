@@ -6,6 +6,7 @@ import { GROT, INK, INK15, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib
 
 import {
   BUILT_ORDER,
+  isOfType,
   CONTENT,
   LIVE_CONTENT,
   type ContentType,
@@ -398,9 +399,12 @@ type LedgerGroup = { key: string; anchor: string; label: string; accent: string;
 
 function ResourceLedger({
   filtered,
+  activeType,
   overview,
 }: {
   filtered: ContentItem[];
+  /** With a type picked, everything shown sits under that one heading. */
+  activeType: "all" | ContentType;
   /** true when no type or topic filter is on: new work first, archive last. */
   overview: boolean;
 }) {
@@ -428,7 +432,7 @@ function ResourceLedger({
           archive,
         ]
       : [
-          ...GROUP_ORDER.map((type) => ({ key: type, anchor: GROUP_ANCHOR[type], label: GROUP_LABEL[type], accent: TYPE_ACCENT[type], items: current.filter((c) => c.type === type) })),
+          ...GROUP_ORDER.map((type) => ({ key: type, anchor: GROUP_ANCHOR[type], label: GROUP_LABEL[type], accent: TYPE_ACCENT[type], items: current.filter((c) => (activeType === "all" ? c.type : activeType) === type) })),
           archive,
         ]
   ).filter((g) => g.items.length > 0);
@@ -533,7 +537,7 @@ function FilterBar({
           const isActive = activeType === tab.key;
           const cnt = tab.key === "all"
             ? LIVE_CONTENT.length
-            : LIVE_CONTENT.filter((c) => c.type === tab.key).length;
+            : LIVE_CONTENT.filter((c) => isOfType(c, tab.key as ContentType)).length;
           if (cnt === 0) return null; // no empty tabs
           return (
             <button
@@ -1129,7 +1133,7 @@ export function ResourcesClientShell({ defaultView = "browse", episodeCount }: {
 
   const filtered = useMemo(() => {
     let items = LIVE_CONTENT;
-    if (activeType !== "all") items = items.filter((c) => c.type === activeType);
+    if (activeType !== "all") items = items.filter((c) => isOfType(c, activeType));
     if (activeTopics.size > 0)
       items = items.filter((c) => c.topics.some((t) => activeTopics.has(t)));
     return items;
@@ -1151,7 +1155,7 @@ export function ResourcesClientShell({ defaultView = "browse", episodeCount }: {
             clearTopics={clearTopics}
             count={filtered.length}
           />
-          <ResourceLedger filtered={filtered} overview={activeType === "all" && activeTopics.size === 0} />
+          <ResourceLedger filtered={filtered} activeType={activeType} overview={activeType === "all" && activeTopics.size === 0} />
         </>
       )}
       <PodcastTeaser episodeCount={episodeCount} />

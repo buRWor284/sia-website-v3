@@ -31,6 +31,9 @@ export type TopicKey =
 export interface ContentBase {
   id: string;
   type: ContentType;
+  /** A second type this item is also listed and counted under. The total still
+   *  counts it once. */
+  alsoType?: ContentType;
   badge: string;
   topics: TopicKey[];
   title: string;
@@ -591,7 +594,8 @@ export const CONTENT: ContentItem[] = [
   {
     id: "guide-bing-seo-2026",
     type: "guide",
-    badge: "Guide",
+    alsoType: "infographic",
+    badge: "Guide + Infographic",
     topics: ["seo", "pr", "strategy"],
     title: "How to Win on Bing and the AI Answer Engines It Feeds",
     href: "/infographics/bing-seo",
@@ -682,6 +686,9 @@ export const CONTENT: ContentItem[] = [
 // What visitors can actually open. Items marked private or underReview stay in
 // CONTENT for later, but are not listed or counted anywhere on the site.
 export const LIVE_CONTENT: ContentItem[] = CONTENT.filter((c) => !c.private && !c.underReview);
+
+/** True for an item's main type and for its second one, if it has one. */
+export const isOfType = (c: ContentItem, type: ContentType): boolean => c.type === type || c.alsoType === type;
 
 // Single source of truth for the count on /resources and the homepage.
 export const RESOURCE_COUNT = LIVE_CONTENT.length;
