@@ -537,23 +537,12 @@ const css = `
   }
   .reveal--visible { opacity: 1; transform: none; }
 
-  /* ── HERO HEADLINE STAGGER (on load) ───────────────────────*/
-  @keyframes heroLineIn {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .hero-h1 .line {
-    display: inline-block;
-    opacity: 0;
-    animation: heroLineIn .7s cubic-bezier(.16,1,.3,1) forwards;
-  }
-  .hero-h1 .line:nth-child(1) { animation-delay: .05s; }
-  .hero-h1 .line:nth-child(2) { animation-delay: .18s; }
-  .hero-h1 .line:nth-child(3) { animation-delay: .31s; }
-  .hero-h1 .line:nth-child(4) { animation-delay: .44s; }
+  /* ── HERO HEADLINE ──────────────────────────────────────────
+     Do not fade this in. Text that starts at opacity 0 is skipped by
+     Chrome when it times Largest Contentful Paint. */
+  .hero-h1 .line { display: inline-block; }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .hero-h1 .line { opacity: 1; animation: none; }
   }
 
   /* ── HOVER MICRO-INTERACTIONS ───────────────────────────── */
