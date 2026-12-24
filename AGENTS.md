@@ -124,6 +124,9 @@ Authenticated EMOS tool. Engine lives in `src/lib/factcheck/`, routes under `src
 **Known open items:** the finalize write in `run.ts` drops `progress.attempts`, so completed runs cannot be traced back to how many windows they took (correctness is fine, forensics are not). Five of nine claims in the 29 Jul canary rendered "No evidence summary returned by the grader." in the report table, including the fabricated one. Both are logged and deliberately deferred, since fixing the second means touching guardrailed files.
 
 ## Critical rules
+- Never replace a whole existing file from a copy, backup, export or earlier chat. Read the current file in this repo and edit only what changes. On 28 Nov 2026 (3766499) old copies of six core pages overwrote the current ones and broke booking for 26 days.
+- Before handing back a git block, check that every file in it belongs to the task, and stage by explicit path. A large unexpected diff in a file means stop and compare with GitHub main.
+- `npm run build` first runs `scripts/check-site-essentials.mjs`. If it fails, fix the page. Change the script only when something was removed on purpose.
 - `"use server"` files may ONLY export async functions. No object exports, no type re-exports. Types live in `src/lib/emos-stage-config.ts`.
 - Always fetch `org_id` from the `organizations` table before any INSERT — never rely on RLS to inject it.
 - Use `createSupabaseServiceClient()` in API routes and background jobs. Use `createSupabaseServerClient(token)` in Server Actions with Clerk JWT.
