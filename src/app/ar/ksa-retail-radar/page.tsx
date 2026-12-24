@@ -18,7 +18,7 @@
  */
 
 import type { Metadata } from "next";
-import { Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { preloadArabicFonts } from "@/lib/preload-fonts";
 import { getRetailRadarData } from "@/lib/ksa-retail/data";
 import type { RetailRadarData, RetailLiveTopic } from "@/lib/ksa-retail/types";
 import {
@@ -31,11 +31,9 @@ import HistoryStrip from "@/components/signaliq/HistoryStrip";
 import SeasonCalendar from "@/components/signaliq/SeasonCalendar";
 import { isUnusuallyQuiet, loudPeakWeeks } from "@/lib/signaliq/radar-season";
 import "../../ksa-retail-radar/ksa-retail-radar.css";
+import "../../fonts-ar.css";
 import "../radar-ar.css";
 import RetailRadarAr from "./RetailRadarAr";
-
-const amiri = Amiri({ variable: "--font-ar-serif", subsets: ["arabic"], weight: ["400", "700"], display: "swap" });
-const plex = IBM_Plex_Sans_Arabic({ variable: "--font-ar-grot", subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap" });
 
 export const revalidate = 43200;
 
@@ -187,6 +185,7 @@ function SignalFile({ sig, live, median }: { sig: (typeof SIGNALS)[number]; live
 }
 
 export default async function ArabicKsaRetailRadarPage() {
+  preloadArabicFonts();
   const live = await getRetailRadarData(SIGNALS);
 
   const ns = live.topics.map((t) => t.n).sort((a, b) => a - b);
@@ -197,7 +196,7 @@ export default async function ArabicKsaRetailRadarPage() {
   const srcCount = SRC_GROUPS.reduce((n, g) => n + g.links.length, 0);
 
   return (
-    <div dir="rtl" lang="ar" className={`ar-radar ${amiri.variable} ${plex.variable}`}>
+    <div dir="rtl" lang="ar" className="ar-radar font-ar">
       <DraftBanner text={UI.draftBanner} />
       <ArabicHeader active="retail" switchHref={EN_URL} />
 

@@ -1,0 +1,73 @@
+import type { ReactNode } from "react";
+import type { ContentType } from "./resources-content";
+
+// Small line drawings for the "More built in 2026" cards on /resources.
+// Keyed by the item id in resources-content.ts. A new item without its own
+// drawing falls back to the one for its type. They take the text colour.
+
+const RADAR = (
+  <>
+    <circle cx="30" cy="30" r="24" />
+    <circle cx="30" cy="30" r="14" />
+    <path d="M30 30L47 13" />
+    <circle cx="38" cy="37" r="3" fill="currentColor" />
+  </>
+);
+const PLAY = <path d="M20 12l26 18-26 18z" fill="currentColor" />;
+const CHECKLIST = <path d="M8 14l4 4 7-8M8 30l4 4 7-8M8 46l4 4 7-8M28 14h26M28 30h26M28 46h16" />;
+
+const DRAWINGS: Record<string, ReactNode> = {
+  "radar-ksa-tourism": <path d="M4 44h52M10 44V26l10-8 10 8v18M34 44V14h14v30M39 20h4M39 27h4M39 34h4" />,
+  "radar-ksa-retail": <path d="M12 20h36l-3 26H15zM22 20v-4a8 8 0 0 1 16 0v4" />,
+  "tool-earned-media-radar": RADAR,
+  "tool-founder-movers": <path d="M8 48V32h10v16M25 48V20h10v28M42 48V8h10v40" />,
+  "tool-signaliq": (
+    <>
+      <path d="M4 40l12-6 10 4 10-18 8 6 11-16" />
+      <circle cx="54" cy="10" r="4" fill="currentColor" />
+    </>
+  ),
+  "tool-journocollabiq": (
+    <>
+      <circle cx="18" cy="20" r="7" />
+      <path d="M6 46c0-9 5-14 12-14s12 5 12 14M36 16h20M36 26h20M36 36h12" />
+    </>
+  ),
+  "tool-coverageiq": CHECKLIST,
+  "tool-collabiq": (
+    <>
+      <circle cx="22" cy="30" r="16" />
+      <circle cx="38" cy="30" r="16" />
+    </>
+  ),
+  "tool-assetiq": <path d="M12 6h24l12 12v36H12zM36 6v12h12M20 44v-8M29 44V28M38 44v-12" />,
+  "tool-factcheckiq": (
+    <>
+      <circle cx="26" cy="26" r="18" />
+      <path d="M39 39l15 15M18 26l6 6 11-12" />
+    </>
+  ),
+  "tool-ai-visibility-checker": (
+    <>
+      <path d="M3 30s10-17 27-17 27 17 27 17-10 17-27 17S3 30 3 30z" />
+      <circle cx="30" cy="30" r="8" />
+    </>
+  ),
+};
+
+export function ResourceDrawing({ id, type }: { id: string; type: ContentType }) {
+  // The Arabic card shows the word "radar" in Arabic instead of a drawing.
+  if (id === "radar-ksa-arabic") {
+    return (
+      <span aria-hidden="true" lang="ar" dir="rtl" style={{ fontFamily: "'Amiri', 'Geeza Pro', 'Times New Roman', serif", fontWeight: 700, fontSize: 34, lineHeight: 1 }}>
+        {"\u0631\u0627\u062f\u0627\u0631"}
+      </span>
+    );
+  }
+  const fallback = type === "radar" ? RADAR : type === "video" ? PLAY : CHECKLIST;
+  return (
+    <svg aria-hidden="true" width={56} height={56} viewBox="0 0 60 60" fill="none" stroke="currentColor" strokeWidth={2.5} style={{ flexShrink: 0 }}>
+      {DRAWINGS[id] ?? fallback}
+    </svg>
+  );
+}

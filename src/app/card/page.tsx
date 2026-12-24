@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { preloadArabicFonts } from "@/lib/preload-fonts";
+import "../fonts-ar.css";
 import { INK, PAPER, YEL, SERIF, GROT, MONO, CAL_URL } from "@/lib/tokens";
 import { COPY, EMAIL, SITE, currentEvent, whatsappUrl, type Lang } from "./content";
 import { TrackedLink } from "./TrackedLink";
@@ -14,12 +15,6 @@ import { TrackedLink } from "./TrackedLink";
  * Edit the event and all copy in ./content.ts, not here.
  */
 
-const plex = IBM_Plex_Sans_Arabic({
-  variable: "--font-ar-grot",
-  subsets: ["arabic"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-});
 const AR = "var(--font-ar-grot), system-ui, sans-serif";
 
 export const metadata: Metadata = {
@@ -46,6 +41,7 @@ export default async function CardPage({
     langParam === "ar" || langParam === "en" ? langParam : s.startsWith("qr-ar") ? "ar" : "en";
   const t = COPY[lang];
   const isAr = lang === "ar";
+  if (isAr) preloadArabicFonts();
   const event = currentEvent();
 
   const body = isAr ? AR : GROT;
@@ -100,7 +96,7 @@ export default async function CardPage({
     <main
       dir={t.dir}
       lang={lang}
-      className={plex.variable}
+      className="font-ar"
       style={{ background: INK, color: PAPER, minHeight: "100vh", fontFamily: body }}
     >
       <div style={{ maxWidth: 520, margin: "0 auto", padding: "20px 18px 48px" }}>

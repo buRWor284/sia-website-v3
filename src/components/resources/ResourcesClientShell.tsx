@@ -1,5 +1,6 @@
 "use client";
 
+import { ResourceDrawing } from "./ResourceDrawing";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Mark, SCaps, SectionMast } from "@/components/bureau/primitives";
 import { GROT, INK, INK15, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens";
@@ -358,26 +359,56 @@ function LedgerRow({ item, n }: { item: ContentItem; n: number }) {
 // BUILT IN 2026 — card grid at the top of the unfiltered view
 // ─────────────────────────────────────────────────────────────────────────────
 
+type BuiltKind = "radar" | "tool" | "soon" | "video";
+const BUILT_KINDS: BuiltKind[] = ["radar", "tool", "soon", "video"];
+
+/** An item with a status note (paid, coming soon) gets the dashed card. */
+const builtKind = (c: ContentItem): BuiltKind =>
+  c.type === "radar" ? "radar" : c.type === "video" ? "video" : c.note ? "soon" : "tool";
+
+/** Strip colour = type: black radar, yellow free tool, dashed outline for paid
+ *  or not open yet. The video is one slim full-width row. */
+const BUILT_CSS = `
+  .bc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; padding: 20px 0 16px; }
+  .bc { display: flex; flex-direction: column; min-width: 0; border: 1px solid ${INK}; background: ${PAPER2}; color: ${INK}; text-decoration: none; }
+  .bc-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 92px; padding: 0 20px; border-bottom: 1px solid ${INK}; font-family: ${GROT}; font-weight: 800; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .bc-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 16px; }
+  .bc-cta { margin-top: 14px; padding-top: 12px; border-top: 1px solid ${INK15}; font-family: ${GROT}; font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .bc--radar .bc-strip { background: ${INK}; color: ${YEL}; }
+  .bc--tool .bc-strip { background: ${YEL}; }
+  .bc--soon { border-style: dashed; background: transparent; }
+  .bc--soon .bc-strip { border-bottom-style: dashed; }
+  .bc--video .bc-strip { background: ${INK}; color: ${PAPER}; }
+  .bc:hover .bc-cta { text-decoration: underline; text-underline-offset: 4px; }
+  .bc:focus-visible { outline: 3px solid ${INK}; outline-offset: 3px; }
+  @media (min-width: 700px) {
+    .bc--video { grid-column: 1 / -1; flex-direction: row; }
+    .bc--video .bc-strip { height: auto; min-height: 92px; width: 220px; flex-shrink: 0; border-bottom: 0; }
+    .bc--video .bc-body { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; }
+    .bc--video .bc-cta { margin: 0; padding: 0; border: 0; flex-shrink: 0; }
+  }
+`;
+
 function BuiltCard({ item }: { item: ContentItem }) {
   const href = getCardHref(item);
   const ext = isExternal(item);
   if (!href) return null;
   return (
-    <a
-      href={href}
-      target={ext ? "_blank" : undefined}
-      rel={ext ? "noopener noreferrer" : undefined}
-      style={{ display: "flex", flexDirection: "column", border: `1px solid ${INK}`, borderTop: `4px solid ${YEL}`, background: PAPER2, padding: "18px 20px 16px", color: INK, textDecoration: "none", minWidth: 0 }}
-    >
-      <span style={{ fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: INK70 }}>{item.badge}</span>
-      <h3 style={{ margin: "10px 0 0", fontFamily: SERIF, fontWeight: 700, fontSize: 21, lineHeight: 1.18, letterSpacing: "-0.01em" }}>{item.title}</h3>
-      <p style={{ margin: "8px 0 0", fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.5, color: INK70, flex: 1 }}>{item.newsDeck}</p>
-      {item.note && (
-        <span style={{ alignSelf: "flex-start", marginTop: 12, padding: "3px 8px 4px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>{item.note}</span>
-      )}
-      <span style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${INK15}`, fontFamily: GROT, fontWeight: 800, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-        {getCardCta(item)} {ext ? "↗" : "→"}
+    <a className={`bc bc--${builtKind(item)}`} href={href} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined}>
+      <span className="bc-strip">
+        {item.badge}
+        <ResourceDrawing id={item.id} type={item.type} />
       </span>
+      <div className="bc-body">
+        <div style={{ flex: 1 }}>
+          <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 700, fontSize: 21, lineHeight: 1.18, letterSpacing: "-0.01em" }}>{item.title}</h3>
+          <p style={{ margin: "8px 0 0", fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.5, color: INK70 }}>{item.newsDeck}</p>
+        </div>
+        {item.note && (
+          <span style={{ alignSelf: "flex-start", marginTop: 12, padding: "3px 8px 4px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>{item.note}</span>
+        )}
+        <span className="bc-cta">{getCardCta(item)} {ext ? "\u2197" : "\u2192"}</span>
+      </div>
     </a>
   );
 }
@@ -471,7 +502,7 @@ function ResourceLedger({
       ? [
           { key: "start", anchor: "start-here", label: "Start here · One of each", accent: YEL, items: picks, cards: true, start: true },
           { key: "guides", anchor: "guides-playbooks", label: "More guides, checklists and playbooks", accent: INK, items: rest.filter((c) => !isBuilt2026(c)).sort((a, b) => Number(b.y) - Number(a.y) || typeRank(a) - typeRank(b)) },
-          { key: "built", anchor: "new", label: "More built in 2026 · Tools, radars and videos", accent: YEL, items: rest.filter(isBuilt2026).sort((a, b) => builtRank(a) - builtRank(b)), cards: true },
+          { key: "built", anchor: "new", label: "More built in 2026 · Tools, radars and videos", accent: YEL, items: rest.filter(isBuilt2026).sort((a, b) => BUILT_KINDS.indexOf(builtKind(a)) - BUILT_KINDS.indexOf(builtKind(b)) || builtRank(a) - builtRank(b)), cards: true },
           archive,
         ]
       : [
@@ -504,9 +535,12 @@ function ResourceLedger({
               </div>
             </>
           ) : group.cards ? (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 290px), 1fr))", gap: 16, padding: "20px 0 16px" }}>
-              {group.items.map((item) => <BuiltCard key={item.id} item={item} />)}
-            </div>
+            <>
+              <style>{BUILT_CSS}</style>
+              <div className="bc-grid">
+                {group.items.map((item) => <BuiltCard key={item.id} item={item} />)}
+              </div>
+            </>
           ) : (
             group.items.map((item, i) => <LedgerRow key={item.id} item={item} n={starts[gi] + i + 1} />)
           )}

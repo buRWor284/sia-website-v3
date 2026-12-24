@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // pdfkit is a native Node.js module — tell Next.js not to bundle it with webpack
   serverExternalPackages: ["pdfkit"],
+  async headers() {
+    return [
+      {
+        // Self-hosted fonts. The file names carry a content hash, so a long cache is safe.
+        source: "/fonts/site/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   async redirects() {
     const p = true; // permanent: true shorthand
 

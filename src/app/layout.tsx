@@ -1,32 +1,11 @@
 import type { Metadata } from "next";
-import { Newsreader, Archivo, JetBrains_Mono } from "next/font/google";
+import { preloadLatinFonts } from "@/lib/preload-fonts";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 import { SiteHeaderConditional } from "@/components/SiteHeaderConditional";
+import "./fonts.css"; // self-hosted fonts; see the note in that file
 import "./globals.css";
 import "./mobile-optimization.css"; // loaded after globals so mobile overrides win the cascade
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.syedirfanajmal.com"),
@@ -124,11 +103,9 @@ const siteJsonLd = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  preloadLatinFonts();
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${archivo.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en">
       <body>
         <script
           type="application/ld+json"

@@ -25,7 +25,7 @@
  */
 
 import type { Metadata } from "next";
-import { Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { preloadArabicFonts } from "@/lib/preload-fonts";
 import { getKsaRadarData } from "@/lib/ksa-radar/data";
 import type { KsaRadarData, KsaLiveTopic } from "@/lib/ksa-radar/types";
 import {
@@ -38,11 +38,9 @@ import HistoryStrip from "@/components/signaliq/HistoryStrip";
 import SeasonCalendar from "@/components/signaliq/SeasonCalendar";
 import { isUnusuallyQuiet, loudPeakWeeks } from "@/lib/signaliq/radar-season";
 import "../../ksa-tourism-radar/ksa-radar.css";
+import "../../fonts-ar.css";
 import "../radar-ar.css";
 import KsaRadarAr from "./KsaRadarAr";
-
-const amiri = Amiri({ variable: "--font-ar-serif", subsets: ["arabic"], weight: ["400", "700"], display: "swap" });
-const plex = IBM_Plex_Sans_Arabic({ variable: "--font-ar-grot", subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap" });
 
 export const revalidate = 43200; // 12h, matching the English radar
 
@@ -209,6 +207,7 @@ function SignalFile({ sig, live, median }: { sig: (typeof SIGNALS)[number]; live
 /* ── Page ────────────────────────────────────────────────────────────────── */
 
 export default async function ArabicKsaTourismRadarPage() {
+  preloadArabicFonts();
   const live = await getKsaRadarData(SIGNALS);
 
   const ns = live.topics.map((t) => t.n).sort((a, b) => a - b);
@@ -219,7 +218,7 @@ export default async function ArabicKsaTourismRadarPage() {
   const srcCount = SRC_GROUPS.reduce((n, g) => n + g.links.length, 0);
 
   return (
-    <div dir="rtl" lang="ar" className={`ar-radar ${amiri.variable} ${plex.variable}`}>
+    <div dir="rtl" lang="ar" className="ar-radar font-ar">
       <DraftBanner text={UI.draftBanner} />
       <ArabicHeader active="tourism" switchHref={EN_URL} />
 

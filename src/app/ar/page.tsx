@@ -8,13 +8,11 @@
  */
 
 import type { Metadata } from "next";
-import { Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { preloadArabicFonts } from "@/lib/preload-fonts";
 import { INK, INK70, PAPER, YEL } from "@/lib/tokens";
 import { AR_GROT, AR_SERIF, ArabicFooter, ArabicHeader, DraftBanner } from "./_components/chrome";
+import "../fonts-ar.css";
 import "./radar-ar.css";
-
-const amiri = Amiri({ variable: "--font-ar-serif", subsets: ["arabic"], weight: ["400", "700"], display: "swap" });
-const plex = IBM_Plex_Sans_Arabic({ variable: "--font-ar-grot", subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap" });
 
 export const metadata: Metadata = {
   title: { absolute: "Syed Irfan Ajmal · سيد عرفان أجمل · الإعلام المكتسب ورادارات السوق السعودية" },
@@ -40,8 +38,9 @@ const PAGES = [
 ];
 
 export default function ArabicHome() {
+  preloadArabicFonts();
   return (
-    <div dir="rtl" lang="ar" className={`ar-radar ${amiri.variable} ${plex.variable}`}>
+    <div dir="rtl" lang="ar" className="ar-radar font-ar">
       <DraftBanner text={NOTE} />
       <ArabicHeader active="home" switchHref="/" />
 

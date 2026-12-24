@@ -32,7 +32,8 @@
  */
 
 import type { Metadata } from "next";
-import { Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { preloadArabicFonts } from "@/lib/preload-fonts";
+import "@/app/fonts-ar.css";
 import {
   BLUE, INK, INK15, INK35, INK55, INK70, PAPER, PAPER2, YEL, CALENDLY,
 } from "@/lib/tokens";
@@ -49,20 +50,6 @@ import {
 // in the root layout so English pages never download an Arabic face.
 
 // Arabic does not use italics for emphasis, so only the upright faces load.
-const amiri = Amiri({
-  variable: "--font-ar-serif",
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-ar-grot",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
 const AR_SERIF = "var(--font-ar-serif), 'Noto Naskh Arabic', Georgia, serif";
 const AR_GROT = "var(--font-ar-grot), system-ui, sans-serif";
 
@@ -747,11 +734,12 @@ const BottomCTA = () => (
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function ArabicTravelSpeakingPage() {
+  preloadArabicFonts();
   return (
     <div
       dir="rtl"
       lang="ar"
-      className={`ar-page ${amiri.variable} ${plexArabic.variable}`}
+      className="ar-page font-ar"
       style={{ background: PAPER, fontFamily: AR_SERIF, color: INK }}
     >
       <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
