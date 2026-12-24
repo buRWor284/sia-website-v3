@@ -249,3 +249,58 @@ img {
 @media (max-width: 428px) {
   .steps-3 { grid-template-columns: 1fr !important; }
 }
+
+
+/* ── 7 · Phone fixes from the 24 Dec 2026 design review ─────────────────────
+   Most of these override an inline style, hence !important. */
+
+/* Phone menu: the header is sticky, so an open menu taller than the screen
+   left its lower links and the booking button out of reach. The menu now
+   scrolls inside the screen. 61px is the height of the closed header bar. */
+@media (max-width: 1100px) {
+  .site-header__mobile-menu {
+    max-height: calc(100vh - 61px);
+    max-height: calc(100dvh - 61px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .site-header__mobile-menu > * { flex-shrink: 0; }
+}
+
+@media (max-width: 640px) {
+  /* 404: picture above the links, not beside them */
+  .nf-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+
+  /* /speaking: IDM Pakistan block and the two closing testimonial bars */
+  .emai-split { grid-template-columns: 1fr !important; }
+  .sp-barquote-id { flex-shrink: 1 !important; min-width: 0; }
+
+  /* /ventures: past ventures and "working together" */
+  .ven-past-grid,
+  .ven-work-grid { grid-template-columns: 1fr !important; }
+  .ven-work-grid { gap: 32px !important; }
+
+  /* /podcast: the 72px headline was 432px wide; the stats row ran 3px over */
+  .pod-h2 { font-size: 40px !important; }
+  .pod-stat { padding: 20px 10px 6px !important; min-width: 0; }
+  .pod-stat-n { font-size: 44px !important; }
+}
+
+/* CoverageIQ (public tool): the header buttons ran off the screen.
+   Tablet: drop the descriptive subtitle. Phone: keep "+ New pitch" and the
+   "Sample data" label; "How it works" and the actions count are also in the
+   tabs and the footer. */
+@media (max-width: 900px) {
+  .ciq-shell .tool-header-subtitle { display: none !important; }
+}
+@media (max-width: 600px) {
+  .ciq-hd-opt { display: none !important; }
+  .ciq-hd-new { padding: 8px 10px !important; }
+}
+
+/* CoverageIQ how-it-works: the hero title and its right-hand labels were cut. */
+@media (max-width: 600px) {
+  .ciq-hero { padding: 24px 18px 22px !important; }
+  .ciq-hero-title { font-size: 38px !important; }
+  .ciq-hero-meta { text-align: left !important; flex-shrink: 1 !important; min-width: 0; }
+}

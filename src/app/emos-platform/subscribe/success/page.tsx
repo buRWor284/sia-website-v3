@@ -48,8 +48,9 @@ const INK   = "#1a1410";
 const PAPER = "#f1ebde";
 const YEL   = "#f5b81f";
 const GREEN = "#5c9166";
-const GROT  = "Arial, 'Helvetica Neue', sans-serif";
-const SERIF = "Georgia, 'Times New Roman', serif";
+// Site fonts (were Arial and Georgia: the only public pages off the three site fonts).
+const GROT  = "var(--font-grot)";
+const SERIF = "var(--font-serif)";
 
 const linkStyle: React.CSSProperties = {
   display: "inline-block",

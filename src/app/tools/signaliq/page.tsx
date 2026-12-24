@@ -442,9 +442,9 @@ export default function SignalIQPage() {
             <Link href="/tools/signaliq/how-it-works" target="_blank" rel="noopener noreferrer" className="tap-pad" style={{ fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: ".14em", textTransform: "uppercase", color: YEL, textDecoration: "none", whiteSpace: "nowrap" }}>
               How it works →
             </Link>
-            <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: "rgba(241,235,222,.85)" }}>
+            <Link href="/" className="tap-pad" style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: "rgba(241,235,222,.85)", textDecoration: "none", whiteSpace: "nowrap" }}>
               ← Main Site
-            </span>
+            </Link>
           </>
         }
       />

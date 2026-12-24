@@ -1192,7 +1192,7 @@ const HostQuotes = () => {
       {/* Closing testimonials - full-width horizontal bars */}
       {barQuotes.map((bq) => (
         <article key={bq.name} style={{ marginTop: 20, border: `1px solid ${INK}`, padding: "28px 32px", display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap", background: PAPER2 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
+          <div className="sp-barquote-id" style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={bq.photo} alt={bq.name} width={52} height={52} style={{ width: 52, height: 52, borderRadius: "50%", border: `1.5px solid ${INK}`, objectFit: "cover" }} />
             <div>

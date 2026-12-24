@@ -231,10 +231,10 @@ export default function CoverageIQHowItWorksPage() {
         <div style={{ background: PAPER, maxWidth: 1180, margin: "0 auto", padding: 26, fontFamily: SERIF, color: INK }}>
 
           {/* ===================== HERO ===================== */}
-          <div style={{ background: INK, color: PAPER, padding: "34px 40px 30px" }}>
+          <div className="ciq-hero" style={{ background: INK, color: PAPER, padding: "34px 40px 30px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 20, flexWrap: "wrap" }}>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontFamily: GROT, fontWeight: 900, fontSize: 60, lineHeight: 0.9, letterSpacing: "-.02em" }}>
+                <div className="ciq-hero-title" style={{ fontFamily: GROT, fontWeight: 900, fontSize: 60, lineHeight: 0.9, letterSpacing: "-.02em" }}>
                   COVERAGE<span style={{ color: YEL }}>IQ</span>
                 </div>
                 <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 18, color: P72, marginTop: 12 }}>
@@ -244,7 +244,7 @@ export default function CoverageIQHowItWorksPage() {
                   Following Fairground, a fictional B2B marketplace SaaS, one pitch from drafted to placed.
                 </div>
               </div>
-              <div style={{ textAlign: "right", flexShrink: 0 }}>
+              <div className="ciq-hero-meta" style={{ textAlign: "right", flexShrink: 0 }}>
                 <div style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: ".16em", color: PAPER }}>
                   <span style={{ width: 10, height: 10, background: YEL, display: "inline-block" }} />
                   PITCH TRACKING CRM

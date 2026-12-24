@@ -109,8 +109,8 @@ export default function NotFound() {
           paddingBottom: 48,
         }}
       >
-        {/* Two-column layout */}
-        <div style={{
+        {/* Two-column layout (one column on phones: .nf-grid) */}
+        <div className="nf-grid" style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: "40px 56px",
@@ -130,9 +130,10 @@ export default function NotFound() {
               priority
               style={{ maxWidth: "100%", height: "auto" }}
             />
-            <p style={{
+            <h1 style={{
               fontFamily: SERIF,
               fontStyle: "italic",
+              fontWeight: 400,
               fontSize: "clamp(16px, 1.8vw, 20px)",
               color: INK70,
               lineHeight: 1.5,
@@ -140,7 +141,7 @@ export default function NotFound() {
               textAlign: "center",
             }}>
               Whatever you were chasing has moved on.
-            </p>
+            </h1>
           </div>
 
           {/* RIGHT — nav + newsletter */}

@@ -163,7 +163,7 @@ export default function CoverageIQ() {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: PAPER, fontFamily: SERIF }}>
+    <div className="ciq-shell" style={{ minHeight: "100vh", background: PAPER, fontFamily: SERIF }}>
       <style dangerouslySetInnerHTML={{ __html: CIQ_CSS }} />
 
       {/* ── Header ─────────────────────────────────────────────────────── */}
@@ -172,10 +172,11 @@ export default function CoverageIQ() {
         subtitle="Pitch Tracking CRM · EMOS Tool Suite"
         rightContent={
           <>
-            <a href="/tools/coverageiq/how-it-works" target="_blank" rel="noopener noreferrer" style={{ fontFamily: GROT, fontWeight: 800, fontSize: 9, letterSpacing: ".14em", textTransform: "uppercase", color: YEL, textDecoration: "none", whiteSpace: "nowrap" }}>
+            <a className="ciq-hd-opt" href="/tools/coverageiq/how-it-works" target="_blank" rel="noopener noreferrer" style={{ fontFamily: GROT, fontWeight: 800, fontSize: 9, letterSpacing: ".14em", textTransform: "uppercase", color: YEL, textDecoration: "none", whiteSpace: "nowrap" }}>
               How it works →
             </a>
             <button
+              className="ciq-hd-new"
               onClick={() => setShowModal(true)}
               style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 18px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", border: "none", cursor: "pointer" }}
               onMouseOver={e => (e.currentTarget.style.opacity = "0.85")}
@@ -185,6 +186,7 @@ export default function CoverageIQ() {
             </button>
             {followUpCount > 0 && (
               <button
+                className="ciq-hd-opt"
                 onClick={() => setActiveTab("followups")}
                 style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 14px", background: YEL, border: "none", fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: INK, cursor: "pointer" }}
               >

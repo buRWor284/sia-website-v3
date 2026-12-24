@@ -20,8 +20,9 @@ const INK   = "#1a1410";
 const INK55 = "rgba(26,20,16,.72)";
 const YEL   = "#f5b81f";
 const GREEN  = "#3e6b45";
-const GROT  = "Arial, 'Helvetica Neue', sans-serif";
-const SERIF = "Georgia, 'Times New Roman', serif";
+// Site fonts (were Arial and Georgia: the only public pages off the three site fonts).
+const GROT  = "var(--font-grot)";
+const SERIF = "var(--font-serif)";
 
 const TOOLS = [
   { icon: "◎", name: "SignalIQ",       desc: "Spots the signals worth pitching — before the story dies." },
@@ -74,14 +75,14 @@ export default function SubscribePage() {
       <div style={{ width: "100%", maxWidth: 560 }}>
 
         {/* Wordmark: amber square E + ink text (accessible on paper, matches /success) */}
-        <div style={{ marginBottom: 32 }}>
+        <a href="/emos-platform" aria-label="EMOS Platform: back to the overview" style={{ display: "inline-block", marginBottom: 32, textDecoration: "none" }}>
           <span style={{ display: "inline-block", background: YEL, color: INK, fontFamily: SERIF, fontWeight: 700, fontSize: 14, width: 28, height: 28, lineHeight: "28px", textAlign: "center" as const, verticalAlign: "middle" }}>
             E
           </span>
           <span style={{ fontFamily: GROT, fontWeight: 900, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase" as const, color: INK, verticalAlign: "middle", marginLeft: 9 }}>
             EMOS Platform
           </span>
-        </div>
+        </a>
 
         {returning && (
           <div style={{ marginBottom: 20, padding: "14px 18px", background: "#e8e0cc", borderLeft: `3px solid ${GREEN}`, fontFamily: SERIF, fontSize: 14, lineHeight: 1.55, color: INK }}>
@@ -199,7 +200,9 @@ export default function SubscribePage() {
 
         {/* Footer */}
         <p style={{ fontFamily: GROT, fontSize: 10, color: INK55, letterSpacing: ".08em", textTransform: "uppercase" as const, textAlign: "center" as const, marginTop: 24 }}>
-          EMOS Platform · syedirfanajmal.com
+          <a href="/emos-platform" style={{ color: "inherit", display: "inline-block", padding: "12px 0" }}>← Back to EMOS Platform</a>
+          {" · "}
+          <a href="/" style={{ color: "inherit", display: "inline-block", padding: "12px 0" }}>syedirfanajmal.com</a>
         </p>
 
         {/* Account affordance: sign-in for new visitors, sign-out context for a signed-in (returning) user */}
