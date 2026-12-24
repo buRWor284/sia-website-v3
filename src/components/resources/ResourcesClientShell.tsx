@@ -1,7 +1,7 @@
 "use client";
 
 import { ResourceDrawing } from "./ResourceDrawing";
-import { BUILT_CSS, COMPACT_CSS } from "./built-cards";
+import { BUILT_CSS, COMPACT_CSS, DRAW_CSS } from "./built-cards";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Mark, SCaps, SectionMast } from "@/components/bureau/primitives";
 import { GROT, INK, INK15, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens";
@@ -528,7 +528,7 @@ function ResourceLedger({
             </>
           ) : group.cards ? (
             <>
-              <style>{BUILT_CSS + COMPACT_CSS}</style>
+              <style>{BUILT_CSS + COMPACT_CSS + DRAW_CSS}</style>
               <div className="bc-grid bc-grid--compact">
                 {group.items.map((item) => <BuiltCard key={item.id} item={item} />)}
               </div>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CARD_COPY } from "./card-copy";
-import { BUILT_CSS, COMPACT_CSS } from "@/components/resources/built-cards";
+import { BUILT_CSS, COMPACT_CSS, DRAW_CSS } from "@/components/resources/built-cards";
 import { ResourceDrawing } from "@/components/resources/ResourceDrawing";
 import { GROT, INK, INK15, INK55, INK70, PAPER, YEL, SERIF } from "@/lib/tokens";
 
@@ -77,12 +77,9 @@ const GRID_CSS = `
   .tl-radar svg { position: relative; width: 36px; height: 36px; }
   .tl-radar [lang="ar"] { position: relative; font-size: 22px !important; }
   .tl-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(rgba(245,184,31,0) 72%, rgba(245,184,31,.5)); transform: rotate(50deg); }
-  /* Two turns, then it rests: under the 5 second limit for motion without a pause button. */
-  .tl-sweep.on { animation: tl-sweep 4.5s ease-out; }
-  .bc--radar:hover .tl-sweep, .bc--radar:focus-visible .tl-sweep { animation: tl-sweep-again 4.5s ease-out; }
+  /* Two turns when pointed at, then it rests. */
+  @media (prefers-reduced-motion: no-preference) { .bc--radar:is(:hover, :focus-visible) .tl-sweep { animation: tl-sweep 4.5s ease-out; } }
   @keyframes tl-sweep { to { transform: rotate(770deg); } }
-  @keyframes tl-sweep-again { to { transform: rotate(770deg); } }
-  @media (prefers-reduced-motion: reduce) { .tl-sweep, .tl-sweep.on, .bc--radar:hover .tl-sweep, .bc--radar:focus-visible .tl-sweep { animation: none; } }
   @media (max-width: 699px) {
     .tl-head p { flex-basis: 100%; order: 1; font-size: 16px; }
     .bc-grid--compact .tl-benefit { font-size: 16.5px !important; margin-top: 4px !important; }
@@ -124,23 +121,11 @@ function SectionHead({ title, goal, count }: { title: string; goal: string; coun
   );
 }
 
-/** The drawing inside a radar dial. The sweep turns once the card is on screen,
- *  stops by itself, and turns again when the card is pointed at. */
+/** The drawing inside a radar dial. The sweep turns when the card is pointed at. */
 function RadarArt({ id }: { id: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setOn(true); io.disconnect(); }
-    }, { threshold: 1 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
   return (
-    <span ref={ref} className="tl-radar">
-      <span className={on ? "tl-sweep on" : "tl-sweep"} onAnimationEnd={() => setOn(false)} />
+    <span className="tl-radar">
+      <span className="tl-sweep" />
       <ResourceDrawing id={id} type="radar" />
     </span>
   );
@@ -173,7 +158,7 @@ export function ToolsClientShell({ pipeline, otherTools, radars, ownTools }: { p
 
   return (
     <>
-      <style>{BUILT_CSS + COMPACT_CSS + GRID_CSS}</style>
+      <style>{BUILT_CSS + COMPACT_CSS + DRAW_CSS + GRID_CSS}</style>
       {/* ── Filter tabs ──────────────────────────────────────────────────── */}
       <section style={{ padding: "20px 56px 0", display: "flex", gap: 8, flexWrap: "wrap" }}>
         {TABS.map((t) => {

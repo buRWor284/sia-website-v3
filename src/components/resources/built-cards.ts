@@ -42,3 +42,41 @@ export const COMPACT_CSS = `
     .bc-grid--compact .bc-cta { display: none; }
   }
 `;
+
+// The drawings on the cards move once when a card is pointed at or reached with
+// the keyboard, then stop. Nothing moves by itself, and nothing moves for
+// visitors who ask for reduced motion. Every movement is under 2 seconds.
+export const DRAW_CSS = `
+  .d-grow { transform-box: fill-box; transform-origin: 50% 100%; }
+  .d-pop { transform-box: fill-box; transform-origin: center; }
+  .d-spin, .d-roll, .d-blink { transform-box: view-box; transform-origin: 30px 30px; }
+  .d-swing { transform-box: view-box; transform-origin: 30px 8px; }
+  .d-needle { transform-box: view-box; transform-origin: 30px 44px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bc:is(:hover, :focus-visible) .d-line { animation: d-line .7s ease-out backwards; }
+    .bc:is(:hover, :focus-visible) .d-grow { animation: d-grow .6s ease-out backwards; }
+    .bc:is(:hover, :focus-visible) .d-pop { animation: d-pop .6s ease-out backwards; }
+    .bc:is(:hover, :focus-visible) .d-pulse { animation: d-pulse .7s ease-in-out; }
+    .bc:is(:hover, :focus-visible) .d-spin { animation: d-spin 1.6s ease-in-out; }
+    .bc:is(:hover, :focus-visible) .d-roll { animation: d-spin 1.4s ease-in-out; }
+    .bc:is(:hover, :focus-visible) .d-needle { animation: d-needle 1.1s ease-in-out; }
+    .bc:is(:hover, :focus-visible) .d-swing { animation: d-swing .9s ease-in-out; }
+    .bc:is(:hover, :focus-visible) .d-key { animation: d-key .5s ease-out backwards; }
+    .bc:is(:hover, :focus-visible) .d-from-left { animation: d-from-left .8s ease-out; }
+    .bc:is(:hover, :focus-visible) .d-from-right { animation: d-from-right .8s ease-out; }
+    .bc:is(:hover, :focus-visible) .d-drop { animation: d-drop .8s ease-in-out; }
+    .bc:is(:hover, :focus-visible) .d-blink { animation: d-blink .7s ease-in-out; }
+  }
+  @keyframes d-line { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+  @keyframes d-grow { from { transform: scaleY(0); } }
+  @keyframes d-pop { 0% { transform: scale(0); } 65% { transform: scale(1.25); } }
+  @keyframes d-pulse { 45% { transform: scale(1.14); } }
+  @keyframes d-spin { to { transform: rotate(360deg); } }
+  @keyframes d-needle { 0% { transform: rotate(-70deg); } 60% { transform: rotate(14deg); } 80% { transform: rotate(-5deg); } }
+  @keyframes d-swing { 20% { transform: rotate(9deg); } 45% { transform: rotate(-7deg); } 70% { transform: rotate(4deg); } }
+  @keyframes d-key { from { opacity: 0; } }
+  @keyframes d-from-left { 0% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+  @keyframes d-from-right { 0% { transform: translateX(4px); } 60% { transform: translateX(-3px); } }
+  @keyframes d-drop { 0% { transform: translateY(-10px); } 60% { transform: translateY(3px); } }
+  @keyframes d-blink { 40% { transform: scaleY(.1); } }
+`;
