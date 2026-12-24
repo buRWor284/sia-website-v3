@@ -6,11 +6,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Bing SEO Guide 2026 | How to Win on Bing + AI Search",
   description:
-    "A practical 2026 Bing SEO guide: how to rank on Bing, optimize your on-page and links, turn on IndexNow, and win AI citations in Copilot and ChatGPT. Bing SEO tips, data and a checklist.",
+    "How to rank on Bing in 2026 and get cited by Copilot and ChatGPT: on-page basics, links, IndexNow and a checklist, with 44 cited sources.",
   openGraph: {
     title: "Bing SEO Guide 2026 | How to Win on Bing and the AI Answer Engines",
     description:
-      "SEO for Bing in 2026, fully cited: why Bing matters, how it feeds Copilot and ChatGPT, the on-page and IndexNow basics, and the earned-media moves that win AI citations.",
+      "How to rank on Bing in 2026 and get cited by Copilot and ChatGPT: on-page basics, links, IndexNow and a checklist, with 44 cited sources.",
     images: ["/infographics/bing-seo-infographic.jpg"],
   },
   alternates: { canonical: "/infographics/bing-seo" },
@@ -25,7 +25,7 @@ const jsonLd = {
       "@type": "Article",
       headline: "Bing SEO Guide 2026: How to Win on Bing + AI Search",
       description:
-        "A practical 2026 Bing SEO guide: how to rank on Bing, optimize your on-page and links, turn on IndexNow, and win AI citations in Copilot and ChatGPT.",
+        "How to rank on Bing in 2026 and get cited by Copilot and ChatGPT: on-page basics, links, IndexNow and a checklist, with 44 cited sources.",
       author: { "@id": "https://www.syedirfanajmal.com/#person" },
       publisher: { "@id": "https://www.syedirfanajmal.com/#person" },
       mainEntityOfPage: "https://www.syedirfanajmal.com/infographics/bing-seo",

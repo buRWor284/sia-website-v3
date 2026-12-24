@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   },
 };
 
+import Link from "next/link";
 import CoverageFlywheel from "@/components/bureau/CoverageFlywheel";
 import { Colophon, Subscriptions } from "@/components/bureau";
 import { HRule, Mark, Pill, SCaps, SectionMast } from "@/components/bureau/primitives";
@@ -99,6 +100,9 @@ export default function AuthorityFlywheelPage() {
         <SectionMast n="02" label="Why It Compounds" />
         <p style={P}>
           None of these six is exotic on its own. The interesting part is the sequence: reputation buys visibility, visibility feeds conversions, and by the fourth or fifth turn the press is coming to you instead of the other way around. That sequence, and how a small team starts the wheel without a big budget or an agency, is what I unpack when I speak on earned media.
+        </p>
+        <p style={P}>
+          The same mentions also help AI assistants find and cite you. The evidence is in my guide to <Link href="/infographics/bing-seo" style={{ color: INK, textDecoration: "underline", textUnderlineOffset: 3 }}>Bing and the AI answer engines it feeds</Link>.
         </p>
         <div style={{ borderTop: `2px solid ${INK}`, paddingTop: 20, maxWidth: 680, marginTop: 36 }}>
           <h3 style={{ margin: "0 0 12px", fontFamily: SERIF, fontWeight: 700, fontSize: 22, lineHeight: 1.15 }}>Bring this to your stage or team</h3>

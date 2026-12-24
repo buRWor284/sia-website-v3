@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "The Ultimate Bing SEO Guide (2015, Archived) + Infographic",
   description:
-    "The original 2015 illustrated Bing SEO guide, restored and archived: submit your site, follow the guidelines, earn the right links, and diversify your content formats. For the current edition, see the 2026 guide and infographic.",
+    "The original 2015 Bing SEO infographic and guide, restored: site setup, on-site fixes, backlinks, social signals and content formats.",
   openGraph: {
     title: "The Ultimate Bing SEO Guide (2015, Archived) + Infographic",
     description:

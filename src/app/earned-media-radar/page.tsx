@@ -167,7 +167,8 @@ export default async function RadarPage() {
                 Ask ChatGPT, Perplexity, or Google&rsquo;s AI Overviews about your category and the answer is assembled from what the open web has published
                 about you. The radar shows it live:{" "}
                 <span className="emr-hl">&ldquo;answer engine optimization&rdquo; is one of the fastest-rising beats on the board</span>. If you&rsquo;re not in
-                the coverage, you&rsquo;re not in the answer &mdash; and that answer is quietly replacing the search result.
+                the coverage, you&rsquo;re not in the answer &mdash; and that answer is quietly replacing the search result.{" "}
+                <Link href="/infographics/bing-seo" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>See which AI engines rely on Bing</Link>.
               </p>
             </div>
             <div className="emr-why-card">

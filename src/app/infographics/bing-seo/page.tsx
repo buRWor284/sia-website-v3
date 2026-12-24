@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Colophon, Subscriptions } from "@/components/bureau";
 import { HRule, Mark, Pill, SCaps, SectionMast } from "@/components/bureau/primitives";
 import { InfographicShare } from "@/components/bureau/InfographicShare";
@@ -245,6 +246,10 @@ const LI_WRAP: React.CSSProperties = { margin: "0 0 20px", padding: 0, listStyle
 
 const B = ({ children }: { children: React.ReactNode }) => <strong style={{ fontWeight: 700, color: INK }}>{children}</strong>;
 const I = ({ children }: { children: React.ReactNode }) => <em style={{ fontStyle: "italic" }}>{children}</em>;
+/** In-text link to another page on this site. */
+const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <Link href={href} style={{ color: INK, textDecoration: "underline", textUnderlineOffset: 3 }}>{children}</Link>
+);
 
 const Bullets = ({ items }: { items: React.ReactNode[] }) => (
   <ul style={LI_WRAP}>
@@ -337,7 +342,7 @@ export default function BingSeoGuidePage() {
             { label: "Author", value: "Syed Irfan Ajmal" },
             { label: "Published", value: "June 2026" },
             { label: "Sources", value: "44 cited, dated and linked" },
-            { label: "Archive", value: "2015 original at /infographics/bing-seo-2015" },
+            { label: "Archive", value: <A href="/infographics/bing-seo-2015">2015 original and infographic</A> },
           ].map(({ label, value }) => (
             <div key={label}>
               <SCaps size={10} ls="0.14em" color={INK35}>{label}</SCaps>
@@ -464,7 +469,7 @@ export default function BingSeoGuidePage() {
           <p style={P}><B>{`AEO (Answer Engine Optimization)`}</B>{` is structuring and formatting content so AI tools like ChatGPT, Perplexity, and voice assistants can understand, trust, and cite it as a direct answer. Where classic SEO chases a link ranking, AEO targets accurate, extractable responses and brand citations (Profound, Jan 2026).`}</p>
           <p style={P}><B>{`AI Overviews (often shortened to AIO)`}</B>{` are Google's AI-generated summaries at the top of Search, with source links, powered by Gemini through retrieval-augmented generation, which simply means the model pulls live search results and writes an answer over them. They launched in the US at Google I/O in May 2024 and reached 100-plus countries by that October (Wikipedia, AI Overviews). One warning: "AIO" sometimes gets used loosely to mean "AI Optimization," so pick one meaning and stick to it. I'll only use it for Google's product.`}</p>
           <p style={P}><B>{`GEO (Generative Engine Optimization)`}</B>{` is the original academic framework for improving how visible your content is inside generative answers, and the founding paper reports its methods lifting visibility by up to 40% (Aggarwal et al., 2023).`}</p>
-          <p style={P}><B>{`LLM visibility`}</B>{` (or LLM SEO) is the measurement practice: how often and how accurately your brand is mentioned or cited in AI answers, tracked as a visibility score or share of voice rather than a SERP rank (Profound, Jan 2026).`}</p>
+          <p style={P}><B>{`LLM visibility`}</B>{` (or LLM SEO) is the measurement practice: how often and how accurately your brand is mentioned or cited in AI answers, tracked as a visibility score or share of voice rather than a SERP rank (Profound, Jan 2026). Before you measure it, make sure AI can read your site at all: `}<A href="/ai-visibility#checks">these are the checks to run</A>.</p>
           <p style={P}>{`The one-line distinction: AEO is being the cited answer, GEO is the academic framework behind it, AI Overviews is Google's specific product, and LLM visibility is how you measure all of it.`}</p>
 
           <h2 style={H2} id="since-2015">{`4 · What's changed since 2015, and what hasn't`}</h2>
@@ -502,12 +507,12 @@ export default function BingSeoGuidePage() {
           <p style={P}>{`Two source notes, because consolidation is real in 2026: Ahrefs now owns Detailed, and Semrush is owned by Adobe. Both produce credible work; just don't treat two Adobe/Semrush-family studies as independent confirmation of each other.`}</p>
 
           <h2 style={H2} id="earned-media">8 · The earned-media engine: brand mentions and entities are AI visibility</h2>
-          <p style={P}>{`Being talked about across many authoritative sites, and keeping a consistent entity footprint, predicts AI citation better than backlinks do. It's the bridge from digital PR to AI visibility, and it's where earned media stops being a "brand" line item and becomes a discoverability channel.`}</p>
+          <p style={P}>{`Being talked about across many authoritative sites, and keeping a consistent entity footprint, predicts AI citation better than backlinks do. It's the bridge from digital PR to AI visibility, and it's where earned media stops being a "brand" line item and becomes a discoverability channel. I call the way each mention makes the next one easier the `}<A href="/resources/authority-flywheel">Authority Flywheel</A>.</p>
           <p style={P}>{`Bing has actually said this out loud, if a while ago. Former Bing senior product manager Duane Forrester noted that "years ago, Bing figured out context and sentiment of tone, and how to associate mentions without a link" (Search Engine Land). That quote dates to around 2016 and Bing hasn't restated it recently, so treat it as a standing legacy position rather than fresh evidence. Still, it tells you Bing has long valued unlinked mentions, something Google has never confirmed as a direct factor.`}</p>
           <p style={P}>{`The modern AI data points the same way. Branded web mentions correlate with AI visibility at roughly 0.66-0.71, far above backlinks (Ahrefs, Dec 2025). The single strongest correlate Ahrefs found was YouTube mentions, at about 0.737 across ChatGPT, AI Mode, and AI Overviews, plausibly because Google and OpenAI trained on YouTube transcripts. Entity consistency matters too: a consistent name, description, and category across Wikipedia, Wikidata, LinkedIn, and Crunchbase, backed by schema, makes models surface you reliably. Wikidata is the largest single feed into Google's Knowledge Graph, and Wikipedia is consistently ChatGPT's most-cited domain (The Digital Bloom; Ahrefs).`}</p>
           <p style={P}>{`One finding reframes how you measure all this: Semrush, working with Kevin Indig, found that 62% of AI citations are "ghost citations," where a source is linked but the brand isn't named (Semrush, Jun 2026). The takeaway is to track unlinked brand mentions on third-party sites like Reddit, news, and listicles alongside your backlinks, because, as Indig puts it, AI engines mention brands they've already seen consistently across the web.`}</p>
           <p style={P}>{`On the PR-to-AI chain specifically, one widely cited study of the 100 biggest companies reports that 61% of AI responses about corporate reputation drew from editorial or earned media, rising to 65% for trust queries and 72% for value queries, while owned sites still supplied 66% for brand-innovation queries (PRWeek, via Bottle, Jul 2026). I'm citing those figures with a flag: they're attributed to PRWeek via a PR agency write-up, so verify them against the PRWeek primary before relying on them.`}</p>
-          <p style={P}>{`Now the balance, because this thesis is easy to oversell. The relationship is correlational, and big brands dominate AI answers regardless of tactic, so mentions may partly proxy brand size. It's quality and consensus in the right sources that count, not raw mention volume; Ahrefs is blunt that chasing low-quality links and content "categorically won't help." Query intent moderates the effect, since informational queries rarely name brands while comparative ones name them far more often. And from a traditional-SEO seat, unlinked mentions still don't pass link equity; their value is entity recognition, not PageRank. Real, but bounded.`}</p>
+          <p style={P}>{`Now the balance, because this thesis is easy to oversell. The relationship is correlational, and big brands dominate AI answers regardless of tactic, so mentions may partly proxy brand size. It's quality and consensus in the right sources that count, not raw mention volume; Ahrefs is blunt that chasing low-quality links and content "categorically won't help." Query intent moderates the effect, since informational queries rarely name brands while comparative ones name them far more often. And from a traditional-SEO seat, unlinked mentions still don't pass link equity; their value is entity recognition, not PageRank. Real, but bounded. To see which PR, SEO and AI search topics the press is covering now, open the `}<A href="/earned-media-radar">Earned Media Radar</A>.</p>
 
           <h2 style={H2} id="formats">9 · Content formats Bing and AI both favor</h2>
           <p style={P}>{`The content that wins is original, multimedia, structured, dated, and signed.`}</p>
@@ -580,6 +585,7 @@ export default function BingSeoGuidePage() {
           {[
             { title: "Read the 2015 original", body: "This guide replaced a faithfully restored 2015 article. The original, with its illustrated infographic, is preserved.", cta: "View the 2015 archive", href: "/infographics/bing-seo-2015" },
             { title: "Get cited by AI", body: "The EMOS programme turns earned media into AI visibility: brand mentions and coverage in the outlets the answer engines trust.", cta: "Learn about EMOS", href: "/emos-academy" },
+            { title: "Bring it to your team", body: "My main talk covers how organisations get cited by ChatGPT, Claude and Gemini through earned media, with a live audit in the room.", cta: "See the session", href: "/speaking/ai-visibility" },
             { title: "Work with Syed", body: "For a fractional CMO arrangement or a done-for-you earned media programme, book a discovery call.", cta: "Book a call", href: CALENDLY },
           ].map(({ title, body, cta, href }) => (
             <div key={title} style={{ borderTop: `2px solid ${INK}`, paddingTop: 20 }}>

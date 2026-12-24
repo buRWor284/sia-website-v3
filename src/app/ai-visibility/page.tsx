@@ -515,6 +515,9 @@ export default function AiVisibilityPage() {
           The AI Visibility Checker is heading to the Chrome Web Store. Until the listing
           is live, catch it in action at Irfan&apos;s talks and workshops, or ask for early access.
         </p>
+        <p style={{ fontFamily: GROT, fontSize: 14, color: INK70, maxWidth: 520, margin: "12px auto 0", lineHeight: 1.6 }}>
+          Next, read <Link href="/infographics/bing-seo" style={{ color: INK, fontWeight: 700 }}>how to win on Bing and the AI answer engines it feeds</Link>.
+        </p>
         <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
           <Link href="/contact" className="aiv-btn aiv-btn-primary">Get early access →</Link>
           <Link href="/ai-visibility/privacy" className="aiv-btn aiv-btn-ghost">Privacy policy</Link>
