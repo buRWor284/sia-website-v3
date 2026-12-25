@@ -16,14 +16,19 @@ const MailchimpForm = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !/.+@.+\..+/.test(email)) return;
+    // Say so, instead of doing nothing, when the address is empty or malformed.
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setStatus("error");
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
 
     setStatus("loading");
     try {
       const res = await fetch("/api/newsletter-subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, tag: "footer" }),
+        body: JSON.stringify({ email: email.trim(), tag: "footer" }),
       });
       const data = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string };
       if (res.ok && data.success) {
@@ -71,7 +76,7 @@ const MailchimpForm = () => {
           autoComplete="email"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => { setEmail(e.target.value); if (status === "error") setStatus("idle"); }}
           placeholder="you@yourcompany.com"
           className="sub-input"
           style={{
@@ -98,7 +103,7 @@ const MailchimpForm = () => {
 
       {/* Error message */}
       {status === "error" && (
-        <p style={{ margin: "10px 0 0", fontFamily: SERIF, fontSize: 14, color: "#ff6b6b", fontStyle: "italic" }}>
+        <p role="alert" style={{ margin: "10px 0 0", fontFamily: SERIF, fontSize: 14, color: "#ff6b6b", fontStyle: "italic" }}>
           {errorMsg || "Something went wrong. Please try again."}
         </p>
       )}

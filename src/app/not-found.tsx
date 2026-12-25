@@ -16,13 +16,18 @@ function InlineNewsletterForm() {
   // Same server-side route as the footer box (avoids Mailchimp's "captcha" reply).
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !/.+@.+\..+/.test(email)) return;
+    // Say so, instead of doing nothing, when the address is empty or malformed.
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setStatus("error");
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
     setStatus("loading");
     try {
       const res = await fetch("/api/newsletter-subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, tag: "404-page" }),
+        body: JSON.stringify({ email: email.trim(), tag: "404-page" }),
       });
       const data = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string };
       if (res.ok && data.success) {
@@ -53,7 +58,7 @@ function InlineNewsletterForm() {
           name="EMAIL"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => { setEmail(e.target.value); if (status === "error") setStatus("idle"); }}
           placeholder="you@yourcompany.com"
           style={{
             flex: 1, padding: "12px 14px",
@@ -79,7 +84,7 @@ function InlineNewsletterForm() {
         </button>
       </div>
       {status === "error" && (
-        <p style={{ margin: "6px 0 0", fontFamily: SERIF, fontSize: 12, color: "#cc0000", fontStyle: "italic" }}>
+        <p role="alert" style={{ margin: "6px 0 0", fontFamily: SERIF, fontSize: 12, color: "#cc0000", fontStyle: "italic" }}>
           {errorMsg || "Something went wrong. Please try again."}
         </p>
       )}

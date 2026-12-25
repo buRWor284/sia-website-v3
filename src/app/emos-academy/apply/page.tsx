@@ -77,11 +77,12 @@ export default function EmosApplyPage() {
                 fontSize: 10,
                 letterSpacing: "0.24em",
                 textTransform: "uppercase" as const,
-                color: YEL,
+                color: INK,
                 marginBottom: 20,
               }}
             >
-              Apply for Cohort 1
+              {/* ink on a yellow chip: yellow text on cream was 1.4:1 to 1.7:1 */}
+              <span style={{ background: YEL, padding: "4px 9px", display: "inline-block" }}>Apply for Cohort 1</span>
             </div>
             <h1
               style={{
@@ -151,11 +152,12 @@ export default function EmosApplyPage() {
                     fontSize: 9,
                     letterSpacing: "0.22em",
                     textTransform: "uppercase" as const,
-                    color: YEL,
+                    color: INK,
                     marginBottom: 14,
                   }}
                 >
-                  What You&rsquo;ll Walk Away With
+                  {/* ink on a yellow chip: yellow text on cream was 1.4:1 to 1.7:1 */}
+                  <span style={{ background: YEL, padding: "4px 9px", display: "inline-block" }}>What You&rsquo;ll Walk Away With</span>
                 </div>
                 <h2
                   style={{
@@ -275,11 +277,12 @@ export default function EmosApplyPage() {
                     fontSize: 9,
                     letterSpacing: "0.22em",
                     textTransform: "uppercase" as const,
-                    color: YEL,
+                    color: INK,
                     marginBottom: 10,
                   }}
                 >
-                  Your Application
+                  {/* ink on a yellow chip: yellow text on cream was 1.4:1 to 1.7:1 */}
+                  <span style={{ background: YEL, padding: "4px 9px", display: "inline-block" }}>Your Application</span>
                 </div>
                 <h3
                   style={{
@@ -334,11 +337,12 @@ export default function EmosApplyPage() {
                 fontSize: 10,
                 letterSpacing: "0.24em",
                 textTransform: "uppercase" as const,
-                color: YEL,
+                color: INK,
                 marginBottom: 16,
               }}
             >
-              The Process
+              {/* ink on a yellow chip: yellow text on cream was 1.4:1 to 1.7:1 */}
+              <span style={{ background: YEL, padding: "4px 9px", display: "inline-block" }}>The Process</span>
             </div>
             <h2
               style={{
