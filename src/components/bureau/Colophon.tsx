@@ -5,6 +5,8 @@ import { SOCIAL_ICONS } from "./social-icons";
 
 type FooterLink = {
   label: string;
+  /** Short description after the label, lighter and not bold. */
+  note?: string;
   href: string;
   external?: boolean;
 };
@@ -52,13 +54,13 @@ const COLS: ReadonlyArray<FooterCol> = [
   {
     head: "Tools & Resources",
     items: [
-      { label: "SignalIQ: find a story",         href: "/tools/signaliq" },
-      { label: "PressIQ: score your pitch",      href: "/tools/pressiq" },
-      { label: "PartnerCollabIQ: find partners", href: "/tools/partnercollabiq" },
-      { label: "All tools →",                    href: "/tools" },
-      { label: "Earned Media Radar",             href: "/earned-media-radar" },
-      { label: "Press trend radars →",           href: "/resources#radars" },
-      { label: "All resources →",                href: "/resources" },
+      { label: "SignalIQ:",        note: "find a story",     href: "/tools/signaliq" },
+      { label: "PressIQ:",         note: "score your pitch", href: "/tools/pressiq" },
+      { label: "PartnerCollabIQ:", note: "find partners",    href: "/tools/partnercollabiq" },
+      { label: "All tools →",            href: "/tools" },
+      { label: "Earned Media Radar",     href: "/earned-media-radar" },
+      { label: "Press trend radars →",   href: "/resources#radars" },
+      { label: "All resources →",        href: "/resources" },
     ],
   },
   {
@@ -143,6 +145,10 @@ const S = {
     display: "block",
     padding: "5px 0",
   } as React.CSSProperties,
+  note: {
+    color: "#6b5a3a", // warm brown, 5.9:1 on the footer cream
+    fontWeight: 400,
+  } as React.CSSProperties,
   bottom: {
     display: "flex",
     justifyContent: "space-between",
@@ -226,7 +232,10 @@ export const Colophon = () => (
                 </li>
               ) : (
                 <li key={item.label}>
-                  <Link href={item.href} className="colophon-link" style={S.link}>{item.label}</Link>
+                  <Link href={item.href} className="colophon-link" style={S.link}>
+                    {item.label}
+                    {item.note && <span style={S.note}> {item.note}</span>}
+                  </Link>
                 </li>
               )
             )}
