@@ -34,6 +34,7 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "Speaking & Workshops", href: "/speaking", note: "For events and teams", crossLink: true },
       { label: "DMR.agency", href: "https://dmr.agency", note: "My team does the work", external: true },
       { label: "Case Studies", href: "https://dmr.agency/case-studies/", note: "Results for clients", external: true },
+      { label: "Testimonials", href: "/testimonials", note: "What clients and event hosts say" },
       { label: "Compare all options →", href: "/work-with-me" },
     ]},
     { head: "Use my system: EMOS", items: [
@@ -71,8 +72,7 @@ const NAV: ReadonlyArray<NavNode> = [
     ]},
   ]},
   { label: "About", href: "/about", children: [
-    { label: "About Irfan", href: "/about" }, { label: "Testimonials", href: "/testimonials" },
-    { label: "Podcast", href: "/podcast" },
+    { label: "About Irfan", href: "/about" }, { label: "Podcast", href: "/podcast" },
     { label: "Ventures", href: "/ventures" }, { label: "Newsletter", href: "/newsletter" },
   ]},
   { label: "Contact", href: "/contact" },

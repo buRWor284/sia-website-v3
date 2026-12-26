@@ -35,6 +35,17 @@ export const QUOTES = {
   "rida-maqbool": "By working with Irfan and his team, I didn’t just get tasks assigned to me but also got a ton of training, support, and guidance from the whole team which improved my skill set within inbound marketing, content marketing, and SEO.",
   "nooria-khan": "Syed Irfan Ajmal is an inspiring personality for me. During the past few months, he has provided me astounding business development training. His guidance and encouragement has helped me in improving my business development skills. It has been a pleasure.",
   "pervez-akhtar": "During this time, I have found him to be a steadfast leader who is also very understanding and accommodating. … I am amazed at his ability to handle so many different tasks, client and projects at the same time.",
+  "julianna-korzeniewska": "I have received an extremely great professional service from Syed Irfan and his team at Ohyrus Inc. whom I hired to provide a cutting edge CMS solution for my business.",
+  "suzie-barber": "Irfan and his team completed our project with speed and accuracy. They handled a complex task extremely capably and were always on hand to answer queries and deal with feedback. I would definitely use their services again.",
+  "qudratullah-hiwadpal": "The end product provided was to our satisfaction, his commitment to customer satisfaction is commendable, we will certainly engage him in our future endeavors …",
+  "najib-asmaty": "He works with high level of zeal, commitment and energy. His attention to detail and self-motivation is unparalleled. It was great doing business with Syed Irfan and we would love to do so again.",
+  "faheem-khan": "I found him to be quite knowledgeable, punctual and organized. He managed his team very well while working on our real state portal. He was always open and available for discussions.",
+  "diana-paton": "I hired Syed to complete a web lead generator project. The project was more complicated as it had to work in our Mac environment. Syed was very responsive to my needs, was very quick to turn the project around and the system supplied worked very well. I would have no hesitation in using his services again.",
+  "mieke-keith": "Syed Irfan is a very professional and intelligent worker. He communicates very well and is always there when you need him. I'm very pleased with the work that he's done for me and my business and will definitely re-hire him when I need help with web development issues.",
+  "ibrahim-dimsion": "Syed Irfan is an absolute expert in his field. His work along with his partners works have been the highest quality at the most affordable price. I will not be using any other to work on any web-based project. He is our guy for the long run over at www.FaydahInstitute.com",
+  "daniel-bak": "Irfan has the excellent,outstanding ideas, innovative business thinking, combined with web marketing knowledge.",
+  "dzenan-dzemidzic": "Syed Irfan have show high professionalism and abaility to understand the customers needs and deliver.",
+  "ameen-khwaja": "Having worked together on different projects for years, I have came to know Irfan as a competent, ambitious and skilled IT professional within internet strategy & new media, web 2.0 based internet applications development and e-marketing.",
 } as const;
 
 export type QuoteId = keyof typeof QUOTES;
