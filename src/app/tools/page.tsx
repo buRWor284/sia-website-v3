@@ -8,7 +8,7 @@ import { DRAW_CSS } from "@/components/resources/built-cards";
 import { NextStep } from "@/components/hub/NextStep";
 import { ToolVideoStage } from "@/components/tools/ToolVideos";
 import { TOOL_VIDEOS } from "@/data/tool-videos";
-import { TOOL_MEDIA } from "@/components/tools/tool-media";
+import { EMOS_COVERS, TOOL_MEDIA } from "@/components/tools/tool-media";
 import { ToolsBrowser, type ToolItem } from "@/components/tools/ToolsBrowser";
 import "@/components/hub/hub.css";
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * "soon" = announced but not usable yet. The card is dashed, says "Coming soon"
+ * "soon" = announced but not usable yet. The card has a cream strip, says "Coming soon"
  * and opens the page that explains the tool. To relaunch one, flip its status to
  * "platform" or "live"; nothing else needs to change.
  */
@@ -86,15 +86,15 @@ const PIPELINE: PipelineTool[] = [
 
 const STATUS = {
   live:     { access: "free",     look: "free",   label: "Free",                 cta: "Open the tool" },
-  platform: { access: "platform", look: "dashed", label: "Inside EMOS Platform", cta: "See the preview" },
-  soon:     { access: "soon",     look: "dashed", label: "Coming soon",          cta: "See how it will work" },
+  platform: { access: "platform", look: "light",  label: "Inside EMOS Platform", cta: "See the preview" },
+  soon:     { access: "soon",     look: "light",  label: "Coming soon",          cta: "See how it will work" },
 } as const;
 
 const STEPS: ToolItem[] = PIPELINE.map((t) => {
   const copy = CARD_COPY[t.id];
   return {
     ...STATUS[t.status], id: t.id, group: "emos", step: Number(t.step), name: t.name, benefit: copy?.benefit, how: copy?.how ?? "", href: t.href,
-    howItWorksHref: t.howItWorksHref === t.href ? undefined : t.howItWorksHref, media: TOOL_MEDIA[t.id],
+    howItWorksHref: t.howItWorksHref === t.href ? undefined : t.howItWorksHref, media: EMOS_COVERS[t.id],
   };
 });
 

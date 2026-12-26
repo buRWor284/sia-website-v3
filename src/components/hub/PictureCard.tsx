@@ -9,8 +9,8 @@ import type { ToolMedia } from "@/components/tools/tool-media";
 
 export interface PictureCardItem {
   id: string;
-  /** Sets the colours: yellow strip = free, black = own tool or radar, dashed = paid or not open yet. */
-  look: "free" | "dashed" | "own" | "radar";
+  /** Sets the colours: yellow strip = free, cream = an EMOS step that is paid or not open yet, black = own tool or radar, dashed = any other tool that is not open yet. */
+  look: "free" | "light" | "dashed" | "own" | "radar";
   step?: number;
   label: string;
   name: string;
@@ -25,7 +25,7 @@ export interface PictureCardItem {
   media?: ToolMedia;
 }
 
-const LOOK = { free: "", dashed: " hb-soon", own: " hb-own", radar: " hb-radar" } as const;
+const LOOK = { free: "", light: " hb-light", dashed: " hb-soon", own: " hb-own", radar: " hb-radar" } as const;
 
 export function Dial({ id }: { id: string }) {
   return <span className="hb-dial"><i /><ResourceDrawing id={id} type="radar" /></span>;
