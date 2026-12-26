@@ -746,23 +746,46 @@ body > * { position: relative; z-index: 2; }
 }
 
 /* ---- Colophon ----------------------------------------------------------- */
+/* Full-width black band: the negative margins cancel .colophon-footer's padding. */
 .colophon-brand {
-  padding-bottom: 24px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid rgba(14,13,10,.2);
+  background: #1a1410;
+  margin: -36px -20px 28px;
+  padding: 32px 20px;
 }
 .colophon-social {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 22px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
+  gap: 8px;
 }
-/* Wide screens: the links sit to the right of the name, level with it. */
+.colophon-soc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 52px;
+  padding: 0 13px;
+  border: 1px solid #f5b81f;
+  color: #f1ebde;
+  font: 700 13px/1 var(--font-grot), Arial, sans-serif;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+.colophon-soc span { color: #f5b81f; }
+.colophon-soc:hover, .colophon-soc:focus-visible { background: #f5b81f; color: #1a1410; }
+.colophon-soc:hover span, .colophon-soc:focus-visible span { color: #1a1410; }
+.colophon-soc:focus-visible { outline: 3px solid #f1ebde; outline-offset: 2px; }
+@media (max-width: 639px) {
+  .colophon-soc { padding: 0 10px; gap: 4px; }
+}
+@media (min-width: 640px) {
+  .colophon-brand { margin: -44px -32px 32px; padding: 36px 32px; }
+}
 @media (min-width: 1024px) {
-  .colophon-brand { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
-  .colophon-social { flex: none; flex-wrap: nowrap; margin-top: 18px; }
+  .colophon-brand { margin: -56px -56px 36px; padding: 44px 56px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .colophon-social { flex: none; flex-wrap: nowrap; margin-top: 0; gap: 10px; }
 }
 .colophon-link:hover { text-decoration: underline !important; text-underline-offset: 4px; }
 .grid-colophon {

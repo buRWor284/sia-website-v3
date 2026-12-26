@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Availability } from "@/components/Availability";
+import { SOCIAL_ICONS } from "./social-icons";
 
 type FooterLink = {
   label: string;
@@ -13,7 +14,8 @@ type FooterCol = {
 };
 
 // Same groups and names as the top menu (SiteHeader.tsx, NAV). Change one,
-// change the other. No Home link: the logo does that job. (26 Dec 2026)
+// change the other. No Home link: the logo does that job. KSA Retail Radar is
+// left out to keep the column short; "All radars" has it. (26 Dec 2026)
 const COLS: ReadonlyArray<FooterCol> = [
   {
     head: "Work With Me",
@@ -50,7 +52,6 @@ const COLS: ReadonlyArray<FooterCol> = [
     items: [
       { label: "Earned Media Radar", href: "/earned-media-radar" },
       { label: "KSA Tourism Radar",  href: "/ksa-tourism-radar" },
-      { label: "KSA Retail Radar",   href: "/ksa-retail-radar" },
       { label: "KSA Culture Radar",  href: "/ksa-culture-radar" },
       { label: "All radars →",       href: "/resources#radars" },
       { label: "Free tools →",       href: "/tools" },
@@ -86,7 +87,7 @@ const LEGAL = [
 const S = {
   footer: {
     background: "#f5f0e8",
-    borderTop: "2px solid #0e0d0a",
+    borderTop: "4px solid #f5b81f", // separates the black band from the black newsletter section above it
     fontFamily: "'Archivo', 'Helvetica Neue', Arial, sans-serif",
   } as React.CSSProperties,
   grid: {
@@ -98,7 +99,7 @@ const S = {
     fontStyle: "italic",
     fontWeight: 900,
     fontSize: 56,
-    color: "#0e0d0a",
+    color: "#f5b81f",
     lineHeight: 1,
     letterSpacing: "-0.02em",
   } as React.CSSProperties,
@@ -106,7 +107,7 @@ const S = {
     marginTop: 14,
     fontFamily: "'Archivo', 'Helvetica Neue', Arial, sans-serif",
     fontSize: 15,
-    color: "rgba(14,13,10,.72)",
+    color: "rgba(241,235,222,.86)",
     lineHeight: 1.5,
     maxWidth: 620,
     marginBottom: 0,
@@ -114,9 +115,11 @@ const S = {
   colHead: {
     fontFamily: "'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace",
     fontSize: 11,
-    color: "rgba(14,13,10,.72)",
+    color: "#0e0d0a",
     letterSpacing: "0.18em",
     fontWeight: 700,
+    borderTop: "4px solid #f5b81f",
+    paddingTop: 12,
     marginBottom: 16,
     textTransform: "uppercase",
   } as React.CSSProperties,
@@ -181,7 +184,7 @@ const S = {
 
 export const Colophon = () => (
   <footer className="colophon-footer" style={S.footer}>
-    {/* Bio, with social and podcast links to its right (under it below 1024px) */}
+    {/* Black band: name and bio, with social icons to the right (under it below 1024px) */}
     <div className="colophon-brand">
       <div>
         <div style={S.wordmark}>Syed Irfan Ajmal</div>
@@ -192,7 +195,10 @@ export const Colophon = () => (
       <ul className="colophon-social" aria-label="Social and podcast links">
         {SOCIAL.map((l) => (
           <li key={l.label}>
-            <a href={l.href} target="_blank" rel="noopener noreferrer" className="colophon-link" style={S.link}>{l.label} ↗</a>
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className="colophon-soc" aria-label={`${l.label} (opens in a new tab)`} title={l.label}>
+              <svg viewBox={SOCIAL_ICONS[l.label].viewBox} width="24" height="24" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS[l.label].d} /></svg>
+              <span aria-hidden="true">↗</span>
+            </a>
           </li>
         ))}
       </ul>
