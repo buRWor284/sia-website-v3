@@ -50,7 +50,7 @@ const COLS: ReadonlyArray<FooterCol> = [
   {
     head: "Speaking",
     items: [
-      { label: "Talks & Formats",  href: "/speaking" },
+      { label: "Keynotes & Workshops", href: "/speaking" },
       { label: "AI Visibility",    href: "/speaking/ai-visibility" },
       { label: "Press Kit & PDFs", href: "/press-kit" },
       { label: "On Stage",         href: "/gallery" },
@@ -61,10 +61,9 @@ const COLS: ReadonlyArray<FooterCol> = [
     items: [
       { label: "SignalIQ:",        note: "find a story",     href: "/tools/signaliq" },
       { label: "PressIQ:",         note: "score your pitch", href: "/tools/pressiq" },
-      { label: "PartnerCollabIQ:", note: "find partners",    href: "/tools/partnercollabiq" },
+      { label: "PartnerCollabIQ:", note: "find allies",      href: "/tools/partnercollabiq" },
       { label: "All tools →",            href: "/tools" },
       { label: "Press trend radars →",   href: "/resources#radars" },
-      { label: "All resources →",        href: "/resources" },
     ],
   },
   {

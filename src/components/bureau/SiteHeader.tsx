@@ -70,7 +70,7 @@ const NAV: ReadonlyArray<NavNode> = [
     { label: "Tour EMOS HQ →", href: "/emoshq" },
   ]},
   { label: "Speaking", href: "/speaking", children: [
-    { label: "Talks & Formats", href: "/speaking", note: "Keynotes, workshops and panels" },
+    { label: "Keynotes & Workshops", href: "/speaking", note: "Panels and fireside chats too" },
     { label: "AI Visibility", href: "/speaking/ai-visibility", tag: "In demand", note: "My main talk: get found in AI answers" },
     { label: "Press Kit & PDFs", href: "/press-kit", note: "Bio, headshots and one-pagers" },
     { label: "On Stage", href: "/gallery", note: "Photos and videos of my talks" },
@@ -87,7 +87,7 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "SignalIQ", href: "/tools/signaliq", note: "Find a story" },
       { label: "JournoCollabIQ", href: "/tools/journocollabiq", note: "Find the right journalists" },
       { label: "PressIQ", href: "/tools/pressiq", note: "Score your pitch" },
-      { label: "PartnerCollabIQ", href: "/tools/partnercollabiq", note: "Find partners" },
+      { label: "PartnerCollabIQ", href: "/tools/partnercollabiq", note: "Find allies" },
       { label: "Tool videos", href: "/tools#videos", note: "Watch how each one works" },
       { label: "All tools →", href: "/tools" },
     ]},
