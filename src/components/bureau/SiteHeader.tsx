@@ -12,7 +12,7 @@ const CREAM45 = "rgba(250,250,250,.70)"; // was .45 (4.37:1 at 8.5px); raised 20
 const CREAM12 = "rgba(250,250,250,.12)";
 const CREAM70 = "rgba(250,250,250,.70)";
 
-type NavLeaf = { label: string; href: string; tag?: string; tagOutline?: boolean; external?: boolean; live?: boolean;
+type NavLeaf = { label: string; href: string; tag?: string; tagOutline?: boolean; external?: boolean; note?: string;
   /** Belongs to another menu item too: never highlights this one. */
   crossLink?: boolean };
 type NavNode = {
@@ -25,88 +25,56 @@ type NavNode = {
 /**
  * Five items (26 Dec 2026). The logo is the Home link, so there is no Home item.
  * Everything that can be bought sits under Work With Me; radars, tools and
- * guides share one grouped menu.
+ * guides share one grouped menu. `note` is the plain-words line under a link.
  */
 const NAV: ReadonlyArray<NavNode> = [
-  {
-    label: "Work With Me",
-    href: "/work-with-me",
-    children: [
-      { label: "All Ways to Work",     href: "/work-with-me" },
-      { label: "Fractional CMO",       href: "/fractional-cmo",     tag: "Hire me" },
-      { label: "Speaking & Workshops", href: "/speaking",           tag: "Book me", crossLink: true },
-      { label: "DMR.agency",           href: "https://dmr.agency",  tag: "Done-for-you", external: true },
-      { label: "EMOS HQ",              href: "/emoshq",             tag: "My system" },
-      { label: "EMOS Academy",         href: "/emos-academy",       tag: "Done-with-you" },
-      { label: "EMOS Platform",        href: "/emos-platform",      tag: "Do-it-yourself" },
-      { label: "EMOS Residency",       href: "/emos-residency",     tag: "In your company" },
-      { label: "Case Studies",         href: "https://dmr.agency/case-studies/", external: true },
-    ],
-  },
-  {
-    label: "Speaking",
-    href: "/speaking",
-    children: [
-      { label: "Speaking Overview",  href: "/speaking"  },
-      { label: "AI Visibility Through Earned Media", href: "/speaking/ai-visibility", tag: "New" },
-      { label: "Press Kit",          href: "/press-kit" },
-      { label: "Media Kit",          href: "/press-kit/assets/Syed-Irfan-Ajmal-Speaker-Media-Kit-Jun-2026.pdf",  external: true, tag: "PDF", tagOutline: true },
-      { label: "Speaker One-Sheet",  href: "/press-kit/assets/Syed-Irfan-Ajmal-Speaker-One-Sheet-Oct-2026.pdf", external: true, tag: "PDF", tagOutline: true },
-      { label: "Gallery",            href: "/gallery"   },
-    ],
-  },
-  {
-    label: "Tools & Resources",
-    href: "/resources",
-    groups: [
-      {
-        head: "Radars",
-        items: [
-          { label: "Earned Media Radar", href: "/earned-media-radar", tag: "Live", live: true },
-          { label: "KSA Tourism Radar",  href: "/ksa-tourism-radar",  tag: "Live", live: true },
-          { label: "KSA Retail Radar",   href: "/ksa-retail-radar",   tag: "Live", live: true },
-          { label: "KSA Culture Radar",  href: "/ksa-culture-radar",  tag: "New" },
-          { label: "Founder Movers",     href: "/founder-movers",     tag: "New" },
-          { label: "Saudi Radars in Arabic", href: "/ar" },
-        ],
-      },
-      {
-        head: "Free tools",
-        items: [
-          { label: "SignalIQ",        href: "/tools/signaliq"        },
-          { label: "JournoCollabIQ",  href: "/tools/journocollabiq"  },
-          { label: "PressIQ",         href: "/tools/pressiq"         },
-          { label: "CoverageIQ",      href: "/tools/coverageiq"      },
-          { label: "PartnerCollabIQ", href: "/tools/partnercollabiq" },
-          { label: "Authority ROI Calculator", href: "/tools/authority-calculator" },
-          { label: "All tools →",     href: "/tools"                 },
-        ],
-      },
-      {
-        head: "Guides & videos",
-        items: [
-          { label: "Bing & AI Search Guide", href: "/infographics/bing-seo" },
-          { label: "Authority Flywheel",     href: "/resources/authority-flywheel" },
-          { label: "Playbooks",              href: "/resources#playbooks" },
-          { label: "Infographics",           href: "/infographics" },
-          { label: "Tool Videos",            href: "https://www.youtube.com/playlist?list=PLG2yuHGf_ZNY", external: true },
-          { label: "EMOS Curriculum",        href: "/resources/emoscurriculum" },
-          { label: "All resources →",        href: "/resources" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "About",
-    href: "/about",
-    children: [
-      { label: "About Overview", href: "/about"      },
-      { label: "Podcast",        href: "/podcast"    },
-      { label: "Ventures",       href: "/ventures"   },
-      { label: "Newsletter",     href: "/newsletter" },
-    ],
-  },
-  { label: "Contact",        href: "/contact"       },
+  { label: "Work With Me", href: "/work-with-me", groups: [
+    { head: "Hire me or my team", items: [
+      { label: "Fractional CMO", href: "/fractional-cmo", note: "I lead your marketing" },
+      { label: "Speaking & Workshops", href: "/speaking", note: "For events and teams", crossLink: true },
+      { label: "DMR.agency", href: "https://dmr.agency", note: "My team does the work", external: true },
+      { label: "Case Studies", href: "https://dmr.agency/case-studies/", note: "Results for clients", external: true },
+      { label: "Compare all options →", href: "/work-with-me" },
+    ]},
+    { head: "Use my system: EMOS", items: [
+      { label: "EMOS Academy", href: "/emos-academy", note: "Learn it with me, 4 to 8 weeks" },
+      { label: "EMOS Platform", href: "/emos-platform", note: "Run it yourself, software" },
+      { label: "EMOS Residency", href: "/emos-residency", note: "I build it inside your company" },
+      { label: "Tour EMOS HQ →", href: "/emoshq" },
+    ]},
+  ]},
+  { label: "Speaking", href: "/speaking", children: [
+    { label: "Talks & Formats", href: "/speaking" },
+    { label: "Main talk: AI Visibility", href: "/speaking/ai-visibility" },
+    { label: "Press Kit & PDFs", href: "/press-kit" },
+    { label: "Gallery", href: "/gallery" },
+  ]},
+  { label: "Tools & Resources", href: "/resources", groups: [
+    { head: "Radars", items: [
+      { label: "Earned Media Radar", href: "/earned-media-radar", note: "PR, SEO and AI search topics" },
+      { label: "KSA Tourism Radar", href: "/ksa-tourism-radar", note: "Saudi travel" },
+      { label: "KSA Retail Radar", href: "/ksa-retail-radar", note: "Saudi shopping" },
+      { label: "KSA Culture Radar", href: "/ksa-culture-radar", note: "Saudi sport and entertainment" },
+      { label: "All radars →", href: "/resources#radars" },
+    ]},
+    { head: "Free tools", items: [
+      { label: "SignalIQ", href: "/tools/signaliq", note: "Find a story" },
+      { label: "JournoCollabIQ", href: "/tools/journocollabiq", note: "Find the right journalists" },
+      { label: "PressIQ", href: "/tools/pressiq", note: "Score your pitch" },
+      { label: "All tools →", href: "/tools" },
+    ]},
+    { head: "Guides", items: [
+      { label: "Bing & AI Search Guide", href: "/infographics/bing-seo", note: "Get found in AI answers" },
+      { label: "Authority Flywheel", href: "/resources/authority-flywheel", note: "How authority builds up" },
+      { label: "Playbooks", href: "/resources#playbooks", note: "Branding, storytelling and more" },
+      { label: "All resources →", href: "/resources" },
+    ]},
+  ]},
+  { label: "About", href: "/about", children: [
+    { label: "About Overview", href: "/about" }, { label: "Podcast", href: "/podcast" },
+    { label: "Ventures", href: "/ventures" }, { label: "Newsletter", href: "/newsletter" },
+  ]},
+  { label: "Contact", href: "/contact" },
 ];
 
 /** Every link under a menu item, grouped or not. */
@@ -126,9 +94,9 @@ function isNodeActive(node: NavNode, pathname: string): boolean {
 }
 
 const navItemStyle = (active: boolean): CSSProperties => ({
-  fontFamily: GROT, fontSize: 10, fontWeight: 700,
-  letterSpacing: ".16em", textTransform: "uppercase",
-  color: active ? CREAM : CREAM50,
+  fontFamily: GROT, fontSize: 12, fontWeight: 700,
+  letterSpacing: ".1em", textTransform: "uppercase",
+  color: active ? YEL : "rgba(250,250,250,.88)",
   textDecoration: "none",
   transition: "color .12s",
 });
@@ -157,36 +125,6 @@ function NavTag({ label, outline }: { label: string; outline?: boolean }) {
   );
 }
 
-/**
- * LiveIndicator — a small ring-with-dot glyph (plus a soft pulsing halo)
- * that marks a nav item as a live, always-updating dashboard rather than a
- * static page. Purely decorative (aria-hidden); the "Live" text tag still
- * carries the meaning for screen readers.
- */
-function LiveIndicator() {
-  return (
-    <span
-      aria-hidden="true"
-      style={{
-        position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center",
-        width: 12, height: 12, marginRight: 8, flexShrink: 0,
-      }}
-    >
-      <span className="site-header__live-ping" style={{
-        position: "absolute", inset: 0, borderRadius: "50%",
-        background: YEL, opacity: 0.55,
-      }} />
-      <span style={{
-        position: "absolute", inset: 0, borderRadius: "50%",
-        border: `1.5px solid ${YEL}`,
-      }} />
-      <span style={{
-        position: "relative", width: 4, height: 4, borderRadius: "50%", background: YEL,
-      }} />
-    </span>
-  );
-}
-
 function DropdownLink({ c, variant, active, onNavigate }: {
   c: NavLeaf; variant: "desktop" | "mobile"; active: boolean; onNavigate: () => void;
 }) {
@@ -194,22 +132,21 @@ function DropdownLink({ c, variant, active, onNavigate }: {
     ? {
         display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12,
         padding: "9px 16px",
-        fontFamily: GROT, fontSize: 10.5, fontWeight: 700,
-        letterSpacing: ".10em", textTransform: "uppercase",
-        color: active ? CREAM : CREAM70, textDecoration: "none", whiteSpace: "nowrap",
+        fontFamily: GROT, fontSize: 14, fontWeight: 700,
+        color: active ? YEL : CREAM, textDecoration: "none", whiteSpace: "nowrap",
       }
     : {
         display: "flex", alignItems: "center", gap: 8,
         padding: "14px 0",
         borderBottom: `1px solid rgba(250,250,250,.07)`,
         fontFamily: GROT, fontSize: 13.5, fontWeight: 600,
-        color: "rgba(250,250,250,.65)", textDecoration: "none",
+        color: CREAM, textDecoration: "none",
       };
   const inner = (
     <>
-      <span style={{ display: "flex", alignItems: "center" }}>
-        {c.live && <LiveIndicator />}
-        {c.label}{c.external ? (c.href.endsWith(".pdf") ? " ↓" : " ↗") : ""}
+      <span style={{ display: "block" }}>
+        {c.label}{c.external ? " ↗" : ""}
+        {c.note && <span style={{ display: "block", marginTop: 3, fontSize: 12.5, fontWeight: 500, color: CREAM70 }}>{c.note}</span>}
       </span>
       {c.tag && <NavTag label={c.tag} outline={c.tagOutline} />}
     </>
@@ -255,13 +192,6 @@ export const SiteHeader = () => {
 
   return (
     <>
-      <style>{`
-        @keyframes siteHeaderLivePing {
-          0% { transform: scale(0.4); opacity: .7; }
-          100% { transform: scale(1.7); opacity: 0; }
-        }
-        .site-header__live-ping { animation: siteHeaderLivePing 1.8s cubic-bezier(.2,.6,.4,1) infinite; }
-      `}</style>
     <header ref={headerRef} style={{
       background: INK,
       color: CREAM,
