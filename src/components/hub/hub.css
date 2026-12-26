@@ -154,6 +154,17 @@
 .hb-ar span{font-family:var(--font-grot);font-size:12px;letter-spacing:.06em;color:var(--ink70);font-weight:700}
 .hb-ar:hover{background:var(--paper2)}
 
+/* Video cards: the cover is the play button. */
+.hb-gc.hb-vc{padding:0;overflow:hidden}
+.hb-vc>.vd-thumb{border-bottom:1px solid rgba(241,235,222,.4);margin-bottom:18px}
+.hb-vc .vd-play{left:5.5%;bottom:0;width:48px;height:48px}
+@media (max-width:760px){.hb-vc .vd-play{width:44px;height:44px}}
+.hb-vc>:is(.hb-cap,h3,p,.hb-cta){margin-left:20px;margin-right:20px}
+.hb-vc .hb-cta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px;padding:0}
+.hb-vc .hb-cta>*{padding:14px 0}
+.hb-vc .hb-cta span{color:rgba(241,235,222,.8)}
+.hb-vc .hb-cta a{color:var(--yel)}
+.hb-vc .hb-cta a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1180px){.hb-grid,.hb-grid.hb-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.hb-pk{grid-template-columns:1fr 1fr}.hb-pk-p{display:none}}
 @media (max-width:760px){
 .hb-px{padding-left:20px;padding-right:20px}
@@ -169,7 +180,7 @@
 .hb-tc-b{padding:12px 14px 0}.hb-tc-b h3{font-size:21px}.hb-tc-ben{font-size:17px;font-weight:500;margin-top:4px;flex:1}.hb-tc-how{display:none}
 .hb-tc-l{margin-top:10px;flex-wrap:wrap;gap:0 16px}.hb-tc-l a{padding:14px 0}
 .hb-pk-a{display:none}.hb-pk-in{display:block;background:#f8f4ea;color:var(--ink);padding:18px 20px 20px}.hb-pk-in h3{font-size:25px}.hb-pk-in p{font-size:17px;line-height:1.42;margin:5px 0 14px}.hb-pk-in img{display:block;width:100%;border:1px solid var(--ink);margin-bottom:14px}
-.hb-gc{padding:14px 16px}.hb-gc h3{font-size:21px;margin-top:9px}.hb-gc p{font-size:16.500px}.hb-gc .hb-cta{display:none}
+.hb-gc{padding:14px 16px}.hb-gc h3{font-size:21px;margin-top:9px}.hb-gc p{font-size:16.500px}.hb-gc:not(.hb-vc) .hb-cta{display:none}
 .hb-nx-b p{margin:6px 0 14px}
 .hb-tc.hb-cover{display:flex}
 .hb-tc.hb-cover .hb-tc-pic{aspect-ratio:16/9;height:auto;min-height:0;border-right:0;border-bottom:1px solid var(--ink)}

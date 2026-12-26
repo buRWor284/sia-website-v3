@@ -88,7 +88,6 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "JournoCollabIQ", href: "/tools/journocollabiq", note: "Find the right journalists" },
       { label: "PressIQ", href: "/tools/pressiq", note: "Score your pitch" },
       { label: "PartnerCollabIQ", href: "/tools/partnercollabiq", note: "Find allies" },
-      { label: "Tool videos", href: "/tools#videos", note: "Watch how each one works" },
       { label: "All tools →", href: "/tools" },
     ]},
     { head: "Guides & course", items: [

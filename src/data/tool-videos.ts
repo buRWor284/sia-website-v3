@@ -29,6 +29,13 @@ const ALL: ReadonlyArray<ToolVideo> = [
 
 export type PlayableToolVideo = ToolVideo & { id: string };
 
+/** "Coming soon" rows on /tools. A tool above leaves this list by itself once it
+ *  has an id. `drawing` is an id in ResourceDrawing.tsx. */
+export const SOON_VIDEOS: ReadonlyArray<{ name: string; line: string; drawing: string }> = [
+  ...ALL.filter((v) => !v.id).map((v) => ({ name: v.name, line: v.line, drawing: `tool-${v.key}` })),
+  { name: "PartnerCollabIQ", line: "How partner matches are found and scored.", drawing: "tool-collabiq" },
+];
+
 /** Only the videos that can be played. */
 export const TOOL_VIDEOS: ReadonlyArray<PlayableToolVideo> = ALL.filter((v): v is PlayableToolVideo => !!v.id);
 export const toolVideo = (key: ToolVideo["key"]): PlayableToolVideo | undefined => TOOL_VIDEOS.find((v) => v.key === key);

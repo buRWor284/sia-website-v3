@@ -1,6 +1,6 @@
 import { VideoDialog } from "@/components/VideoDialog";
 import { ResourceDrawing } from "@/components/resources/ResourceDrawing";
-import { toolVideo, type PlayableToolVideo, type ToolVideo } from "@/data/tool-videos";
+import { SOON_VIDEOS, toolVideo, type PlayableToolVideo, type ToolVideo } from "@/data/tool-videos";
 
 // The covers are drawn here instead of using YouTube's thumbnails: those are
 // screenshots of whole pages, too small and too busy to read at card size.
@@ -19,7 +19,8 @@ function Cover({ v }: { v: PlayableToolVideo }) {
   );
 }
 
-/** /tools: one big video on the left, a plain list of the others on the right. */
+/** /tools: one big video on the left, a plain list of the others on the right,
+ *  then the ones that are not ready yet. */
 export function ToolVideoStage({ videos }: { videos: ReadonlyArray<PlayableToolVideo> }) {
   const lead = videos.find((v) => !v.silent) ?? videos[0];
   if (!lead) return null;
@@ -39,6 +40,15 @@ export function ToolVideoStage({ videos }: { videos: ReadonlyArray<PlayableToolV
               <span className="tv-row-text"><b>{v.name}</b>{v.line}</span>
               <span className="tv-row-play"><span aria-hidden="true">▶</span>{v.length}</span>
             </VideoDialog>
+          </li>
+        ))}
+        {SOON_VIDEOS.map((v) => (
+          <li key={v.name}>
+            <div className="tv-row tv-row--soon">
+              <ResourceDrawing id={v.drawing} type="tool" size={44} />
+              <span className="tv-row-text"><b>{v.name}</b>{v.line}</span>
+              <span className="tv-soon">Coming soon</span>
+            </div>
           </li>
         ))}
       </ul>

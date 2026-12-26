@@ -11,6 +11,8 @@ import "./video-dialog.css";
  * and returns focus to the button.
  */
 export function VideoDialog({ id, title, length, className, children }: {
+  /** YouTube video id. Also takes "ID?playlist=ID,ID" (play these in order) and
+   *  "videoseries?list=PLAYLIST"; those need `children`, as they have no thumbnail. */
   id: string;
   title: string;
   length?: string;
@@ -52,7 +54,7 @@ export function VideoDialog({ id, title, length, className, children }: {
         <div className="vd-frame">
           {open && (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+              src={`https://www.youtube-nocookie.com/embed/${id}${id.includes("?") ? "&" : "?"}autoplay=1&rel=0`}
               title={title}
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
               allowFullScreen

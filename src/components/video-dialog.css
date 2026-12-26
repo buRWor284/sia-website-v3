@@ -42,13 +42,16 @@
 .tv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .tv-list li { flex: 1; display: flex; }
 .tv-list li + li { border-top: 1px solid rgba(241,235,222,.28); }
-.tv-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 20px; min-height: 104px; padding: 16px 24px; background: transparent; color: #f1ebde; }
+.tv-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 20px; min-height: 88px; padding: 13px 24px; background: transparent; color: #f1ebde; }
 .tv-row > svg { color: #f5b81f; }
 .tv-row-text { font-family: var(--font-serif); font-size: 16.5px; line-height: 1.4; color: rgba(241,235,222,.82); }
 .tv-row-text b { display: block; margin-bottom: 2px; font-size: 22px; line-height: 1.2; color: #f1ebde; }
 .tv-row-play { display: flex; align-items: center; gap: 8px; font-family: var(--font-grot); font-weight: 700; font-size: 14px; }
 .tv-row-play > span { color: #f5b81f; }
 .tv-row:hover { background: rgba(245,184,31,.14); }
+.tv-row--soon { width: 100%; }
+.tv-row--soon:hover { background: transparent; }
+.tv-soon { padding: 6px 9px; border: 1px dashed rgba(241,235,222,.6); font-family: var(--font-grot); font-weight: 700; font-size: 11px; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
 .tv-lead:focus-visible, .tv-row:focus-visible { outline: 3px solid #2e90c3; outline-offset: -3px; }
 @media (max-width: 1000px) {
   .tv-band { padding: 40px 32px 44px; }
@@ -62,6 +65,7 @@
   .tv-row > svg { width: 34px; height: 34px; }
   .tv-row-text { font-size: 15.5px; }
   .tv-row-text b { font-size: 20px; }
+  .tv-soon { width: 72px; padding: 5px 4px; }
 }
 
 /* Cards: /emos-platform */

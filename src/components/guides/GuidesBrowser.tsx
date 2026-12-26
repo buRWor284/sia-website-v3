@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { VideoCard, isPlayable } from "./VideoCard";
 import { FilterBar } from "@/components/hub/FilterBar";
 import { Dial } from "@/components/hub/PictureCard";
 import { SectionHead } from "@/components/hub/SectionHead";
@@ -43,10 +44,12 @@ const linkProps = (c: ContentItem) => ({
   ...(isExternal(c) ? { target: "_blank", rel: "noopener noreferrer" } : {}),
 });
 
+const tagOf = (c: ContentItem) => TAG[c.id] ?? TYPE_NAME[c.type as GuideType];
+
 function GuideCard({ c }: { c: ContentItem }) {
   return (
     <a className={`hb-gc${c.type === "video" ? " hb-vd" : ""}`} {...linkProps(c)}>
-      <span className="hb-cap">{TAG[c.id] ?? TYPE_NAME[c.type as GuideType]}</span>
+      <span className="hb-cap">{tagOf(c)}</span>
       <h3>{c.title}</h3>
       <p>{c.newsDeck}</p>
       <span className="hb-cta">{getCardCta(c)} {isExternal(c) ? "↗" : "→"}</span>
@@ -144,7 +147,7 @@ export function GuidesBrowser() {
       {videos.length > 0 && (
         <section className="hb-sec hb-px">
           <SectionHead title="Videos and courses" count={videos.length} />
-          <div className="hb-grid">{videos.map((c) => <GuideCard key={c.id} c={c} />)}</div>
+          <div className="hb-grid">{videos.map((c) => (isPlayable(c) ? <VideoCard key={c.id} c={c} tag={tagOf(c)} /> : <GuideCard key={c.id} c={c} />))}</div>
         </section>
       )}
       {archive.length > 0 && (
