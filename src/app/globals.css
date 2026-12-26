@@ -752,9 +752,25 @@ body > * { position: relative; z-index: 2; }
   margin: -36px -20px 28px;
   padding: 32px 20px;
 }
+.colophon-book {
+  display: block;
+  margin-top: 22px;
+  padding: 18px 22px;
+  border: 1px solid #f5b81f;
+  background: #f5b81f;
+  color: #1a1410;
+  font: 800 13px/1.2 var(--font-grot), Arial, sans-serif;
+  letter-spacing: .1em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.colophon-book:hover { background: #ffc83a; }
+.colophon-book:focus-visible { outline: 3px solid #f1ebde; outline-offset: 2px; }
 .colophon-social {
   list-style: none;
-  margin: 22px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -782,10 +798,13 @@ body > * { position: relative; z-index: 2; }
 }
 @media (min-width: 640px) {
   .colophon-brand { margin: -44px -32px 32px; padding: 36px 32px; }
+  .colophon-side { width: fit-content; }
 }
 @media (min-width: 1024px) {
   .colophon-brand { margin: -56px -56px 36px; padding: 44px 56px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-  .colophon-social { flex: none; flex-wrap: nowrap; margin-top: 0; gap: 10px; }
+  .colophon-side { flex: none; }
+  .colophon-book { margin-top: 0; }
+  .colophon-social { flex-wrap: nowrap; gap: 10px; }
 }
 .colophon-link:hover { text-decoration: underline !important; text-underline-offset: 4px; }
 .grid-colophon {

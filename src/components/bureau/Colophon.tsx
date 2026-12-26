@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Availability } from "@/components/Availability";
+import { CALENDLY } from "@/lib/tokens";
 import { SOCIAL_ICONS } from "./social-icons";
 
 type FooterLink = {
@@ -184,7 +185,7 @@ const S = {
 
 export const Colophon = () => (
   <footer className="colophon-footer" style={S.footer}>
-    {/* Black band: name and bio, with social icons to the right (under it below 1024px) */}
+    {/* Black band: name and bio, with the booking button and social icons to the right (under it below 1024px) */}
     <div className="colophon-brand">
       <div>
         <div style={S.wordmark}>Syed Irfan Ajmal</div>
@@ -192,16 +193,19 @@ export const Colophon = () => (
           Syed Irfan Ajmal is a fractional CMO, author and international speaker who helps companies earn press coverage and get found in AI answers. CEO of <strong>DMR.agency</strong> and founder of <strong>EMOS HQ</strong>.
         </p>
       </div>
-      <ul className="colophon-social" aria-label="Social and podcast links">
-        {SOCIAL.map((l) => (
-          <li key={l.label}>
-            <a href={l.href} target="_blank" rel="noopener noreferrer" className="colophon-soc" aria-label={`${l.label} (opens in a new tab)`} title={l.label}>
-              <svg viewBox={SOCIAL_ICONS[l.label].viewBox} width="24" height="24" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS[l.label].d} /></svg>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="colophon-side">
+        <Link href={CALENDLY} className="colophon-book">Book a discovery call →</Link>
+        <ul className="colophon-social" aria-label="Social and podcast links">
+          {SOCIAL.map((l) => (
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className="colophon-soc" aria-label={`${l.label} (opens in a new tab)`} title={l.label}>
+                <svg viewBox={SOCIAL_ICONS[l.label].viewBox} width="24" height="24" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS[l.label].d} /></svg>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
 
     <div className="grid-colophon" style={S.grid}>
