@@ -241,7 +241,7 @@ export function ToolsClientShell({ pipeline, otherTools, radars, ownTools, video
 
       {/* ── Videos ───────────────────────────────────────────────────────── */}
       {(tab === "all" || isHowItWorks) && (
-        <section id="videos" className="tv-band" style={{ scrollMarginTop: "var(--site-header-h, 0px)" }}>
+        <section id="videos" className="tv-band" style={{ scrollMarginTop: "var(--site-header-h, 110px)" }}>
           <h2>Watch the tools <em>work.</em></h2>
           <p className="tv-band-sub">Pick a tool. Each video uses sample data. Only the PressIQ video has sound.</p>
           {videos}
