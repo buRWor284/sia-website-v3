@@ -10,17 +10,16 @@ import { PRESS_CSS } from "./press-css";
 // Rules worth keeping:
 //   • Every credit says what it is (written for, case study, quoted in, linked
 //     from). Forbes Middle East (byline) and Forbes USA (quote) stay separate.
-//   • The logo strip is logos only. An outlet with no logo file gets an article
-//     card or lives in the full archive on /about; typed names mixed into a row
-//     of logos look patchy.
+//   • An outlet with no logo file is set as bold text in the logo wall on /about
+//     (leave out `file`). Never draw a stand-in logo.
 //   • The HBR text is the article's pull quote, verbatim. Do not trim it.
 //   • Logos in /public/assets/press are ink on transparent. Those with a brand
 //     colour also have a "-color" copy: it shows on hover or focus, and once in
 //     turn when the strip first scrolls into view (so phones see it too).
 //   • Story cards show the outlet's logo where we have one. Forbes always says
 //     "(USA)" next to it, because that credit is a quote, not a byline.
-//   • The World Bank only allows its logo with written permission, so it stays
-//     a typed article card.
+//   • The World Bank only allows its logo with written permission, so its name
+//     is always typed.
 
 const LEAD = {
   title: "How Qatar Can Become The Silicon Valley Of The Arab World",
@@ -54,7 +53,10 @@ const STORIES: { credit: string; title: string; outlet: string; href: string; lo
 ];
 
 // w/h are the file's own pixels; show is the display width that evens the row out.
-export type PressLogo = { name: string; credit: string; file: string; w: number; h: number; show: number; color?: true; href?: string };
+export type PressLogo = { name: string; credit: string; href?: string } & (
+  | { file: string; w: number; h: number; show: number; color?: true }
+  | { file?: undefined }
+);
 
 const LOGOS: PressLogo[] = [
   { name: "HuffPost",     credit: "Written for", file: "huffpost",     w: 450, h: 54,  show: 150, color: true, href: "https://www.huffpost.com/entry/3-lessons-that-made-me-a-better-human-being-and-entrepreneur_b_8231398" },
@@ -135,14 +137,14 @@ export function PressFront({ note, more = [] }: { note?: string; more?: PressLog
           const body = (
             <>
               <span>
-                <span className={l.color ? "pf-mark two" : "pf-mark"} style={{ "--i": (i % 6) + Math.floor(i / 6), width: l.show, maxWidth: "100%" } as CSSProperties}>
+                {l.file ? <span className={l.color ? "pf-mark two" : "pf-mark"} style={{ "--i": (i % 6) + Math.floor(i / 6), width: l.show, maxWidth: "100%" } as CSSProperties}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/assets/press/${l.file}.png`} alt={l.name} width={l.w} height={l.h} loading="lazy" />
                   {l.color ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={`/assets/press/${l.file}-color.png`} alt="" width={l.w} height={l.h} loading="lazy" />
                   ) : null}
-                </span>
+                </span> : <b className="pf-word">{l.name}</b>}
               </span>
               <span className="pf-caps">{l.credit}{l.href ? <i> →</i> : null}</span>
             </>

@@ -36,6 +36,7 @@ export const PRESS_CSS = `
 .pf-logo{ height:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:14px; padding:22px 14px 16px; }
 .pf-logo > span:first-child{ width:100%; height:56px; display:flex; align-items:center; justify-content:center; }
 .pf-logo i{ font-style:normal; }
+.pf-word{ font-family:${GROT}; font-weight:800; font-size:21px; line-height:1.08; letter-spacing:-.02em; text-align:center; max-width:160px; }
 .pf-logo img{ display:block; width:100%; height:auto; }
 .pf-logo .pf-caps{ font-size:10px; color:${INK55}; white-space:nowrap; }
 .pf-mark{ position:relative; display:block; }

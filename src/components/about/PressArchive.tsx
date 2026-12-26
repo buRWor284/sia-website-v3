@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { PressFront, type PressLogo } from "@/components/resources/PressSection";
 import { PRESS_CSS } from "@/components/resources/press-css";
 import { GROT, INK, PAPER, SERIF, YEL } from "@/lib/tokens";
@@ -25,8 +24,8 @@ const CITED: Item[] = [
   { outlet: "Search Engine Watch", credit: "Credited in", title: "If you think you’re link building, you’re doing it wrong", href: "https://searchenginewatch.com/2020/07/07/if-you-think-youre-link-building-youre-doing-it-wrong/" },
 ];
 
-// The rest of the logo wall. Same rules as LOGOS in PressSection.tsx. Reader’s Digest,
-// Google Business Group and GrowMap have no logo file yet, so they stay as text.
+// The rest of the logo wall. Same rules as LOGOS in PressSection.tsx. Entries with
+// no `file` show as bold text.
 const MORE_LOGOS: PressLogo[] = [
   { name: "Forbes (USA)", credit: "Quoted in · USA", file: "forbes", w: 440, h: 114, show: 118, href: "https://www.forbes.com/sites/kateharrison/2019/03/26/5-successful-entrepreneurs-share-their-self-confidence-secrets/" },
   { name: "Harvard Business Review", credit: "Case study", file: "hbr", w: 360, h: 213, show: 92, color: true, href: "https://hbr.org/2019/12/how-to-motivate-your-team-during-crunch-time" },
@@ -35,14 +34,18 @@ const MORE_LOGOS: PressLogo[] = [
   { name: "Tech in Asia", credit: "Written for", file: "tech-in-asia", w: 285, h: 50, show: 150, color: true, href: "https://www.techinasia.com/talk/careem-uber-titans-duke-streets-karachi" },
   { name: "TechTarget", credit: "Quoted in", file: "techtarget", w: 168, h: 85, show: 100, color: true, href: "https://www.techtarget.com/searchhrsoftware/feature/Five-recruiting-strategies-HR-needs-in-a-tight-labor-market" },
   { name: "Search Engine Watch", credit: "Credited in", file: "search-engine-watch", w: 358, h: 120, show: 132, color: true, href: "https://searchenginewatch.com/2020/07/07/if-you-think-youre-link-building-youre-doing-it-wrong/" },
-  { name: "Virgin StartUp", credit: "Featured in", file: "virgin-startup", w: 90, h: 86, show: 56, color: true },
-  { name: "Spin Sucks", credit: "Featured in", file: "spin-sucks", w: 360, h: 81, show: 144, color: true },
+  { name: "Virgin StartUp", credit: "Written for", file: "virgin-startup", w: 90, h: 86, show: 56, color: true },
+  { name: "Spin Sucks", credit: "Quoted in", file: "spin-sucks", w: 360, h: 81, show: 144, color: true },
   { name: "Oberlo", credit: "Quoted in", file: "oberlo", w: 360, h: 58, show: 132, color: true, href: "https://www.oberlo.com/blog/seo-tools" },
   { name: "TechWyse", credit: "Written for", file: "techwyse", w: 256, h: 61, show: 96, color: true, href: "https://www.techwyse.com/blog/search-engine-optimization/bing-seo" },
   { name: "PakWired", credit: "Written for", file: "pakwired", w: 360, h: 75, show: 130, color: true, href: "https://pakwired.com/3-lessons-businesses-can-learn-from-uber-ceo-travis-kalanick/" },
+  { name: "World Bank Blog", credit: "Written for", href: "https://blogs.worldbank.org/en/endpovertyinsouthasia/why-introvert-me-looks-forward-attending-digital-youth-summit" },
+  { name: "Forbes Middle East", credit: "Written for", href: "https://www.forbesmiddleeast.com/author/syed-irfan-ajmal" },
+  { name: "GrowMap", credit: "Written for", href: "https://growmap.com/pro-writing-tips" },
+  { name: "Reader’s Digest", credit: "Featured in" },
+  { name: "Google Business Group", credit: "Spoke at" },
+  { name: "and 80 more", credit: "Press mentions" },
 ];
-
-const ALSO = ["Reader’s Digest", "Google Business Group"];
 
 const DIM = "rgba(250,250,250,.72)";
 const LINE = "rgba(250,250,250,.24)";
@@ -65,15 +68,11 @@ const CSS = `
 .pa-row strong{ display:block; font-family:${SERIF}; font-weight:600; font-size:20px; line-height:1.22; letter-spacing:-.01em; margin-top:6px; }
 .pa a.pa-row:hover, .pa a.pa-row:focus-visible{ background:${YEL}; color:${INK}; padding-left:14px; padding-right:14px; }
 .pa-row:hover .pf-caps, .pa-row:hover .pf-caps b, .pa-row:focus-visible .pf-caps, .pa-row:focus-visible .pf-caps b{ color:${INK}; }
-.pa-also{ margin:40px 0 0; font-family:${SERIF}; font-weight:700; font-size:20px; line-height:1.7; }
-.pa-also .pf-caps{ color:${DIM}; margin-right:14px; }
-.pa-also > span{ white-space:nowrap; }
-.pa-also i{ font-style:normal; color:${YEL}; margin:0 10px; }
 .pa-kit{ margin-top:36px; padding-top:28px; border-top:1px solid ${LINE}; display:flex; align-items:center; justify-content:space-between; gap:16px 32px; flex-wrap:wrap; }
 .pa-kit p{ margin:0; font-family:${SERIF}; font-size:16px; line-height:1.5; color:${DIM}; max-width:520px; }
 .pa .pa-kit a{ background:${YEL}; color:${INK}; border:1px solid ${INK}; padding:14px 22px; font-family:${GROT}; font-weight:800; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
 @media (max-width:760px){ .pa-cols{ grid-template-columns:minmax(0,1fr); gap:44px; } }
-@media (max-width:640px){ .pa-cols{ margin-top:40px; } .pa-cols h3{ font-size:26px; } .pa-also{ font-size:18px; } }
+@media (max-width:640px){ .pa-cols{ margin-top:40px; } .pa-cols h3{ font-size:26px; } }
 @media (prefers-reduced-motion:reduce){ .pa a.pa-row{ transition:none; } }
 `;
 
@@ -118,13 +117,6 @@ export function PressArchive() {
         <List title="More I have written" items={WRITTEN} />
         <List title="More that mention me" items={CITED} />
       </div>
-
-      <p className="pa-also">
-        <span className="pf-caps">Also in</span>
-        {/* The space after each name lets the line wrap on phones. */}
-        {ALSO.map((n) => <Fragment key={n}><span>{n}<i>/</i></span>{" "}</Fragment>)}
-        <span>and 80 more</span>
-      </p>
 
       <div className="pa-kit">
         <p>Writing about Syed, or need assets? The full media kit has copy-ready bios, fast facts, headshots, coverage and downloads.</p>
