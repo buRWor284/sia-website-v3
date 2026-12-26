@@ -470,9 +470,9 @@ export default function EmosPage() {
                 <thead><tr><th style={{ width: "38%" }}></th><th>Foundation</th><th>Accelerate ★ Best Value</th></tr></thead>
                 <tbody>
                   {[
-                    ["Duration","4 weeks","8 weeks"],["Investment","$2,000 one-time","$3,500 one-time"],["Slack access","30 days","90 days"],["Weekly group calls","✓","✓"],["1-on-1 calls","·","✓"],["Done-with-you first 5 pitches","·","✓"],["Linkable asset build","·","✓"],["EMOS Tools","Outreach Checklist","Full suite"],["Placement target","1 in 60 days","2 in 90 days"],
-                  ].map(([label,f,a],i) => (
-                    <tr key={label}><td>{label}</td><td>{i===8?<strong>{f}</strong>:f}</td><td>{i===8?<strong>{a}</strong>:a}</td></tr>
+                    ["Duration","4 weeks","8 weeks"],["Investment","$2,000 one-time","$3,500 one-time"],["Slack access","30 days","90 days"],["Weekly group calls","✓","✓"],["1-on-1 calls","·","✓"],["Done-with-you first 5 pitches","·","✓"],["Contributor coaching","The basics","Hands-on help with a real pitch"],["Linkable asset build","·","✓"],["EMOS Tools","Outreach Checklist","Full suite"],["Placement target","1 in 60 days","2 in 90 days"],
+                  ].map(([label,f,a]) => (
+                    <tr key={label}><td>{label}</td><td>{label==="Placement target"?<strong>{f}</strong>:f}</td><td>{label==="Placement target"?<strong>{a}</strong>:a}</td></tr>
                   ))}
                 </tbody>
               </table>
@@ -482,7 +482,7 @@ export default function EmosPage() {
                 <div className="emos-acc-track-title">Foundation Track · 4 Weeks</div>
                 {[
                   { q:"Week 1 · Foundation & Platform Setup", a:"How the journalist outreach ecosystem actually works. Identifying your quotable zones. The Relevancy Spectrum framework. Media kit and bio templates ready to send.", d:"All platforms live. Media kit complete. 3 polished bio variations." },
-                  { q:"Week 2 · Pitch Writing Mastery", a:"Anatomy of a winning pitch, written for the journalist's reader. Speed vs. quality. Subject line psychology. Live pitch teardowns on your real submissions.", d:"5 personalized pitch templates. First batch of 8 to 10 submitted." },
+                  { q:"Week 2 · Pitch Writing Mastery", a:"Anatomy of a winning pitch, written for the journalist's reader. Speed vs. quality. Subject line psychology. Live pitch teardowns on your real submissions. The basics of becoming a contributor: choosing the right publications, finding the right editors, and pitching an article you write yourself.", d:"5 personalized pitch templates. First batch of 8 to 10 submitted. A shortlist of publications to write for." },
                   { q:"Week 3 · Volume, Tracking & Optimization", a:"A sustainable pitching routine. Tracking the metrics that matter. The 700+ site blacklist. Common rejection patterns and how to overcome them.", d:"15+ pitches submitted. Tracking system live. Optimization plan documented." },
                   { q:"Week 4 · Advanced Strategies, VA & Scale", a:"Building journalist relationships for repeat coverage. Breaking news monitoring. Extracting five returns from every placement. VA sourcing and training: a part-time VA runs $500 to $1,500 per month offshore, $1,500 to $3,000 in the US.", d:"Target: at least 1 verified placement. 20+ named journalist target list. 90-day scaling plan." },
                 ].map(item => (
@@ -492,7 +492,7 @@ export default function EmosPage() {
                 {[
                   { q:"Week 5 · Data Brief & Planning", a:"What makes a linkable asset genuinely newsworthy. Data audit. Report concept development. Introduction to JournoCollabIQ [Beta] for identifying high-fit journalists.", d:"Report concept locked. Methodology documented. Data sources identified." },
                   { q:"Week 6 · Report Build", a:"First draft review. Infographic and mapographic concepts. Asset production coordination.", d:"First draft complete. Infographic + mapographic in production." },
-                  { q:"Week 7 · Outreach Strategy", a:"Identifying 15 to 20 named journalists at target publications. Direct pitch training. Headline testing. Three outreach templates.", d:"15 to 20 journalists identified. 3 templates ready. Headline variants tested." },
+                  { q:"Week 7 · Outreach Strategy", a:"Identifying 15 to 20 named journalists at target publications. Direct pitch training. Headline testing. Three outreach templates. Hands-on help with one real contributor pitch: we shape your article idea and write the pitch to an editor together.", d:"15 to 20 journalists identified. 3 templates ready. Headline variants tested. One contributor pitch ready to send." },
                   { q:"Week 8 · Launch & Outreach", a:"Publishing on a dedicated landing page. Tier 1 exclusivity strategy. Integrating the report into your ongoing earned media process.", d:"Report live. Tier 1 and Tier 2 outreach sent. Report integrated into all future pitching." },
                 ].map(item => (
                   <div className="emos-acc-item" key={item.q}><button className="emos-acc-q"><span className="emos-acc-q-text">{item.q}</span><span className="emos-acc-icon">+</span></button><div className="emos-acc-body"><div className="emos-acc-body-inner">{item.a}<div className="emos-acc-deliverable"><strong>Deliverable:</strong> {item.d}</div></div></div></div>
@@ -587,7 +587,7 @@ export default function EmosPage() {
                 <h4>Become a contributor.</h4>
                 <div>
                   <p>Being quoted is one way into the press. Writing the article yourself is another. In the Academy you learn to find the right publications, pitch the right editors, and earn bylines your buyers read.</p>
-                  <p>Editors decide what they publish, so I don&#39;t promise a specific outlet.</p>
+                  <p>Foundation covers the basics. Accelerate adds hands-on help with a real pitch. Editors decide what they publish, so I don&#39;t promise a specific outlet.</p>
                 </div>
               </div>
             </div>
