@@ -19,6 +19,7 @@
 
 import { usePathname } from "next/navigation";
 import { SiteHeader, CredibilityTicker } from "@/components/bureau";
+import { SiteScrollButtons } from "@/components/ScrollButtons";
 
 const HIDDEN_PREFIXES = ["/emos-platform", "/clients/resourcex", "/emos-academy/apply", "/emos-academy/pay", "/ar/", "/card/"];
 // Exact matches: /card (the business-card QR landing) is a one-job page with
@@ -30,11 +31,13 @@ const HIDDEN_EXACT = ["/card", "/emoshq", "/ar"];
 export function SiteHeaderConditional() {
   const pathname = usePathname();
   const hide = HIDDEN_EXACT.includes(pathname) || HIDDEN_PREFIXES.some(prefix => pathname.startsWith(prefix));
-  if (hide) return null;
+  // The arrows keep their own list of pages to skip, so they still show on /ar and /emoshq.
+  if (hide) return <SiteScrollButtons />;
   return (
     <>
       <SiteHeader />
       <CredibilityTicker />
+      <SiteScrollButtons />
     </>
   );
 }

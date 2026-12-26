@@ -184,12 +184,24 @@ img {
   .res-filter-bar { position: static !important; }
 }
 
+/* Filter rows (/resources, /testimonials): no scrollbar. From tablet up they
+   wrap instead of scrolling, so nothing is hidden from mouse users. */
+.res-filter-bar .chip-scroll { scrollbar-width: none; }
+.res-filter-bar .chip-scroll::-webkit-scrollbar { display: none; }
+@media (min-width: 641px) {
+  .res-filter-bar .chip-scroll { flex-wrap: wrap; overflow: visible !important; }
+}
+
 /* Scroll buttons: on phones show one 40px "top" button, only after scrolling. */
 @media (max-width: 767px) {
   .scroll-btns { bottom: 16px !important; right: 16px !important; }
   .scroll-btns[data-scrolled="false"] { display: none !important; }
   .scroll-btn--bottom { display: none !important; }
   .scroll-btn--top { width: 40px !important; height: 40px !important; }
+}
+/* /emos-academy pins an apply bar to the bottom below 1200px: sit above it. */
+@media (max-width: 1199px) {
+  body:has(.emos-mobile-bar) .scroll-btns { bottom: 84px !important; }
 }
 
 /* Tap areas for small text links. A transparent ::after grows the hit area
