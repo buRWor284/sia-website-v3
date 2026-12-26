@@ -22,35 +22,49 @@ type NavNode = {
   label: string;
   href?: string; // dropdown parents with an href are clickable (navigate to their hub page)
   children?: ReadonlyArray<NavLeaf>;
-  groups?: ReadonlyArray<{ head: string; items: ReadonlyArray<NavLeaf> }>; // headed columns
+  groups?: ReadonlyArray<NavGroup>; // headed columns
+  /** Links in a full-width row under the columns. On phones the first one leads the list. */
+  footer?: ReadonlyArray<NavLeaf>;
+};
+type NavGroup = {
+  head: string;
+  /** Plain-words line under the heading. */
+  sub?: string;
+  /** Sits under the previous group, in the same column. */
+  stacked?: boolean;
+  items: ReadonlyArray<NavLeaf>;
 };
 
 /**
  * Five items (26 Dec 2026). The logo is the Home link, so there is no Home item.
- * Everything that can be bought sits under Work With Me, with the proof (clients,
- * case studies, testimonials) in its own column; radars, tools and
+ * Work With Me uses the same three groups and short lines as /work-with-me
+ * (src/data/work-with-me.ts): change both together. Case studies, testimonials
+ * and clients have their own column; radars, tools and
  * guides share one grouped menu. `note` is the plain-words line under a link.
  */
 const NAV: ReadonlyArray<NavNode> = [
   { label: "Work With Me", href: "/work-with-me", groups: [
-    { head: "Hire me or my team", items: [
+    { head: "Done With You", sub: "You and I do it together", items: [
       { label: "Fractional CMO", href: "/fractional-cmo", note: "I lead your marketing" },
-      { label: "Speaking & Workshops", href: "/speaking", note: "For events and teams", crossLink: true },
-      { label: "DMR.agency", href: "https://dmr.agency", note: "My team does the work", external: true },
-      { label: "Compare all options →", href: "/work-with-me" },
+      { label: "EMOS Residency", href: "/emos-residency", note: "I build your press system in-house" },
+      { label: "EMOS Academy", href: "/emos-academy", note: "Learn to earn press, 4 to 8 weeks" },
+      { label: "Team Workshops", href: "/speaking", note: "Half a day to 3 days", crossLink: true },
     ]},
-    { head: "Use my system: EMOS", items: [
-      { label: "EMOS Academy", href: "/emos-academy", note: "Learn it with me, 4 to 8 weeks" },
-      { label: "EMOS Platform", href: "/emos-platform", note: "Run it yourself, software" },
-      { label: "EMOS Residency", href: "/emos-residency", note: "I build it inside your company" },
-      { label: "Tour EMOS HQ →", href: "/emoshq" },
+    { head: "Done For You", sub: "My team does the work", items: [
+      { label: "DMR.agency", href: "https://dmr.agency", note: "Press coverage, links and content", external: true },
     ]},
-    { head: "See the proof", items: [
+    { head: "Do It Yourself", sub: "You run it with my tools", stacked: true, items: [
+      { label: "EMOS Platform", href: "/emos-platform", note: "Software to run your own outreach" },
+    ]},
+    { head: "Clients & Results", items: [
+      { label: "Case Studies", href: "https://dmr.agency/case-studies/", note: "The numbers, client by client", external: true },
+      { label: "Testimonials", href: "/testimonials", note: "What clients and event hosts say" },
       // Same regions as the home page hero ("Clients across").
       { label: "Clients", href: "/clients", note: "North America · Europe · MENA", flags: ["US", "EU", "AE"] },
-      { label: "Case Studies", href: "https://dmr.agency/case-studies/", note: "Results for clients", external: true },
-      { label: "Testimonials", href: "/testimonials", note: "What clients and event hosts say" },
     ]},
+  ], footer: [
+    { label: "Compare all options →", href: "/work-with-me" },
+    { label: "Tour EMOS HQ →", href: "/emoshq" },
   ]},
   { label: "Speaking", href: "/speaking", children: [
     { label: "Talks & Formats", href: "/speaking", note: "Keynotes, workshops and panels" },
@@ -89,7 +103,17 @@ const NAV: ReadonlyArray<NavNode> = [
 
 /** Every link under a menu item, grouped or not. */
 function leavesOf(node: NavNode): ReadonlyArray<NavLeaf> {
-  return node.groups ? node.groups.flatMap((g) => g.items) : node.children ?? [];
+  return node.groups ? [...node.groups.flatMap((g) => g.items), ...(node.footer ?? [])] : node.children ?? [];
+}
+
+/** Desktop columns: a stacked group joins the column before it. */
+function columnsOf(groups: ReadonlyArray<NavGroup>): NavGroup[][] {
+  const cols: NavGroup[][] = [];
+  for (const g of groups) {
+    if (g.stacked && cols.length) cols[cols.length - 1].push(g);
+    else cols.push([g]);
+  }
+  return cols;
 }
 
 function isActive(href: string, pathname: string): boolean {
@@ -116,6 +140,11 @@ const groupHeadStyle: CSSProperties = {
   fontFamily: GROT, fontSize: 9.5, fontWeight: 800,
   letterSpacing: ".18em", textTransform: "uppercase",
   color: YEL,
+};
+
+const groupSubStyle: CSSProperties = {
+  padding: "0 16px 6px",
+  fontFamily: GROT, fontSize: 12.5, fontWeight: 500, color: CREAM70,
 };
 
 function NavTag({ label, outline }: { label: string; outline?: boolean }) {
@@ -348,11 +377,31 @@ export const SiteHeader = () => {
                       display: "flex", flexDirection: "column",
                     }}>
                       {node.groups ? (
-                        <div style={{ display: "flex" }}>
-                          {node.groups.map((g, gi) => (
-                            <div key={g.head} style={{ minWidth: 216, borderLeft: gi ? `1px solid ${CREAM12}` : "none" }}>
-                              <div style={groupHeadStyle}>{g.head}</div>
-                              {g.items.map((c) => (
+                        <>
+                          <div style={{ display: "flex" }}>
+                            {columnsOf(node.groups).map((col, ci) => (
+                              <div key={col[0].head} style={{ minWidth: 216, borderLeft: ci ? `1px solid ${CREAM12}` : "none" }}>
+                                {col.map((g, gi) => (
+                                  <div key={g.head} style={gi ? { marginTop: 8, paddingTop: 6, borderTop: `1px solid ${CREAM12}` } : undefined}>
+                                    <div style={groupHeadStyle}>{g.head}</div>
+                                    {g.sub && <div style={groupSubStyle}>{g.sub}</div>}
+                                    {g.items.map((c) => (
+                                      <DropdownLink
+                                        key={c.href}
+                                        c={c}
+                                        variant="desktop"
+                                        active={!c.crossLink && isActive(c.href, pathname)}
+                                        onNavigate={() => setOpenMenu(null)}
+                                      />
+                                    ))}
+                                  </div>
+                                ))}
+                              </div>
+                            ))}
+                          </div>
+                          {node.footer && (
+                            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6, paddingTop: 6, borderTop: `1px solid ${CREAM12}` }}>
+                              {node.footer.map((c) => (
                                 <DropdownLink
                                   key={c.href}
                                   c={c}
@@ -362,8 +411,8 @@ export const SiteHeader = () => {
                                 />
                               ))}
                             </div>
-                          ))}
-                        </div>
+                          )}
+                        </>
                       ) : leavesOf(node).map((c) => (
                         <DropdownLink
                           key={c.href}
@@ -447,9 +496,13 @@ export const SiteHeader = () => {
               </button>
               {expanded && (
                 <div style={{ display: "flex", flexDirection: "column", paddingLeft: 14 }}>
-                  {(node.groups ?? [{ head: "", items: leavesOf(node) }]).map((g) => (
+                  {node.footer?.slice(0, 1).map((c) => (
+                    <DropdownLink key={c.href} c={c} variant="mobile" active={isActive(c.href, pathname)} onNavigate={() => setMenuOpen(false)} />
+                  ))}
+                  {(node.groups ?? ([{ head: "", items: leavesOf(node) }] as NavGroup[])).map((g) => (
                     <div key={g.head || node.label} style={{ display: "flex", flexDirection: "column" }}>
                       {g.head && <div style={{ ...groupHeadStyle, padding: "18px 0 4px" }}>{g.head}</div>}
+                      {g.sub && <div style={{ ...groupSubStyle, padding: "0 0 4px" }}>{g.sub}</div>}
                       {g.items.map((c) => (
                         <DropdownLink
                           key={c.href}
@@ -460,6 +513,9 @@ export const SiteHeader = () => {
                         />
                       ))}
                     </div>
+                  ))}
+                  {node.footer?.slice(1).map((c) => (
+                    <DropdownLink key={c.href} c={c} variant="mobile" active={isActive(c.href, pathname)} onNavigate={() => setMenuOpen(false)} />
                   ))}
                 </div>
               )}
