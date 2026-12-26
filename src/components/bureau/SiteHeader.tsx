@@ -389,7 +389,7 @@ export const SiteHeader = () => {
             textDecoration: "none",
           }}
         >
-          Book a discovery call &rarr;
+          Book a strategy call &rarr;
         </a>
       </div>
 
@@ -477,7 +477,7 @@ export const SiteHeader = () => {
             textDecoration: "none", display: "block",
           }}
         >
-          Book a discovery call →
+          Book a strategy call →
         </a>
       </nav>
     </header>
