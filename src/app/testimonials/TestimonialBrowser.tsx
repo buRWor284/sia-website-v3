@@ -99,6 +99,36 @@ function Pill({ on, off, onClick, children }: { on: boolean; off: boolean; onCli
   );
 }
 
+// With no filter on, each section shows this many cards until "Show all".
+const LIMIT = 6;
+
+function Cards({ items, capped, noun }: { items: ReadonlyArray<TestimonialEntry>; capped: boolean; noun: string }) {
+  const [open, setOpen] = useState(false);
+  const cut = capped && items.length > LIMIT;
+  return (
+    <>
+      <div className="tst-grid">{(cut && !open ? items.slice(0, LIMIT) : items).map((t) => <Card key={t.id} t={t} />)}</div>
+      {cut && (
+        <button type="button" className="tst-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Show fewer" : `Show ${items.length - LIMIT} more ${noun}`} <span aria-hidden="true">{open ? "↑" : "↓"}</span>
+        </button>
+      )}
+    </>
+  );
+}
+
+function VideoBand() {
+  return (
+    <section id="videos" className="tst-band">
+      <div className="tst-in">
+        <h2>Hear it <em><span>from them.</span></em></h2>
+        <p className="tst-sub">Short clips, recorded by the people themselves.</p>
+        <VideoGrid />
+      </div>
+    </section>
+  );
+}
+
 export function TestimonialBrowser() {
   const [work, setWork] = useState<Work>("all");
   const [place, setPlace] = useState("all");
@@ -148,32 +178,34 @@ export function TestimonialBrowser() {
         </div>
       </div>
 
-      <div className="tst-in">
-      {place !== "all" && <p className="tst-note">Place means where the client or event was. It is listed for {located} of the {TESTIMONIALS.length} written testimonials.</p>}
+      {place !== "all" && <div className="tst-in"><p className="tst-note">Place means where the client or event was. It is listed for {located} of the {TESTIMONIALS.length} written testimonials.</p></div>}
       {SECTIONS.map((s) => {
         const items = shown.filter((t) => t.group === s.id);
+        const split = !filtering && s.id === "clients";
         return (
           <div key={s.id}>
             {items.length > 0 && (
-              <section id={s.id} className="tst-sec">
+              <section id={s.id} className="tst-in tst-sec">
                 <h2>{s.h}</h2>
                 <p className="tst-sub">{s.p}</p>
-                <div className="tst-grid">
-                  {items.map((t, i) => <Card key={t.id} t={t} featured={!filtering && s.id === "clients" && i < 3} />)}
-                </div>
+                {split
+                  ? <div className="tst-grid">{items.slice(0, 3).map((t) => <Card key={t.id} t={t} featured />)}</div>
+                  : <Cards items={items} capped={!filtering} noun="testimonials" />}
               </section>
             )}
-            {s.id === "clients" && showVideos && (
-              <section id="videos" className="tst-sec">
-                <h2>On video.</h2>
-                <p className="tst-sub">Short clips, recorded by the people themselves.</p>
-                <VideoGrid />
+            {s.id === "clients" && showVideos && <VideoBand />}
+            {split && (
+              <section className="tst-in tst-sec">
+                <h2>More from clients.</h2>
+                <p className="tst-sub">SEO, content, digital PR and one to one advice.</p>
+                <Cards items={items.slice(3)} capped noun="clients" />
               </section>
             )}
           </div>
         );
       })}
 
+      <div className="tst-in">
       {early.length > 0 && (filtering ? (
         <section className="tst-sec">
           <h2>Earlier website and software clients.</h2>
