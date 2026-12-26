@@ -1,4 +1,7 @@
-.pv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* Five videos: two wide ones on top, three below, so no gap is left. */
+.pv-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+.pv-grid > .pv-card { grid-column: span 2; }
+.pv-grid > .pv-card:nth-child(-n+2) { grid-column: span 3; }
 .pv-card { margin: 0; background: #f1ebde; border: 1px solid #1a1410; display: flex; flex-direction: column; }
 .pv-frame { position: relative; aspect-ratio: 16 / 9; background: #1a1410; border-bottom: 1px solid #1a1410; }
 .pv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -19,5 +22,6 @@
 @media (max-width: 1000px) { .pv-grid { gap: 14px; } .pv-card figcaption { padding: 14px 14px 18px; } .pv-outlet { font-size: 10px; letter-spacing: .04em; } }
 @media (max-width: 720px) {
   .pv-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pv-grid > .pv-card, .pv-grid > .pv-card:nth-child(-n+2) { grid-column: auto; }
   .pv-offer { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 22px; }
 }

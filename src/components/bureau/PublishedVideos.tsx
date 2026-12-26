@@ -11,10 +11,15 @@ import "./published-videos.css";
 const VIDEOS = [
   { id: "PrWazlJctoY", name: "Azzam Sheikh", outlet: "HuffPost", length: "2:28",
     line: "Accepted within a week. He covers the subject line, the story in the pitch, and what it did for his business." },
-  { id: "TiTmHiKUDqc", name: "Dinorah Nieves, PhD", outlet: "HuffPost", length: "0:36",
-    line: "A life coach on learning what she needed to know, and who she needed to know, to get her work out." },
   { id: "pSMtHy3nCvQ", name: "Anan Tello", outlet: "Thrive Global", length: "0:31",
     line: "On how the course helped her become a Thrive Global columnist." },
+  { id: "TiTmHiKUDqc", name: "Dinorah Nieves, PhD", outlet: "HuffPost", length: "0:36",
+    line: "A life coach on learning what she needed to know, and who she needed to know, to get her work out." },
+  { id: "6dA4lVAfME0", name: "Ali Bin Ashraf", outlet: "HuffPost", length: "1:31",
+    line: "On how the course helped him become a HuffPost columnist." },
+  { id: "6PDq_tk8bFI", name: "Vladimir, on Sol Palha", outlet: "HuffPost", length: "0:37",
+    // Sol's titles are from his LinkedIn headline (Irfan, 26 Dec 2026).
+    line: "On how the course helped his colleague Sol become a HuffPost columnist. Sol is a senior financial analyst, and also a columnist at The Street and Investing.com." },
 ] as const;
 
 // Shows YouTube's thumbnail and loads the player only on click.
