@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Colophon } from "@/components/bureau";
 import { SCaps } from "@/components/bureau/primitives";
+import { QUOTES } from "@/data/testimonial-quotes";
 import {
   CAL_LINK,
   CAL_URL,
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: "Book a Strategy Call",
   description:
     "Book a free 30-minute strategy call with Syed Irfan Ajmal. " +
-    "Fractional CMO, earned media strategist, and founder of DMR.agency.",
+    "Fractional CMO, earned media strategist, and CEO of DMR.agency.",
   alternates: { canonical: "/strategy-call" },
 };
 
@@ -225,8 +226,7 @@ export default function StrategyCallPage() {
 
         <figure style={{ maxWidth: 800, margin: "48px auto 0", padding: "26px 30px", border: `1px solid ${INK}`, background: PAPER2 }}>
           <blockquote style={{ margin: 0, fontFamily: SERIF, fontStyle: "italic", fontSize: 18, lineHeight: 1.55, color: INK }}>
-            &ldquo;Irfan and his team earned high authority backlinks from publications like Reader&rsquo;s Digest and MSN.
-            The web portal&rsquo;s traffic increased by 140% in 3 months, greatly exceeding our goals.&rdquo;
+            “{QUOTES["reem-el-shafaki"]}”
           </blockquote>
           <figcaption style={{ marginTop: 14 }}>
             <SCaps size={10} ls="0.16em" color={INK70}>Reem El Shafaki &middot; Partner, DinarStandard &middot; Dubai</SCaps>

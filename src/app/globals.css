@@ -746,17 +746,35 @@ body > * { position: relative; z-index: 2; }
 }
 
 /* ---- Colophon ----------------------------------------------------------- */
+.colophon-brand {
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(14,13,10,.2);
+}
+.colophon-social {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.colophon-link:hover { text-decoration: underline !important; text-underline-offset: 4px; }
 .grid-colophon {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 20px;
   padding-bottom: 36px;
 }
 @media (min-width: 640px) {
-  .grid-colophon { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .grid-colophon { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 }
 @media (min-width: 1024px) {
-  .grid-colophon { grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr 1fr; gap: 32px; }
+  .grid-colophon { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+}
+/* Keeps the last link in the bottom bar clear of the floating scroll buttons. */
+@media (min-width: 641px) {
+  .colophon-bottom { padding-right: 48px; }
 }
 
 /* ---- Client strip ------------------------------------------------------- */

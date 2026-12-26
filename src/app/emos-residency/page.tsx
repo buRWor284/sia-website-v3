@@ -5,6 +5,7 @@ import { Colophon } from "@/components/bureau";
 import { EmosFamilyBar } from "@/components/EmosFamilyBar";
 import { CALENDLY } from "@/lib/tokens";
 import { EARNED_MEDIA_STATS } from "@/components/emos-platform/landing/content";
+import { QUOTES } from "@/data/testimonial-quotes";
 import "./residency.css";
 
 // EMOS Residency: Irfan embeds inside one company for a set period and builds
@@ -80,9 +81,9 @@ const OUTLETS_A = ["Forbes", "Yahoo", "Business Insider", "MSN", "AOL", "Reader'
 const OUTLETS_B = ["MarketWatch", "Bankrate", "Mashable", "Entrepreneur", "The Mirror", "The Next Web", "GoBankingRates", "Consumer Health Digest"];
 
 const PROOF = [
-  { stat: "0 → 1.5M", label: "Monthly visitors · Ridester", q: "“Syed and the team's expertise at doing customized outreach and earning quality whitehat backlinks day in and day out was critical to our phenomenal success.”", who: "Brett Helling, Ridester", photo: "/assets/testimonials/brett-helling.jpeg", href: "https://www.dmr.agency/case-studies/ridester-seo/" },
-  { stat: "+120%", label: "Organic traffic · Centriq", q: "“Our organic traffic increased by 120%. Our public database clicks grew by 515%. We saw a 6x increase in average daily signups.”", who: "Imani Lea Brown, Centriq", photo: "/assets/testimonials/imani-lea-brown.jpg", href: "https://www.dmr.agency/case-studies/centriq-digital-pr-growth/" },
-  { stat: "+140%", label: "Traffic in 3 months · Dinar Standard", q: "“They earned high-authority backlinks from Reader's Digest and MSN. Traffic increased by 140% in 3 months against a 25%/9-month goal.”", who: "Reem El Shafaki, Dinar Standard", photo: "/assets/testimonials/reem-el-shafaki.jpg", href: "https://www.dmr.agency/case-studies/government-portal-seo/" },
+  { stat: "0 → 1.5M", label: "Monthly visitors · Ridester", q: `“${QUOTES["brett-helling"]}”`, who: "Brett Helling, Ridester", photo: "/assets/testimonials/brett-helling.jpeg", href: "https://www.dmr.agency/case-studies/ridester-seo/" },
+  { stat: "+120%", label: "Organic traffic · Centriq", q: `“${QUOTES["imani-lea-brown"]}”`, who: "Imani Lea Brown, Centriq", photo: "/assets/testimonials/imani-lea-brown.jpg", href: "https://www.dmr.agency/case-studies/centriq-digital-pr-growth/" },
+  { stat: "+140%", label: "Traffic in 3 months · Dinar Standard", q: `“${QUOTES["reem-el-shafaki"]}”`, who: "Reem El Shafaki, Dinar Standard", photo: "/assets/testimonials/reem-el-shafaki.jpg", href: "https://www.dmr.agency/case-studies/government-portal-seo/" },
 ];
 
 function Bar({ n, t, tag }: { n: string; t: string; tag: string }) {

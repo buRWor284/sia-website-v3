@@ -12,68 +12,69 @@ type FooterCol = {
   items: ReadonlyArray<FooterLink>;
 };
 
+// Same groups and names as the top menu (SiteHeader.tsx, NAV). Change one,
+// change the other. No Home link: the logo does that job. (26 Dec 2026)
 const COLS: ReadonlyArray<FooterCol> = [
   {
-    head: "EMOS HQ",
+    head: "Work With Me",
     items: [
-      { label: "EMOS HQ Overview", href: "/emoshq" },
-      { label: "EMOS Platform",   href: "/emos-platform" },
-      { label: "EMOS Academy",    href: "/emos-academy" },
-      { label: "EMOS Residency",  href: "/emos-residency" },
-      { label: "EMOS Curriculum", href: "/resources/emoscurriculum" },
-      { label: "Free Tools",      href: "/tools" },
-      { label: "Subscribe to Platform", href: "/emos-platform/subscribe" },
+      { label: "Fractional CMO", href: "/fractional-cmo" },
+      { label: "DMR.agency ↗",   href: "https://dmr.agency", external: true },
+      { label: "Case Studies ↗", href: "https://dmr.agency/case-studies/", external: true },
+      { label: "Testimonials",   href: "/testimonials" },
+      { label: "Clients",        href: "/clients" },
+      { label: "Compare all options →", href: "/work-with-me" },
     ],
   },
   {
-    head: "Radars",
+    head: "EMOS",
+    items: [
+      { label: "EMOS Academy",    href: "/emos-academy" },
+      { label: "EMOS Platform",   href: "/emos-platform" },
+      { label: "EMOS Residency",  href: "/emos-residency" },
+      { label: "EMOS Curriculum", href: "/resources/emoscurriculum" },
+      { label: "Tour EMOS HQ →",  href: "/emoshq" },
+    ],
+  },
+  {
+    head: "Speaking",
+    items: [
+      { label: "Talks & Formats",  href: "/speaking" },
+      { label: "AI Visibility",    href: "/speaking/ai-visibility" },
+      { label: "Press Kit & PDFs", href: "/press-kit" },
+      { label: "On Stage",         href: "/gallery" },
+    ],
+  },
+  {
+    head: "Tools & Resources",
     items: [
       { label: "Earned Media Radar", href: "/earned-media-radar" },
       { label: "KSA Tourism Radar",  href: "/ksa-tourism-radar" },
       { label: "KSA Retail Radar",   href: "/ksa-retail-radar" },
       { label: "KSA Culture Radar",  href: "/ksa-culture-radar" },
-      { label: "Founder Movers",     href: "/founder-movers" },
-      { label: "Tourism Radar (Arabic)", href: "/ar/ksa-tourism-radar" },
-      { label: "Retail Radar (Arabic)",  href: "/ar/ksa-retail-radar" },
+      { label: "All radars →",       href: "/resources#radars" },
+      { label: "Free tools →",       href: "/tools" },
+      { label: "All resources →",    href: "/resources" },
     ],
   },
   {
-    head: "Work With Me",
+    head: "About",
     items: [
-      { label: "All Ways to Work",     href: "/work-with-me" },
-      { label: "Fractional CMO",       href: "/fractional-cmo" },
-      { label: "Speaking & Workshops", href: "/speaking" },
-      { label: "DMR.agency ↗",         href: "https://dmr.agency", external: true },
-      { label: "EMOS HQ",              href: "/emoshq" },
-      { label: "Case Studies ↗",       href: "https://dmr.agency/case-studies/", external: true },
+      { label: "About Irfan", href: "/about" },
+      { label: "Podcast",     href: "/podcast" },
+      { label: "Ventures",    href: "/ventures" },
+      { label: "Newsletter",  href: "/newsletter" },
+      { label: "Contact",     href: "/contact" },
     ],
   },
-  {
-    head: "Navigate",
-    items: [
-      { label: "Home",       href: "/" },
-      { label: "About",      href: "/about" },
-      { label: "Resources",  href: "/resources" },
-      { label: "Podcast",    href: "/podcast" },
-      { label: "On Stage",   href: "/gallery" },
-      { label: "Press Kit",  href: "/press-kit" },
-      { label: "Ventures",   href: "/ventures" },
-      { label: "Clients",    href: "/clients" },
-      { label: "Testimonials", href: "/testimonials" },
-    ],
-  },
-  {
-    head: "Connect",
-    items: [
-      { label: "Contact",           href: "/contact" },
-      { label: "Newsletter",       href: "/newsletter" },
-      { label: "Twitter / X ↗",    href: "https://x.com/syedirfanajmal",                                    external: true },
-      { label: "LinkedIn ↗",       href: "https://www.linkedin.com/in/syedirfanajmal/",                     external: true },
-      { label: "YouTube ↗",        href: "https://youtube.com/@syedirfanajmal/",                             external: true },
-      { label: "Apple Podcasts ↗", href: "https://podcasts.apple.com/us/podcast/syed-irfan-ajmal/id1347540466", external: true },
-      { label: "Spotify ↗",        href: "https://open.spotify.com/show/4ZUfaOaYVckXQ7Q9JnMS92",   external: true },
-    ],
-  },
+];
+
+const SOCIAL: ReadonlyArray<FooterLink> = [
+  { label: "LinkedIn",       href: "https://www.linkedin.com/in/syedirfanajmal/" },
+  { label: "X",              href: "https://x.com/syedirfanajmal" },
+  { label: "YouTube",        href: "https://youtube.com/@syedirfanajmal/" },
+  { label: "Apple Podcasts", href: "https://podcasts.apple.com/us/podcast/syed-irfan-ajmal/id1347540466" },
+  { label: "Spotify",        href: "https://open.spotify.com/show/4ZUfaOaYVckXQ7Q9JnMS92" },
 ];
 
 const LEGAL = [
@@ -107,7 +108,8 @@ const S = {
     fontSize: 15,
     color: "rgba(14,13,10,.72)",
     lineHeight: 1.5,
-    maxWidth: 320,
+    maxWidth: 620,
+    marginBottom: 0,
   } as React.CSSProperties,
   colHead: {
     fontFamily: "'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace",
@@ -179,15 +181,24 @@ const S = {
 
 export const Colophon = () => (
   <footer className="colophon-footer" style={S.footer}>
-    {/* Grid */}
-    <div className="grid-colophon" style={S.grid}>
-      {/* Brand block */}
+    {/* Bio, with one row of social and podcast links under it */}
+    <div className="colophon-brand">
       <div>
         <div style={S.wordmark}>Syed Irfan Ajmal</div>
         <p style={S.about}>
           Syed Irfan Ajmal is a fractional CMO, author and international speaker who helps companies earn press coverage and get found in AI answers. CEO of <strong>DMR.agency</strong> and founder of <strong>EMOS HQ</strong>.
         </p>
       </div>
+      <ul className="colophon-social" aria-label="Social and podcast links">
+        {SOCIAL.map((l) => (
+          <li key={l.label}>
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className="colophon-link" style={S.link}>{l.label} ↗</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div className="grid-colophon" style={S.grid}>
 
       {/* Link columns */}
       {COLS.map(({ head, items }) => (
@@ -224,7 +235,7 @@ export const Colophon = () => (
       </div>
 
       <div className="colophon-bottom-group" style={S.monoFlex}>
-        <span>SIA[@]SYEDIRFANAJMAL[DOT]COM</span>
+        <a href="mailto:sia@syedirfanajmal.com" className="tap-pad" style={{ color: "inherit", textDecoration: "none", padding: "8px 0" }}>SIA@SYEDIRFANAJMAL.COM</a>
         <a href="/fractional-cmo" style={S.open}>● <Availability /></a>
         <a href="/emos-academy" style={S.open}>● EMOS ACADEMY FOUNDING CLASS · APPLY NOW</a>
       </div>

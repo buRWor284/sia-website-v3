@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EmosFamilyBar } from "@/components/EmosFamilyBar";
 import type { CSSProperties, ReactNode } from "react";
+import { QUOTES } from "@/data/testimonial-quotes";
 import { ZoomShot } from "./ZoomShot";
 import { BUILDER_CREDS, COMPARISON, EARNED_MEDIA_STATS, EMOS_PLATFORM_ONBOARDING_URL, FAQ, PRICE_BOX_ALLOWANCES, type FaqItem } from "./content";
 
@@ -265,7 +266,7 @@ const STEPS: Step[] = [
 const RESULTS = [
   {
     stat: "1.5M", label: "Monthly visitors · Ridester", italic: true,
-    body: "“Syed and the team's expertise at doing customized outreach and earning quality whitehat backlinks ... helping to grow Ridester from zero to 1.5 million monthly visitors.”",
+    body: `“${QUOTES["brett-helling"]}”`,
     who: "Brett Helling, Ridester", href: "https://www.dmr.agency/case-studies/ridester-seo/", wide: false,
   },
   {
@@ -275,7 +276,7 @@ const RESULTS = [
   },
   {
     stat: "+120%", label: "Organic traffic · Centriq", italic: true,
-    body: "“Our organic traffic increased by 120%. ... We saw a 6x increase in average daily signups.”",
+    body: `“${QUOTES["imani-lea-brown"]}”`,
     who: "Imani Lea Brown, Centriq", href: "https://www.dmr.agency/case-studies/centriq-digital-pr-growth/", wide: true,
   },
 ];
@@ -485,9 +486,9 @@ export function PlatformLanding({ signedIn, signedInEmail }: { signedIn: boolean
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${SHOTS}/headshot-192.webp`} alt="Syed Irfan Ajmal" width={96} height={96} loading="lazy" decoding="async" style={{ width: 96, height: 96, objectFit: "cover", border: `1px solid ${INK}`, display: "block" }} />
             <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 22, margin: "16px 0 4px" }}>Syed Irfan Ajmal</p>
-            <p style={{ ...monoSmall, color: INK55, margin: "0 0 16px" }}>Founder, DMR.agency · Builder of EMOS</p>
+            <p style={{ ...monoSmall, color: INK55, margin: "0 0 16px" }}>CEO, DMR.agency · Builder of EMOS</p>
             <p style={{ ...serifBody, lineHeight: 1.6, textWrap: "pretty" }}>
-              I have run earned media for clients through my agency, DMR.agency, since 2013. I have also written for Forbes Middle East, HuffPost and TNW, so I have been the person reading the pitches too. EMOS is that method, turned into steps a founder can run without me.
+              I have run earned media for clients through my agency, DMR.agency, since 2013. I have also written for Forbes Middle East and HuffPost, so I have been the person reading the pitches too. EMOS is that method, turned into steps a founder can run without me.
             </p>
           </div>
 

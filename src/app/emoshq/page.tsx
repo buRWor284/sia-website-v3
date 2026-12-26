@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EARNED_MEDIA_STATS } from "@/components/emos-platform/landing/content";
 import { EmosFamilyBar } from "@/components/EmosFamilyBar";
+import { QUOTES } from "@/data/testimonial-quotes";
 import "./emoshq.css";
 
 // EMOS hub (/emoshq): the one page every emoshq.com visitor lands on.
@@ -645,7 +646,7 @@ export default function EmosHubPage() {
                     Monthly visitors · Ridester
                   </span>
                   <blockquote style={{ margin: "12px 0 0", fontSize: "19px", lineHeight: "1.45", fontStyle: "italic", flex: "1", textWrap: "pretty" }}>
-                    &quot;Syed and the team&apos;s expertise at doing customized outreach and earning quality whitehat backlinks day in and day out was critical to our phenomenal success.&quot;
+                    “{QUOTES["brett-helling"]}”
                   </blockquote>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", borderTop: "1px solid rgba(26,20,16,.15)", paddingTop: "16px", marginTop: "8px" }}>
                     <img src="/assets/testimonials/brett-helling.jpeg" alt="Brett Helling" style={{ width: "44px", height: "44px", objectFit: "cover", border: "1px solid #1a1410", display: "block" }} loading="lazy" />
@@ -670,7 +671,7 @@ export default function EmosHubPage() {
                     Organic traffic · Centriq
                   </span>
                   <blockquote style={{ margin: "12px 0 0", fontSize: "19px", lineHeight: "1.45", fontStyle: "italic", flex: "1", textWrap: "pretty" }}>
-                    &quot;Our organic traffic increased by 120%. Our public database clicks grew by 515%. We saw a 6x increase in average daily signups.&quot;
+                    “{QUOTES["imani-lea-brown"]}”
                   </blockquote>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", borderTop: "1px solid rgba(26,20,16,.15)", paddingTop: "16px", marginTop: "8px" }}>
                     <img src="/assets/testimonials/imani-lea-brown.jpg" alt="Imani Lea Brown" style={{ width: "44px", height: "44px", objectFit: "cover", border: "1px solid #1a1410", display: "block", flex: "0 0 auto" }} loading="lazy" />
@@ -695,7 +696,7 @@ export default function EmosHubPage() {
                     Traffic in 3 months · Dinar Standard
                   </span>
                   <blockquote style={{ margin: "12px 0 0", fontSize: "19px", lineHeight: "1.45", fontStyle: "italic", flex: "1", textWrap: "pretty" }}>
-                    &quot;They earned high-authority backlinks from Reader&apos;s Digest and MSN. Traffic increased by 140% in 3 months against a 25%/9-month goal.&quot;
+                    “{QUOTES["reem-el-shafaki"]}”
                   </blockquote>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", borderTop: "1px solid rgba(26,20,16,.15)", paddingTop: "16px", marginTop: "8px" }}>
                     <img src="/assets/testimonials/reem-el-shafaki.jpg" alt="Reem El Shafaki" style={{ width: "44px", height: "44px", objectFit: "cover", border: "1px solid #1a1410", display: "block", flex: "0 0 auto" }} loading="lazy" />
@@ -763,7 +764,7 @@ export default function EmosHubPage() {
                   EMOS is what I learned sending pitches as an agency operator and reading them as a columnist. The software, the Academy and the Residency are the same method at three distances from me.
                 </blockquote>
                 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55", color: "rgba(26,20,16,.8)", maxWidth: "60ch", textWrap: "pretty" }}>
-                  22 years in business, tech and marketing, the last 13 running DMR.agency. Before that I co-founded an award-winning geo-spatial startup and ran marketing at two self-funded, profitable ventures.
+                  22+ years in business, tech and marketing, the last 13 running DMR.agency. Before that I co-founded an award-winning geo-spatial startup and ran marketing at two self-funded, profitable ventures.
                 </p>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", borderTop: "1px solid #1a1410", borderLeft: "1px solid #1a1410" }}>
                   <div style={{ borderRight: "1px solid #1a1410", borderBottom: "1px solid #1a1410", padding: "20px", display: "flex", flexDirection: "column", gap: "10px" }}>

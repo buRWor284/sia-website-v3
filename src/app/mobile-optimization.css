@@ -107,11 +107,12 @@ img {
 @media (max-width: 640px) {
   .colophon-bottom {
     flex-direction: column !important;
-    align-items: flex-start;
+    align-items: flex-start !important;
     gap: 22px !important;
   }
   .colophon-bottom-group {
     flex-direction: column !important;
+    align-items: flex-start !important;
     gap: 10px !important;
   }
   .colophon-legal {
