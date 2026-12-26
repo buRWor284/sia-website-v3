@@ -553,7 +553,7 @@ const WatchTheWork = () => {
             textDecoration: "none", fontFamily: GROT, fontWeight: 700,
             fontSize: 11.5, letterSpacing: "0.14em", textTransform: "uppercase",
             border: `1px solid ${PAPER}`,
-          }}>Full gallery & playlist ↗</a>
+          }}>All stage photos & videos →</a>
         </div>
 
         {/* Right - main player */}
@@ -874,7 +874,7 @@ const RoomBand = () => (
       <SCaps size={11} ls="0.20em" color={INK55}>The rooms themselves</SCaps>
       <div style={{ flex: 1, height: 1, background: INK35, minWidth: 40 }} />
       <a href="/gallery" style={{ fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: INK, textDecoration: "underline", textUnderlineOffset: 3 }}>
-        See the full gallery &rarr;
+        All stage photos &amp; videos &rarr;
       </a>
     </div>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>

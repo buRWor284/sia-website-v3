@@ -47,7 +47,7 @@ const NAV: ReadonlyArray<NavNode> = [
     { label: "Talks & Formats", href: "/speaking" },
     { label: "Main talk: AI Visibility", href: "/speaking/ai-visibility" },
     { label: "Press Kit & PDFs", href: "/press-kit" },
-    { label: "Gallery", href: "/gallery" },
+    { label: "On Stage: Photos & Videos", href: "/gallery" },
   ]},
   { label: "Tools & Resources", href: "/resources", groups: [
     { head: "Radars", items: [
@@ -71,7 +71,7 @@ const NAV: ReadonlyArray<NavNode> = [
     ]},
   ]},
   { label: "About", href: "/about", children: [
-    { label: "About Overview", href: "/about" }, { label: "Podcast", href: "/podcast" },
+    { label: "About Irfan", href: "/about" }, { label: "Podcast", href: "/podcast" },
     { label: "Ventures", href: "/ventures" }, { label: "Newsletter", href: "/newsletter" },
   ]},
   { label: "Contact", href: "/contact" },

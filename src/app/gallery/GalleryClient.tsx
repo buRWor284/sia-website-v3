@@ -8,9 +8,10 @@ import {
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type ItemType   = "speaking" | "travel" | "friends" | "hobbies";
-type PhotoItem  = { format: "photo";  type: ItemType; country: string | null; src: string; cap: string; venue: string; featured?: boolean };
-type VideoItem  = { format: "video";  type: ItemType; country: string | null; id: string; title: string; where: string; startAt?: number };
+// Speaking only since 26 Dec 2026 (Irfan). Personal photos live in "Off the desk"
+// on /about: the Bali mall, Forbes ME visit, Irfan Khairi and wall climbing moved there.
+type PhotoItem  = { format: "photo";  country: string | null; src: string; cap: string; venue: string; featured?: boolean; pos?: string };
+type VideoItem  = { format: "video";  country: string | null; id: string; title: string; where: string; startAt?: number };
 type GalleryItem = PhotoItem | VideoItem;
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -20,41 +21,37 @@ const GA = (f: string) => `/assets/gallery/${f}`;
 const ALL_ITEMS: ReadonlyArray<GalleryItem> = [
 
   // ── FEATURED ───────────────────────────────────────────────────────────────
-  { format:"photo", type:"travel", country:"Indonesia", src:GA("bali-galleria.jpg"), cap:"Mal Bali Galleria. Last-minute visa, 24 hours of flights, straight into delivering a workshop at DMSS, then finally a moment to breathe. Two hours later I flew to Dubai for another one.", venue:"Bali, 2017", featured:true },
-
-  // ── SPEAKING · UAE (3 curated) ────────────────────────────────────────────
-  { format:"photo", type:"speaking", country:"UAE", src:GA("mps-banner.jpg"),      cap:'MPS2016, "Personal Branding for Founders"',       venue:"Dubai, Oct 2016"     },
-  { format:"photo", type:"speaking", country:"UAE", src:GA("atm-dubai-panel.jpg"), cap:"Panel, Marketing to the Modern Muslim Traveller", venue:"ATM Dubai, Apr 2018" },
-  { format:"photo", type:"speaking", country:"UAE", src:GA("astrolabs-1.jpg"),     cap:"Astrolabs, Growth Hacking Your Brand",            venue:"Dubai, Oct 2016"     },
   // The ATM crowd frame is a SECOND ATM image and does not replace atm-dubai-panel
-  // above. The panel photo proves the format, this one proves the room. Its date is
+  // below. The panel photo proves the format, this one proves the room. Its date is
   // legible on the stage branding in frame. No headcount: you cannot count a hall
   // from one camera angle.
-  { format:"photo", type:"speaking", country:"UAE", src:GA("atm-dubai-crowd.jpg"),  cap:"The room at Arabian Travel Market",              venue:"ATM Dubai, Apr 2018" },
+  { format:"photo", country:"UAE", src:GA("atm-dubai-crowd.jpg"), cap:"Arabian Travel Market, Dubai. I was on the panel about marketing to the modern Muslim traveller.", venue:"ATM Dubai, Apr 2018", featured:true },
 
-  // ── SPEAKING · INDONESIA (1 curated) ──────────────────────────────────────
-  { format:"photo", type:"speaking", country:"Indonesia", src:GA("dmss-bali.jpg"), cap:"Media Hacks workshop", venue:"DMSS, Bali, Oct 2017" },
+  // ── SPEAKING · UAE (3 curated) ────────────────────────────────────────────
+  { format:"photo", country:"UAE", src:GA("mps-banner.jpg"),      cap:'MPS2016, "Personal Branding for Founders"',       venue:"Dubai, Oct 2016", pos:"left center" },
+  { format:"photo", country:"UAE", src:GA("atm-dubai-panel.jpg"), cap:"Panel, Marketing to the Modern Muslim Traveller", venue:"ATM Dubai, Apr 2018" },
+  { format:"photo", country:"UAE", src:GA("astrolabs-1.jpg"),     cap:"Astrolabs, Growth Hacking Your Brand",            venue:"Dubai, Oct 2016"     },
+
+  // ── SPEAKING · INDONESIA (2) ──────────────────────────────────────
+  { format:"photo", country:"Indonesia", src:GA("dmss-bali.jpg"), cap:"Media Hacks workshop", venue:"DMSS, Bali, Oct 2017" },
+  { format:"photo", country:"Indonesia", src:GA("dmss-group-pano.jpg"), cap:"Speakers and attendees, group photo", venue:"DMSS, Bali, Oct 2017" },
 
   // ── SPEAKING · MALAYSIA (4, added 2026-07-31) ────────────────────────
   // The first Malaysian SPEAKING photos this gallery has ever carried. Malaysia
-  // previously appeared only under hobbies, via the wall-climbing frames.
+  // previously appeared only through the wall-climbing photos, now on /about.
   //
   // These are frames from the workshop video, not photographs shot in the room.
   // Unretouched, not upscaled, 1280x720 out of a 1280x720 source. Venue and city are
   // both provable from the picture: the roll-up banner in frame reads "MaGIC,
   // Building Great Entrepreneurs, www.mymagic.my, #MAGICCYBERJAYA".
-  { format:"photo", type:"speaking", country:"Malaysia", src:GA("magic-malaysia-1.jpg"), cap:"Personal branding workshop at MaGIC",    venue:"MaGIC Cyberjaya, 2019" },
-  { format:"photo", type:"speaking", country:"Malaysia", src:GA("magic-malaysia-2.jpg"), cap:"Mid session, MaGIC Cyberjaya",           venue:"MaGIC Cyberjaya, 2019" },
-  { format:"photo", type:"speaking", country:"Malaysia", src:GA("magic-malaysia-3.jpg"), cap:"MaGIC, with attendees in the front row", venue:"MaGIC Cyberjaya, 2019" },
-  { format:"photo", type:"speaking", country:"Malaysia", src:GA("magic-malaysia-4.jpg"), cap:"MaGIC, Building Great Entrepreneurs",    venue:"MaGIC Cyberjaya, 2019" },
-
-  // ── TRAVEL (2 curated) ────────────────────────────────────────────────────
-  { format:"photo", type:"travel", country:"UAE",       src:GA("forbes-me-visit.jpg"), cap:"At Forbes Middle East, APH",     venue:"Dubai"          },
-  { format:"photo", type:"travel", country:"Indonesia", src:GA("dmss-group-pano.jpg"), cap:"DMSS Bali 2017, group panorama", venue:"Bali, Oct 2017" },
+  { format:"photo", country:"Malaysia", src:GA("magic-malaysia-1.jpg"), cap:"Personal branding workshop at MaGIC",    venue:"MaGIC Cyberjaya, 2019" },
+  { format:"photo", country:"Malaysia", src:GA("magic-malaysia-2.jpg"), cap:"Mid session, MaGIC Cyberjaya",           venue:"MaGIC Cyberjaya, 2019" },
+  { format:"photo", country:"Malaysia", src:GA("magic-malaysia-3.jpg"), cap:"MaGIC, with attendees in the front row", venue:"MaGIC Cyberjaya, 2019" },
+  { format:"photo", country:"Malaysia", src:GA("magic-malaysia-4.jpg"), cap:"MaGIC, Building Great Entrepreneurs",    venue:"MaGIC Cyberjaya, 2019" },
 
   // ── SPEAKING · PAKISTAN (2 curated, placed mid-gallery) ───────────────────
-  { format:"photo", type:"speaking", country:"Pakistan", src:GA("empower-pakistan.jpg"), cap:"Empower Pakistan, World Bank Group", venue:"Pakistan" },
-  { format:"photo", type:"speaking", country:"Pakistan", src:GA("startup-grind.jpg"),    cap:"Startup Grind, Powered by Google",  venue:"Peshawar" },
+  { format:"photo", country:"Pakistan", src:GA("empower-pakistan.jpg"), cap:"Empower Pakistan, World Bank Group", venue:"Pakistan" },
+  { format:"photo", country:"Pakistan", src:GA("startup-grind.jpg"),    cap:"Startup Grind, Powered by Google",  venue:"Peshawar" },
   // ── DURSHAL (4, added 2026-07-31) ────────────────────────────────
   // Frames from the Urdu personal branding workshop video. NO venue branding appears
   // anywhere in 78 minutes of that footage, so unlike MaGIC the room cannot prove
@@ -67,25 +64,18 @@ const ALL_ITEMS: ReadonlyArray<GalleryItem> = [
   // is this Durshal one. He believes a DYS photograph exists somewhere. If it turns up
   // it belongs here, and DYS is the better-evidenced event of the two: its year, city,
   // format and topic all come from his own World Bank post of 26 April 2017.
-  { format:"photo", type:"speaking", country:"Pakistan", src:GA("durshal-peshawar-1.jpg"), cap:"The room, personal branding workshop", venue:"Durshal Peshawar, Aug 2018" },
-  { format:"photo", type:"speaking", country:"Pakistan", src:GA("durshal-peshawar-2.jpg"), cap:"Attendees during the session",         venue:"Durshal Peshawar, Aug 2018" },
-  { format:"photo", type:"speaking", country:"Pakistan", src:GA("durshal-peshawar-3.jpg"), cap:"Workshop audience",                    venue:"Durshal Peshawar, Aug 2018" },
-  { format:"photo", type:"speaking", country:"Pakistan", src:GA("durshal-peshawar-4.jpg"), cap:"Mid session at Durshal",               venue:"Durshal Peshawar, Aug 2018" },
-
-  // ── FRIENDS (1 curated) ───────────────────────────────────────────────────
-  { format:"photo", type:"friends", country:"UAE", src:GA("with-irfan-khairi.jpg"), cap:"With Irfan Khairi, founder of IK Institute", venue:"Dubai" },
-
-  // ── HOBBIES (2 curated) ───────────────────────────────────────────────────
-  { format:"photo", type:"hobbies", country:"Malaysia", src:GA("wall-climbing-malaysia-1.jpg"), cap:"Wall climbing, indoor route", venue:"Malaysia" },
-  { format:"photo", type:"hobbies", country:"Malaysia", src:GA("wall-climbing-malaysia-2.jpg"), cap:"Wall climbing, top rope",     venue:"Malaysia" },
+  { format:"photo", country:"Pakistan", src:GA("durshal-peshawar-1.jpg"), cap:"The room, personal branding workshop", venue:"Durshal Peshawar, Aug 2018" },
+  { format:"photo", country:"Pakistan", src:GA("durshal-peshawar-2.jpg"), cap:"Attendees during the session",         venue:"Durshal Peshawar, Aug 2018" },
+  { format:"photo", country:"Pakistan", src:GA("durshal-peshawar-3.jpg"), cap:"Workshop audience",                    venue:"Durshal Peshawar, Aug 2018" },
+  { format:"photo", country:"Pakistan", src:GA("durshal-peshawar-4.jpg"), cap:"Mid session at Durshal",               venue:"Durshal Peshawar, Aug 2018" },
 
   // ── VIDEOS ────────────────────────────────────────────────────────────────
-  { format:"video", type:"speaking", country:"UAE",       id:"uSn4s5ZbJcQ", title:"Panel · Marketing to the Modern Muslim Traveller", where:"ATM Dubai, UAE · April 2018",    startAt:743 },
-  { format:"video", type:"speaking", country:"UAE",       id:"2mJ3o2LyWAc", title:"Media Hacks · Free Publicity Online",              where:"IN5, Dubai, UAE · 2018"          },
-  { format:"video", type:"speaking", country:"Malaysia",  id:"50SIoLI-TW4", title:"Digital Marketing Workshop @ MaGIC",               where:"Cyberjaya, Malaysia · 2019"      },
-  { format:"video", type:"speaking", country:"Indonesia", id:"OwQpDj4c1LE", title:"DMSS Conference · Media Hacks workshop",           where:"Bali, Indonesia · October 2017"  },
-  { format:"video", type:"speaking", country:"Pakistan",  id:"rRUS5dlJdc4", title:"Personal Branding Workshop",                       where:"Durshal, KP, Pakistan"           },
-  { format:"video", type:"speaking", country:null,        id:"zBUeBo4srpA", title:"Writing Your Way to Success",                      where:"20-min webinar · 3 case studies" },
+  { format:"video", country:"UAE",       id:"uSn4s5ZbJcQ", title:"Panel · Marketing to the Modern Muslim Traveller", where:"ATM Dubai, UAE · April 2018",    startAt:743 },
+  { format:"video", country:"UAE",       id:"2mJ3o2LyWAc", title:"Media Hacks · Free Publicity Online",              where:"IN5, Dubai, UAE · 2018"          },
+  { format:"video", country:"Malaysia",  id:"50SIoLI-TW4", title:"Digital Marketing Workshop @ MaGIC",               where:"Cyberjaya, Malaysia · 2019"      },
+  { format:"video", country:"Indonesia", id:"OwQpDj4c1LE", title:"DMSS Conference · Media Hacks workshop",           where:"Bali, Indonesia · October 2017"  },
+  { format:"video", country:"Pakistan",  id:"rRUS5dlJdc4", title:"Personal Branding Workshop",                       where:"Durshal, KP, Pakistan"           },
+  { format:"video", country:null,        id:"zBUeBo4srpA", title:"Writing Your Way to Success",                      where:"20-min webinar · 3 case studies" },
 ];
 
 const PLAYLIST    = "https://www.youtube.com/watch?v=9Zn9TE6Nz6Y&list=PLY3hQIOPokONs4kpRS0d9rLQ6gjv6Hlij";
@@ -105,8 +95,8 @@ const NUM_WORDS: Record<number, string> = {
 };
 const toWord = (n: number) => NUM_WORDS[n] ?? String(n);
 
-const FILTER_TYPES     = ["Speaking", "Travel", "Hobbies", "Friends"] as const;
-const FILTER_COUNTRIES = ["UAE", "Pakistan", "Indonesia", "Malaysia", "USA", "Turkey", "Denmark", "Sweden", "Germany"] as const;
+// Built from the items, so no filter or count can promise a country that has nothing in it.
+const COUNTRIES = [...new Set(ALL_ITEMS.map(i => i.country).filter((c): c is string => c !== null))];
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 // 5-col grid: auto | 1px rule | 1fr | 1px rule | auto
@@ -116,15 +106,15 @@ const Hero = () => {
   return (
     <div className="gallery-hero">
       {/* Ghost background word */}
-      <div aria-hidden className="gallery-hero-bg" style={{ fontFamily: GROT }}>GALLERY</div>
+      <div aria-hidden className="gallery-hero-bg" style={{ fontFamily: GROT }}>ON STAGE</div>
 
       {/* Left · stats */}
       <div className="gallery-hero-left">
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           {[
-            { num: "3", label: "Continents" },
-            { num: "9", label: "Countries" },
-            { num: String(TOTAL_PHOTOS + TOTAL_VIDEOS), label: "Moments captured" },
+            { num: String(TOTAL_PHOTOS), label: "Photos" },
+            { num: String(TOTAL_VIDEOS), label: "Videos" },
+            { num: String(COUNTRIES.length), label: "Countries" },
           ].map(s => (
             <div key={s.label}>
               <div style={{
@@ -148,7 +138,7 @@ const Hero = () => {
       {/* Centre · headline */}
       <div className="gallery-hero-main">
         <SCaps size={9.5} ls="0.24em" color={INK55}>
-          A visual record &nbsp;·&nbsp; On stage &amp; on the road
+          Talks &nbsp;·&nbsp; Panels &nbsp;·&nbsp; Workshops
         </SCaps>
         <h1 style={{
           margin: 0,
@@ -156,9 +146,9 @@ const Hero = () => {
           fontSize: "clamp(22px,3.2vw,40px)",
           color: INK, lineHeight: 1.02, letterSpacing: "-0.02em",
         }}>
-          {toWord(TOTAL_PHOTOS)} photographs.<br />
+          On stage.<br />
           <em style={{ fontStyle: "italic", fontWeight: 600 }}>
-            {toWord(TOTAL_VIDEOS)} reels. Three continents.
+            {toWord(TOTAL_PHOTOS)} photos, {toWord(TOTAL_VIDEOS).toLowerCase()} videos.
           </em>
         </h1>
         <p style={{
@@ -166,7 +156,7 @@ const Hero = () => {
           fontFamily: SERIF, fontStyle: "italic", fontSize: 14.5,
           color: INK70, lineHeight: 1.4,
         }}>
-          Speaking engagements, travel, and the people in between. 2014 to 2018.
+          The rooms, the panels and the people in them, from Dubai to Bali.
         </p>
       </div>
 
@@ -176,9 +166,10 @@ const Hero = () => {
       {/* Right · locations */}
       <div className="gallery-hero-right">
         {[
-          { city: "Dubai",    sub: "UAE · 2016 to 2018"      },
-          { city: "Bali",     sub: "Indonesia · 2017"      },
-          { city: "Peshawar", sub: "Pakistan · 2014 to 2015" },
+          { city: "Dubai",     sub: "UAE"       },
+          { city: "Bali",      sub: "Indonesia" },
+          { city: "Cyberjaya", sub: "Malaysia"  },
+          { city: "Peshawar",  sub: "Pakistan"  },
         ].map(loc => (
           <div key={loc.city} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <span style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 16, color: INK, lineHeight: 1, letterSpacing: "-0.01em" }}>
@@ -196,7 +187,6 @@ const Hero = () => {
 // Light (PAPER) background, ink-bordered chips, active = ink fill.
 
 type FilterBarProps = {
-  activeTypes:     string[];  setActiveTypes:     (v: string[]) => void;
   activeCountries: string[];  setActiveCountries: (v: string[]) => void;
   activeFormats:   string[];  setActiveFormats:   (v: string[]) => void;
   filteredCount:   number;
@@ -208,20 +198,18 @@ function toggle(arr: string[], val: string): string[] {
 }
 
 const FilterBar = ({
-  activeTypes, setActiveTypes,
   activeCountries, setActiveCountries,
   activeFormats, setActiveFormats,
   filteredCount, totalCount,
 }: FilterBarProps) => {
-  const hasFilters = activeTypes.length > 0 || activeCountries.length > 0 || activeFormats.length > 0;
+  const hasFilters = activeCountries.length > 0 || activeFormats.length > 0;
 
-  const chipSt = (active: boolean, dim: boolean): React.CSSProperties => ({
+  const chipSt = (active: boolean): React.CSSProperties => ({
     padding: "5px 12px",
     background: active ? INK : "transparent",
     color: active ? PAPER : INK,
     border: `1px solid ${INK}`,
-    opacity: dim ? 0.38 : 1,
-    cursor: dim ? "default" : "pointer",
+    cursor: "pointer",
     fontFamily: GROT, fontWeight: 700, fontSize: 10,
     letterSpacing: "0.12em", textTransform: "uppercase" as const,
     transition: "background 0.12s, color 0.12s",
@@ -238,31 +226,14 @@ const FilterBar = ({
     <div className="gallery-filter-bar">
       <div className="gallery-filter-groups">
 
-        {/* Type */}
-        <div className="gallery-filter-group">
-          <span style={labelSt}>Type</span>
-          {FILTER_TYPES.map(t => {
-            const val    = t.toLowerCase() as ItemType;
-            const active = activeTypes.includes(val);
-            const dim    = !ALL_ITEMS.some(i => i.type === val);
-            return (
-              <button key={t} style={chipSt(active, dim)}
-                onClick={() => !dim && setActiveTypes(toggle(activeTypes, val))}>
-                {t}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Country */}
         <div className="gallery-filter-group">
           <span style={labelSt}>Country</span>
-          {FILTER_COUNTRIES.map(c => {
+          {COUNTRIES.map(c => {
             const active = activeCountries.includes(c);
-            const dim    = !ALL_ITEMS.some(i => i.country === c);
             return (
-              <button key={c} style={chipSt(active, dim)}
-                onClick={() => !dim && setActiveCountries(toggle(activeCountries, c))}>
+              <button key={c} style={chipSt(active)} aria-pressed={active}
+                onClick={() => setActiveCountries(toggle(activeCountries, c))}>
                 {c}
               </button>
             );
@@ -273,7 +244,7 @@ const FilterBar = ({
         <div className="gallery-filter-group">
           <span style={labelSt}>Format</span>
           {([ ["Photos", "photo"], ["Videos", "video"] ] as const).map(([label, val]) => (
-            <button key={val} style={chipSt(activeFormats.includes(val), false)}
+            <button key={val} style={chipSt(activeFormats.includes(val))} aria-pressed={activeFormats.includes(val)}
               onClick={() => setActiveFormats(toggle(activeFormats, val))}>
               {label}
             </button>
@@ -293,7 +264,7 @@ const FilterBar = ({
         </SCaps>
         {hasFilters && (
           <button
-            onClick={() => { setActiveTypes([]); setActiveCountries([]); setActiveFormats([]); }}
+            onClick={() => { setActiveCountries([]); setActiveFormats([]); }}
             style={{
               padding: "4px 12px", background: "transparent",
               color: INK55, border: `1px solid rgba(26,20,16,.3)`,
@@ -324,7 +295,7 @@ const FeaturedPhotoCard = ({ p }: { p: PhotoItem }) => (
     }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={p.src} alt={p.cap} loading="lazy"
-        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", minHeight: "100%", objectFit: "cover", objectPosition: p.pos, display: "block" }} />
     </div>
     <div style={{
       padding: "24px 28px",
@@ -340,6 +311,8 @@ const FeaturedPhotoCard = ({ p }: { p: PhotoItem }) => (
   </div>
 );
 
+// Photos are absolute with a minHeight because the phone-wide "img { height: auto }"
+// rule used to leave a black gap under each one.
 // Regular photo card
 const PhotoCard = ({ p }: { p: PhotoItem }) => (
   <div style={{
@@ -352,7 +325,7 @@ const PhotoCard = ({ p }: { p: PhotoItem }) => (
     }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={p.src} alt={p.cap} loading="lazy"
-        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", minHeight: "100%", objectFit: "cover", objectPosition: p.pos, display: "block" }} />
     </div>
     <div style={{
       padding: "8px 4px 2px",
@@ -397,11 +370,11 @@ const VideoReelPlayer = ({ videos }: { videos: VideoItem[] }) => {
             margin: 0, fontFamily: SERIF, fontWeight: 700,
             fontSize: "clamp(22px, 3vw, 32px)", color: PAPER, lineHeight: 1.0, letterSpacing: "-0.02em",
           }}>
-            Six reels<br />
-            <span style={{ fontStyle: "italic", color: YEL }}>from the road.</span>
+            Watch<br />
+            <span style={{ fontStyle: "italic", color: YEL }}>the talks.</span>
           </h3>
           <p style={{ marginTop: 10, fontFamily: SERIF, fontSize: 13.5, color: "rgba(250,250,250,.6)", lineHeight: 1.45 }}>
-            Click any reel to play.
+            Click any video to play.
           </p>
         </div>
 
@@ -459,7 +432,7 @@ const VideoReelPlayer = ({ videos }: { videos: VideoItem[] }) => {
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ display: "inline-block", width: 9, height: 9, borderRadius: "50%", background: YEL }} />
             <SCaps size={10} ls="0.18em" color="rgba(250,250,250,.85)">
-              Now playing · Reel № {String(active + 1).padStart(2, "0")}
+              Now playing · Video № {String(active + 1).padStart(2, "0")}
             </SCaps>
           </div>
         </div>
@@ -502,18 +475,10 @@ const GalleryBody = ({ videos, photos }: { videos: VideoItem[]; photos: PhotoIte
   return (
     <div style={{ background: PAPER }}>
 
-      {/* Video reel player */}
-      {videos.length > 0 && (
-        <div className="gallery-grid-section">
-          <SectionLabel dotColor={YEL} label="Reels" count={videos.length} />
-          <VideoReelPlayer videos={videos} />
-        </div>
-      )}
-
-      {/* Photos in scrollable container */}
+      {/* Photos first: the videos also play on /speaking */}
       {regularPhotos.length > 0 && (
-        <div className="gallery-grid-section" style={{ paddingTop: videos.length > 0 ? 0 : undefined }}>
-          <SectionLabel dotColor={INK} label="Photographs" count={regularPhotos.length} />
+        <div className="gallery-grid-section">
+          <SectionLabel dotColor={INK} label="Photos" count={regularPhotos.length} />
           <div style={{
             maxHeight: 720, overflowY: "auto",
             border: `1px solid ${INK}`, padding: 14, background: PAPER,
@@ -522,6 +487,14 @@ const GalleryBody = ({ videos, photos }: { videos: VideoItem[]; photos: PhotoIte
               {regularPhotos.map((p, i) => <PhotoCard key={i} p={p} />)}
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Video reel player */}
+      {videos.length > 0 && (
+        <div className="gallery-grid-section" style={{ paddingTop: regularPhotos.length > 0 ? 0 : undefined }}>
+          <SectionLabel dotColor={YEL} label="Videos" count={videos.length} />
+          <VideoReelPlayer videos={videos} />
         </div>
       )}
 
@@ -568,20 +541,17 @@ const BookCTA = () => (
 // ─── Root ─────────────────────────────────────────────────────────────────────
 
 export default function GalleryClient() {
-  const [activeTypes,     setActiveTypes]     = useState<string[]>([]);
   const [activeCountries, setActiveCountries] = useState<string[]>([]);
   const [activeFormats,   setActiveFormats]   = useState<string[]>([]);
 
   const filtered = useMemo(() => ALL_ITEMS.filter(item => {
-    const tMatch = activeTypes.length     === 0 || activeTypes.includes(item.type);
     const cMatch = activeCountries.length === 0 || activeCountries.includes(item.country ?? "");
     const fMatch = activeFormats.length   === 0 || activeFormats.includes(item.format);
-    return tMatch && cMatch && fMatch;
-  }), [activeTypes, activeCountries, activeFormats]);
+    return cMatch && fMatch;
+  }), [activeCountries, activeFormats]);
 
   const photos     = filtered.filter((i): i is PhotoItem => i.format === "photo");
   const videos     = filtered.filter((i): i is VideoItem => i.format === "video");
-  const hasFilters = activeTypes.length > 0 || activeCountries.length > 0 || activeFormats.length > 0;
 
   // Separate featured from filtered for layout ordering
   const featuredPhoto = photos.find(p => p.featured);
@@ -598,7 +568,6 @@ export default function GalleryClient() {
       )}
 
       <FilterBar
-        activeTypes={activeTypes}         setActiveTypes={setActiveTypes}
         activeCountries={activeCountries} setActiveCountries={setActiveCountries}
         activeFormats={activeFormats}     setActiveFormats={setActiveFormats}
         filteredCount={filtered.length}

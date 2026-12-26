@@ -5,12 +5,12 @@ import GalleryClient from "./GalleryClient";
 import { ScrollButtons } from "@/components/ScrollButtons";
 
 export const metadata: Metadata = {
-  title: "Gallery · Speaking, Conferences & Travel",
+  title: "On Stage · Speaking Photos & Videos",
   description:
-    "Photos from international conferences, keynotes, workshops, and travels — Dubai, Bali, Copenhagen, and beyond.",
+    "Photos and videos of Syed Irfan Ajmal speaking: talks, panels and workshops in Dubai, Bali, Cyberjaya and Peshawar.",
   openGraph: {
-    title: "Gallery · Speaking, Conferences & Travel",
-    description: "Speaking, conferences, and travel photos from around the world.",
+    title: "On Stage · Speaking Photos & Videos",
+    description: "Talks, panels and workshops in Dubai, Bali, Cyberjaya and Peshawar.",
   },
   alternates: { canonical: "/gallery" },
 };
@@ -21,9 +21,9 @@ export default function GalleryPage() {
       <PageSchema
         type="CollectionPage"
         path="/gallery"
-        name="Gallery · Speaking, Conferences & Travel"
+        name="On Stage · Speaking Photos & Videos"
         description={metadata.description as string}
-        crumbs={[{ name: "Gallery", path: "/gallery" }]}
+        crumbs={[{ name: "On Stage", path: "/gallery" }]}
       />
       <GalleryClient />
       <Subscriptions sectionNumber="04" />

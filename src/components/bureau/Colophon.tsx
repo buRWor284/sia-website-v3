@@ -55,7 +55,7 @@ const COLS: ReadonlyArray<FooterCol> = [
       { label: "About",      href: "/about" },
       { label: "Resources",  href: "/resources" },
       { label: "Podcast",    href: "/podcast" },
-      { label: "Gallery",    href: "/gallery" },
+      { label: "On Stage",   href: "/gallery" },
       { label: "Press Kit",  href: "/press-kit" },
       { label: "Ventures",   href: "/ventures" },
       { label: "Clients",    href: "/clients" },

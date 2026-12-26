@@ -6,7 +6,7 @@ import { ScrollButtons } from "@/components/ScrollButtons";
 export const metadata: Metadata = {
   title: "About · Career, Press & Recognitions",
   description:
-    "From bootstrapping a remote agency in 2013 to fractional CMO, international speaker, and Forbes contributor. Career, press mentions, and recognitions.",
+    "From bootstrapping a remote agency in 2013 to fractional CMO, international speaker, and Forbes Middle East contributor. Career, press mentions, and recognitions.",
   openGraph: {
     title: "About Syed Irfan Ajmal",
     description: "Career chronicle, press, and recognitions of a fractional CMO, speaker, and earned-media strategist.",
@@ -162,7 +162,7 @@ const TESTIMONIALS: ReadonlyArray<Testi> = [
 const PRESS_NAMES: ReadonlyArray<string> = [
   "Forbes", "Harvard Business Review", "HuffPost", "Entrepreneur", "Reader's Digest",
   "The Next Web (TNW)", "CNET", "Virgin Startup", "Google Business Group",
-  "SEMrush", "Search Engine Journal", "SERPed", "Business.com", "Spin Sucks", "GrowMap",
+  "SEMrush", "Search Engine Watch", "SERPed", "Business.com", "Spin Sucks", "GrowMap",
   "Aurora", "The World Bank Blog",
 ];
 
@@ -178,6 +178,7 @@ type MediaItem = {
   fixedH?: number;   // when set, overrides flex:1 and locks to this exact height
   badge?: string;
   country?: string;
+  pos?: string;      // objectPosition, when the centre crop cuts a face
 };
 
 // Gallery: abroad photos. Reels separated, Sweden photos in different rows.
@@ -256,6 +257,17 @@ const OFF_DESK: ReadonlyArray<MediaItem> = [
     badge: "Reel 02",
     country: "MY",
   },
+  // Rows 4 and 5: moved here from /gallery on 26 Dec 2026, when it became speaking only
+  { src: "/assets/gallery/bali-galleria.jpg", cap: "Two hours before flying on to Dubai", sub: "Bali, 2017",
+    col: "span 3", row: "span 1", minH: 280, country: "ID", pos: "center 40%" },
+  { src: "/assets/gallery/forbes-me-visit.jpg", cap: "At Forbes Middle East", sub: "Dubai",
+    col: "span 3", row: "span 1", minH: 280, country: "AE", pos: "center 45%" },
+  { src: "/assets/gallery/with-irfan-khairi.jpg", cap: "With Irfan Khairi, founder of IK Institute", sub: "Dubai",
+    col: "span 6", row: "span 1", minH: 280, country: "AE" },
+  { src: "/assets/gallery/wall-climbing-malaysia-1.jpg", cap: "Wall climbing, indoor route", sub: "Malaysia",
+    col: "span 6", row: "span 1", minH: 280, country: "MY", pos: "center 20%" },
+  { src: "/assets/gallery/wall-climbing-malaysia-2.jpg", cap: "Wall climbing, top rope", sub: "Malaysia",
+    col: "span 6", row: "span 1", minH: 280, country: "MY" },
 ];
 
 
@@ -314,7 +326,7 @@ const STATS = [
   { num: "Est. 2004", label: "In practice", sub: "US remote clients from day one" },
   { num: "SE · DK · SV", label: "Countries, lived and worked", sub: "Peshawar and Islamabad now" },
   { num: "300+", label: "Clients served", sub: "USA · EU · MENA · APAC" },
-  { num: "100+", label: "Major bylines & citations", sub: "Forbes · HBR · HuffPost · and more" },
+  { num: "100+", label: "Major bylines & citations", sub: "Forbes ME · HuffPost · HBR case study" },
 ] as const;
 
 const StatsStrip = () => (
@@ -415,7 +427,7 @@ const PreAgency = () => (
 // ─── § B · Press Archive ──────────────────────────────────────────────────────
 
 const PressArchive = () => (
-  <section className="sx" style={{ background: INK, paddingTop: 72, paddingBottom: 72 }}>
+  <section id="press" className="sx" style={{ scrollMarginTop: 110, background: INK, paddingTop: 72, paddingBottom: 72 }}>
     <SectionMast n="B" label="Where the work has been read · Bylines & citations" dark />
 
     <div className="grid-intro" style={{ marginBottom: 48 }}>
@@ -429,7 +441,7 @@ const PressArchive = () => (
         </span>
       </h2>
       <p style={{ margin: 0, fontFamily: SERIF, fontSize: 18, color: "rgba(250,250,250,.65)", lineHeight: 1.55, maxWidth: 520 }}>
-        100+ bylines and citations across global business, technology, marketing,
+        100+ bylines, quotes and mentions across global business, technology, marketing,
         and development — including a print spread in Forbes Middle East.
       </p>
     </div>
@@ -654,8 +666,8 @@ const OffTheDesk = () => (
         </span>
       </h2>
       <p style={{ margin: 0, fontFamily: SERIF, fontSize: 18, color: INK70, lineHeight: 1.55, maxWidth: 520 }}>
-        Stockholm, Copenhagen, Istanbul, Kuala Lumpur, California. Filed as
-        they were lived.
+        Stockholm, Copenhagen, Istanbul, Bali, Dubai, Kuala Lumpur, California.
+        Filed as they were lived.
       </p>
     </div>
 
@@ -708,7 +720,7 @@ const OffTheDesk = () => (
                   objectFit: "cover",
                   display: "block",
                   // Istanbul: shift up to show face; default: center
-                  objectPosition: p.badge === "Istanbul" ? "center 15%" : "center center",
+                  objectPosition: p.pos ?? (p.badge === "Istanbul" ? "center 15%" : "center center"),
                 }}
               />
             )}
