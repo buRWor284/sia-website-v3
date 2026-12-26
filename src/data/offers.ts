@@ -2,6 +2,8 @@
 // homepage section 04 and /work-with-me, so the two never list different offers.
 // Prices are only the ones already public on each offer's own page: change them
 // there and here together.
+// DMR: Earned Media Booster, $449 per live placement, 10 minimum
+// (dmr.agency/earned-media-booster, checked 26 Dec 2026).
 
 export type OfferLine = { label: string; text: string; href?: string };
 
@@ -62,7 +64,7 @@ export const OFFERS: ReadonlyArray<Offer> = [
       { label: "SEO-PR:", text: "earn coverage and links." },
       { label: "Content marketing:", text: "planned, written and published." },
     ],
-    price: "Price on request",
+    price: "From $4,490 (10 placements)",
     cta: "Visit DMR.agency",
     href: "https://dmr.agency",
     external: true,
