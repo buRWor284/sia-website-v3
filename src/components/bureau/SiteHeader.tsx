@@ -75,13 +75,13 @@ const NAV: ReadonlyArray<NavNode> = [
     { label: "Press Kit & PDFs", href: "/press-kit", note: "Bio, headshots and one-pagers" },
     { label: "On Stage", href: "/gallery", note: "Photos and videos of my talks" },
   ]},
-  { label: "Tools & Resources", href: "/resources", groups: [
+  { label: "Resources", href: "/guides", groups: [
     { head: "Press trend radars", items: [
       { label: "Earned Media Radar", href: "/earned-media-radar", note: "PR, SEO and AI search topics" },
       { label: "KSA Tourism Radar", href: "/ksa-tourism-radar", note: "Saudi travel" },
       { label: "KSA Retail Radar", href: "/ksa-retail-radar", note: "Saudi shopping" },
       { label: "KSA Culture Radar", href: "/ksa-culture-radar", note: "Saudi sport and entertainment" },
-      { label: "All radars →", href: "/resources#radars" },
+      { label: "All radars →", href: "/radars" },
     ]},
     { head: "Free tools", items: [
       { label: "SignalIQ", href: "/tools/signaliq", note: "Find a story" },
@@ -94,9 +94,9 @@ const NAV: ReadonlyArray<NavNode> = [
     { head: "Guides & course", items: [
       { label: "Bing & AI Search Guide", href: "/infographics/bing-seo", note: "Get found in AI answers" },
       { label: "Authority Flywheel", href: "/resources/authority-flywheel", note: "How authority builds up" },
-      { label: "Playbooks", href: "/resources#playbooks", note: "Branding, storytelling and more" },
+      { label: "Playbooks", href: "/guides#playbooks", note: "Branding, storytelling and more" },
       { label: "Marketing Course", href: "https://www.youtube.com/playlist?list=PLY3hQIOPokOPlMnsJ_GqCIsAlaipM5j7j", note: "Free, 10 hours, in Urdu", external: true, yt: true },
-      { label: "All resources →", href: "/resources" },
+      { label: "All guides →", href: "/guides" },
     ]},
   ]},
   { label: "About", href: "/about", children: [
@@ -200,8 +200,8 @@ function DropdownLink({ c, variant, active, onNavigate }: {
       </span>
     </>
   );
-  // Section links (/resources#radars) use a plain <a>: next/link changes the
-  // hash without a hashchange event, so /resources would not switch tabs.
+  // Section links (/guides#playbooks) use a plain <a>: next/link changes the
+  // hash without a hashchange event, so /guides would not switch tabs.
   if (!c.external && c.href.includes("#")) {
     return <a href={c.href} onClick={onNavigate} style={style}>{inner}</a>;
   }

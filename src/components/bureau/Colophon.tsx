@@ -20,7 +20,7 @@ type FooterCol = {
 };
 
 // Same groups and names as the top menu (SiteHeader.tsx, NAV). Change one,
-// change the other. No Home link: the logo does that job. Tools & Resources is a
+// change the other. No Home link: the logo does that job. Resources is a
 // short pick, not the full menu list: every radar sits under "Press trend
 // radars", JournoCollabIQ and the rest under "All tools". (26 Dec 2026)
 const COLS: ReadonlyArray<FooterCol> = [
@@ -57,13 +57,13 @@ const COLS: ReadonlyArray<FooterCol> = [
     ],
   },
   {
-    head: "Tools & Resources",
+    head: "Resources",
     items: [
       { label: "SignalIQ:",        note: "find a story",     href: "/tools/signaliq" },
       { label: "PressIQ:",         note: "score your pitch", href: "/tools/pressiq" },
       { label: "PartnerCollabIQ:", note: "find allies",      href: "/tools/partnercollabiq" },
       { label: "All tools →",            href: "/tools" },
-      { label: "Press trend radars →",   href: "/resources#radars" },
+      { label: "Press trend radars →",   href: "/radars" },
     ],
   },
   {
