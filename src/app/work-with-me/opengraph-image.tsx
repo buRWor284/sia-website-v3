@@ -7,8 +7,8 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return ogCard({
     eyebrow: "WORK WITH ME · SYEDIRFANAJMAL.COM",
-    title: "Four ways to work,\nplainly stated",
-    subtitle: "Fractional CMO, speaking and workshops, a done-for-you agency, or the EMOS system.",
+    title: "What do you need\nhelp with?",
+    subtitle: "Done for you, done with you, or do it yourself. Plus speaking for your event.",
     variant: "dark",
   });
 }

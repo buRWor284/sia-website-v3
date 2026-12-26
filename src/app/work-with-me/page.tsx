@@ -3,19 +3,21 @@ import Link from "next/link";
 import { Colophon } from "@/components/bureau";
 import { PageSchema } from "@/lib/seo/page-schema";
 import { CALENDLY } from "@/lib/tokens";
-import { OFFERS } from "@/data/offers";
+import { COMPARE_HEAD, COMPARE_ROWS, GROUPS, type GroupOffer } from "@/data/work-with-me";
 import { QUOTES, TESTIMONIAL_COUNT } from "@/data/testimonial-quotes";
 import { CLIENTS_TIER1, CLIENTS_TIER2 } from "@/data/clients";
 import { OfferDrawing } from "@/components/OfferDrawing";
 import { DRAW_CSS } from "@/components/resources/built-cards";
+import { NeedPicker } from "./NeedPicker";
 import "./work-with-me.css";
 
-// Chooser page behind the "Work With Me" menu item (26 Dec 2026). Kept short on
-// purpose: each offer has its own page, this one only helps a visitor pick.
+// Page behind the "Work With Me" menu item. Redesigned 26 Dec 2026: pick a need,
+// then the three groups with the speaker offer joined to them, then proof.
+// Offer text and prices live in src/data/work-with-me.ts.
 
 const TITLE = "Work With Me · Fractional CMO, Speaking, Agency and EMOS";
 const DESCRIPTION =
-  "Four ways to work with Syed Irfan Ajmal: hire him as a fractional CMO, book him to speak or run a workshop, hire his team at DMR.agency, or use his EMOS system.";
+  "Done for you, done with you, or do it yourself. Hire Syed Irfan Ajmal as a fractional CMO, hire his team at DMR.agency, use his EMOS system, or book him to speak.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,177 +32,194 @@ export const metadata: Metadata = {
   },
 };
 
-const PICKS: ReadonlyArray<{ want: string; pick: string; href: string }> = [
-  { want: "Someone senior to lead your marketing", pick: "Fractional CMO", href: "/fractional-cmo" },
-  { want: "A speaker for your event, or a workshop for your team", pick: "Speaking & Workshops", href: "/speaking" },
-  { want: "The work done for you, start to finish", pick: "DMR.agency", href: "https://dmr.agency" },
-  { want: "To learn how to earn press coverage yourself", pick: "EMOS Academy", href: "/emos-academy" },
-  { want: "Software to run your own media outreach", pick: "EMOS Platform", href: "/emos-platform" },
-  { want: "An earned media system built inside your company", pick: "EMOS Residency", href: "/emos-residency" },
+const FACTS: ReadonlyArray<[string, string]> = [
+  ["HBR", "featured as a case study in Harvard Business Review"],
+  ["300+", "clients across the US, Europe and the Gulf"],
+  ["20+", "talks and workshops so far. Next: LEAP 2027, Riyadh"],
+  ["2004", "in business, tech and marketing since then"],
 ];
 
-const FACTS: ReadonlyArray<[string, string]> = [
-  ["300+", "clients served"],
-  ["22+", "years in business"],
-  ["20+", "talks and workshops"],
-  ["1", "case study in Harvard Business Review"],
-];
+// Same two events as the "Next on stage" strip on /speaking. Update both.
+const NEXT_ON_STAGE = ["LEAP 2027, Riyadh, April 2027", "Seamless Saudi, Riyadh, November 2027"];
 
 // Every number here is on the linked case study (checked 26 Dec 2026).
-const RESULTS: ReadonlyArray<{ key: string; stat: string; label: string }> = [
-  { key: "nta",      stat: "$160K to $1.2M", label: "monthly organic revenue" },
-  { key: "ridester", stat: "0 to 1.5M",      label: "monthly visitors at peak" },
-  { key: "centriq",  stat: "6\u00d7",            label: "average daily sign-ups" },
-];
+// Quotes are word for word, from src/data/testimonial-quotes.ts.
+const RESULTS = [
+  { key: "ridester", stat: "0 to 1.5M", label: "monthly visitors at peak, Ridester", q: QUOTES["brett-helling"], name: "Brett Helling", role: "CEO, Ridester.com", img: "/assets/testimonials/brett-helling.jpeg" },
+  { key: "nta", stat: "$160K to $1.2M", label: "monthly organic revenue, National Tyres & Autocare", q: QUOTES["azzam-sheikh"], name: "Azzam Sheikh", role: "National Tyres & Autocare", img: "/assets/testimonials/azzam-sheikh.jpeg" },
+  { key: "centriq", stat: "6\u00d7", label: "average daily sign-ups, Centriq", q: QUOTES["imani-lea-brown"], name: "Imani Lea Brown", role: "Centriq", img: "/assets/testimonials/imani-lea-brown.jpg" },
+] as const;
 
-// Word for word, from src/data/testimonial-quotes.ts.
-const PROOF_QUOTES: ReadonlyArray<{ q: string; name: string; role: string; img: string }> = [
-  { q: QUOTES["brett-helling"],
-    name: "Brett Helling", role: "CEO, Ridester.com", img: "/assets/testimonials/brett-helling.jpeg" },
-  { q: QUOTES["reem-el-shafaki"],
-    name: "Reem El Shafaki", role: "DinarStandard", img: "/assets/testimonials/reem-el-shafaki.jpg" },
-  { q: QUOTES["brie-moreau"],
-    name: "Brie Moreau", role: "Co-founder, DMSS.io Conference", img: "/assets/testimonials/brie-moreau.jpg" },
+const LOGOS: ReadonlyArray<{ key: string; h: number; src?: string }> = [
+  { key: "dunlop", h: 72 },
+  { key: "efani", h: 49 },
+  { key: "dinar-standard", h: 60 },
+  { key: "curednation", h: 76 },
+  { key: "physician-thrive", h: 56, src: "/assets/clients/physicians_thrive_wide.png" },
+  { key: "alrug", h: 78 },
 ];
-
-const LOGO_KEYS = ["dunlop", "efani", "dinar-standard", "curednation", "physician-thrive", "gigworker", "automizy", "alrug"];
 const ALL_CLIENTS = [...CLIENTS_TIER1, ...CLIENTS_TIER2];
-const LOGOS = LOGO_KEYS.map((k) => ALL_CLIENTS.find((c) => c.key === k)).filter((c) => c?.logo);
 
 const PROOF_LINKS: ReadonlyArray<{ t: string; d: string; href: string }> = [
-  { t: "Case studies", d: "The full stories, on DMR.agency", href: "https://dmr.agency/case-studies/" },
-  { t: "Clients", d: "Who I have worked with", href: "/clients" },
+  { t: "Case studies", d: "The full stories", href: "https://dmr.agency/case-studies/" },
   { t: "Testimonials", d: `All ${TESTIMONIAL_COUNT}, plus videos`, href: "/testimonials" },
   { t: "On stage", d: "Photos and videos of my talks", href: "/gallery" },
+  { t: "Clients", d: "Who I have worked with", href: "/clients" },
 ];
+
+const SITE = "https://www.syedirfanajmal.com";
+const OFFER_LIST = GROUPS.flatMap((g) => g.offers).concat({ name: "Speaking", price: "", unit: "", body: "", time: "", cta: "", href: "/speaking" });
+
+function OfferCell({ o }: { o: GroupOffer }) {
+  return (
+    <article className="wwm-cell">
+      <h4>{o.name}</h4>
+      <p className="wwm-price"><b>{o.price}</b> <span>{o.unit}</span></p>
+      <p className="wwm-desk wwm-cell-body">{o.body}</p>
+      {o.points && <ul className="wwm-desk">{o.points.map(([t, d]) => <li key={t}><strong>{t}</strong>{d}</li>)}</ul>}
+      <p className="wwm-desk wwm-cell-time"><strong>How long:</strong> {o.time}</p>
+      {o.href.startsWith("/")
+        ? <Link href={o.href} className="wwm-btn wwm-cell-btn">{o.cta}</Link>
+        : <a href={o.href} target="_blank" rel="noopener noreferrer" className="wwm-btn wwm-cell-btn">{o.cta} ↗</a>}
+    </article>
+  );
+}
+
+function Result({ r, big }: { r: (typeof RESULTS)[number]; big?: boolean }) {
+  const study = CLIENTS_TIER1.find((c) => c.key === r.key)?.caseStudy;
+  return (
+    <div className={big ? "wwm-result wwm-result--big" : "wwm-result"}>
+      <p className="wwm-stat">{r.stat}</p>
+      <p className="wwm-stat-l">{r.label}</p>
+      <blockquote>&ldquo;{r.q}&rdquo;</blockquote>
+      <div className="wwm-who">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={r.img} alt="" width={60} height={60} loading="lazy" decoding="async" />
+        <span><b>{r.name}</b>{r.role}</span>
+        {study && <a href={study} target="_blank" rel="noopener noreferrer">Read the case study ↗</a>}
+      </div>
+    </div>
+  );
+}
 
 export default function WorkWithMePage() {
   return (
     <>
       <PageSchema path="/work-with-me" name={TITLE} description={DESCRIPTION} crumbs={[{ name: "Work With Me", path: "/work-with-me" }]}
-        page={{ mainEntity: { "@type": "ItemList", itemListElement: OFFERS.map((o, i) => ({ "@type": "ListItem", position: i + 1, name: o.title, url: o.external ? o.href : `https://www.syedirfanajmal.com${o.href}` })) } }}
+        page={{ mainEntity: { "@type": "ItemList", itemListElement: OFFER_LIST.map((o, i) => ({ "@type": "ListItem", position: i + 1, name: o.name, url: o.href.startsWith("/") ? `${SITE}${o.href}` : o.href })) } }}
       />
       <style>{DRAW_CSS}</style>
       <main className="wwm">
-        <div className="wwm-in">
-          <div className="wwm-hero">
-          <div>
-          <span className="wwm-chip">Work with me</span>
-          <h1 className="wwm-h1">Four ways to work, plainly stated.</h1>
-          <p className="wwm-lede">Hire me, book me, hire my team, or use my system. Pick the one that fits, or book a call and we will work it out together.</p>
-          <a href="#proof" className="wwm-link wwm-jump">See the results first ↓</a>
-          </div>
-          <dl className="wwm-facts">
-            {FACTS.map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}
-          </dl>
-          </div>
-
-          <div className="wwm-grid">
-            {OFFERS.map((o) => (
-              <section key={o.id} id={o.id} className="wwm-card bc">
-                <div className="wwm-card-top">
-                  <span className="wwm-chip">{o.way}</span>
-                  <OfferDrawing id={o.id} />
-                </div>
-                <div className="wwm-main">
-                  <h2 className="wwm-h2">{o.title}</h2>
-                  <p className="wwm-price">{o.price}</p>
-                  <p className="wwm-body">{o.body}</p>
-                  <ul className="wwm-list">
-                    {o.lines.map((l) => (
-                      <li key={l.label}>
-                        {l.href
-                          ? <Link href={l.href}><strong>{l.label}</strong> {l.text}</Link>
-                          : <span><strong>{l.label}</strong> {l.text}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                {o.external
-                  ? <a href={o.href} target="_blank" rel="noopener noreferrer" className="wwm-cta">{o.cta} <span aria-hidden="true">↗</span></a>
-                  : <Link href={o.href} className="wwm-cta">{o.cta} <span aria-hidden="true">→</span></Link>}
-              </section>
-            ))}
-          </div>
-
-          <section className="wwm-sec">
-            <h2 className="wwm-h3">Not sure which one?</h2>
-            <dl className="wwm-pick">
-              {PICKS.map((p) => (
-                <div key={p.pick}>
-                  <dt>{p.want}</dt>
-                  <dd>
-                    {p.href.startsWith("/")
-                      ? <Link href={p.href} className="wwm-link">{p.pick}</Link>
-                      : <a href={p.href} target="_blank" rel="noopener noreferrer" className="wwm-link">{p.pick} ↗</a>}
-                  </dd>
-                </div>
-              ))}
+        <section className="wwm-band wwm-dark wwm-top">
+          <div className="wwm-in">
+            <h1>What do you need <span className="wwm-hl">help with?</span></h1>
+            <p className="wwm-lede">Pick the line that sounds like you. You will see what fits, and what it costs.</p>
+            <NeedPicker />
+            <dl className="wwm-facts">
+              {FACTS.map(([n, l]) => <div key={n}><dt>{n}</dt><dd>{l}</dd></div>)}
             </dl>
-            <div className="wwm-notes">
-              <div className="wwm-note">
-                <h3>Fractional CMO or EMOS Residency?</h3>
-                <p>As a fractional CMO I lead all of your marketing, on a monthly retainer. In a Residency I build one thing, your earned media system, and then hand it over to your team.</p>
+          </div>
+        </section>
+
+        <section className="wwm-band">
+          <div className="wwm-in">
+            <div className="wwm-head">
+              <h2>How much do you want to <span className="wwm-hl">do yourself?</span></h2>
+              <a href="#speaker" className="wwm-btn wwm-btn--ink">Booking a speaker? ↓</a>
+            </div>
+
+            <div className="wwm-groups">
+              {GROUPS.map((g) => (
+                <section key={g.title} className="wwm-grp bc">
+                  <div className="wwm-grp-top">
+                    <h3>{g.title}<span>{g.sub}</span></h3>
+                    <OfferDrawing id={g.icon} />
+                  </div>
+                  <div className={g.offers.length > 2 ? "wwm-cells wwm-cells--four" : "wwm-cells"}>
+                    {g.offers.map((o) => <OfferCell key={o.name} o={o} />)}
+                  </div>
+                </section>
+              ))}
+            </div>
+
+            <div id="speaker" className="wwm-spk bc">
+              <div className="wwm-spk-text">
+                <div className="wwm-spk-top">
+                  <h2>Need a speaker <span className="wwm-hl wwm-hl--ink">for your event?</span></h2>
+                  <OfferDrawing id="speaking" />
+                </div>
+                <p>Keynotes, panels and fireside chats on AI visibility and earned media. 30 to 60 minutes, price on request.</p>
+                <p className="wwm-next"><strong>Next on stage</strong>{NEXT_ON_STAGE.map((e) => <span key={e}>{e}</span>)}</p>
+                <Link href="/speaking" className="wwm-btn wwm-btn--ink">See talks and formats</Link>
               </div>
-              <div className="wwm-note">
-                <h3>Workshop or EMOS Academy?</h3>
-                <p>A workshop is for one team or event and takes up to 3 days. The Academy is a 4 to 8 week group program where you run your own campaign with my help.</p>
+              <div className="wwm-spk-pic">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/assets/gallery/atm-dubai-panel.jpg" alt="Syed Irfan Ajmal on a panel on the main stage at Arabian Travel Market in Dubai" loading="lazy" decoding="async" />
+                <span className="wwm-cap">Arabian Travel Market, Dubai, 2018</span>
               </div>
             </div>
-          </section>
 
-          <section className="wwm-sec" id="proof">
-            <h2 className="wwm-h3">Proof you can check.</h2>
+            <h3 className="wwm-h3">Done With You: which one fits?</h3>
+            <div className="wwm-table" tabIndex={0} role="region" aria-label="Done With You offers compared">
+              <table>
+                <thead><tr><td />{COMPARE_HEAD.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {COMPARE_ROWS.map((r) => (
+                    <tr key={r.label}><th scope="row">{r.label}</th>{r.cells.map((c, i) => <td key={COMPARE_HEAD[i]}>{c}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="wwm-band wwm-dark" id="proof">
+          <div className="wwm-in">
+            <h2>Proof you can <span className="wwm-hl">check.</span></h2>
             <div className="wwm-results">
-              {RESULTS.map((r) => {
-                const c = CLIENTS_TIER1.find((x) => x.key === r.key);
-                if (!c?.caseStudy) return null;
-                return (
-                  <a key={r.key} href={c.caseStudy} target="_blank" rel="noopener noreferrer" className="wwm-result">
-                    <span className="wwm-stat">{r.stat}</span>
-                    <span className="wwm-stat-l">{r.label}</span>
-                    <span className="wwm-stat-c">{c.name}</span>
-                    <span className="wwm-more">Read the case study ↗</span>
-                  </a>
-                );
-              })}
+              <Result r={RESULTS[0]} big />
+              <div className="wwm-results-side"><Result r={RESULTS[1]} /><Result r={RESULTS[2]} /></div>
             </div>
-
-            <div className="wwm-quotes">
-              {PROOF_QUOTES.map((t) => (
-                <figure key={t.name}>
-                  <blockquote>&ldquo;{t.q}&rdquo;</blockquote>
-                  <figcaption>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.img} alt="" width={44} height={44} loading="lazy" decoding="async" />
-                    <span><b>{t.name}</b>{t.role}</span>
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="wwm-stage">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/speaking/dmss-irfan-large-audience.jpg" alt="The audience at DMSS Bali 2017, gathered in front of the stage" loading="lazy" decoding="async" />
+              <div className="wwm-stage-q">
+                <blockquote>&ldquo;{QUOTES["brie-moreau"]}&rdquo;</blockquote>
+                <div className="wwm-who">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/assets/testimonials/brie-moreau.jpg" alt="" width={60} height={60} loading="lazy" decoding="async" />
+                  <span><b>Brie Moreau</b>Co-founder, DMSS.io Conference, Bali</span>
+                </div>
+              </div>
             </div>
-
             <ul className="wwm-logos" aria-label="Some of the clients I have worked with">
-              {LOGOS.map((c) => (
+              {LOGOS.map((l) => {
+                const c = ALL_CLIENTS.find((x) => x.key === l.key);
+                const src = l.src ?? c?.logo;
+                if (!c || !src) return null;
                 // eslint-disable-next-line @next/next/no-img-element
-                <li key={c!.key}><img src={c!.logo!} alt={c!.name} loading="lazy" decoding="async" /></li>
-              ))}
+                return <li key={l.key}><img src={src} alt={c.name} style={{ height: l.h }} loading="lazy" decoding="async" /></li>;
+              })}
             </ul>
-
             <div className="wwm-links">
               {PROOF_LINKS.map((l) => l.href.startsWith("/")
-                ? <a key={l.t} href={l.href}><b>{l.t} →</b>{l.d}</a>
+                ? <Link key={l.t} href={l.href}><b>{l.t}</b>{l.d}</Link>
                 : <a key={l.t} href={l.href} target="_blank" rel="noopener noreferrer"><b>{l.t} ↗</b>{l.d}</a>)}
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section className="wwm-end">
-            <div>
-              <h2>Still deciding? Let&apos;s talk.</h2>
-              <p>Tell me what you need, and I will say which of the four fits.</p>
-            </div>
-            <Link href={CALENDLY} className="wwm-btn">Book a discovery call →</Link>
-          </section>
-        </div>
+        <section className="wwm-end">
+          <div className="wwm-end-pic">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/gallery/magic-malaysia-1.jpg" alt="Syed Irfan Ajmal speaking with a microphone at MaGIC in Cyberjaya, Malaysia" loading="lazy" decoding="async" />
+          </div>
+          <div className="wwm-end-text">
+            <h2>Still deciding? <em>Let&apos;s talk.</em></h2>
+            <p>Tell me what you need, and I will say which one fits. The call is free and takes 30 minutes.</p>
+            <Link href={CALENDLY} className="wwm-btn wwm-btn--ink">Book a strategy call</Link>
+          </div>
+        </section>
       </main>
       <Colophon />
     </>
