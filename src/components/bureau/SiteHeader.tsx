@@ -36,13 +36,19 @@ type NavGroup = {
 };
 
 /**
- * Five items (26 Dec 2026). The logo is the Home link, so there is no Home item.
+ * Six items (26 Dec 2026). The logo is the Home link, so there is no Home item.
  * Work With Me uses the same three groups and short lines as /work-with-me
  * (src/data/work-with-me.ts): change both together. Case studies, testimonials
- * and clients have their own column; radars, tools and
- * guides share one grouped menu. `note` is the plain-words line under a link.
+ * and clients come first, as their own item, so visitors see them without
+ * opening Work With Me. Radars, tools and guides share one grouped menu. `note` is the plain-words line under a link.
  */
 const NAV: ReadonlyArray<NavNode> = [
+  { label: "Clients & Results", href: "/clients", children: [
+    { label: "Case Studies", href: "https://dmr.agency/case-studies/", note: "The numbers, client by client", external: true },
+    { label: "Testimonials", href: "/testimonials", note: "What clients and event hosts say" },
+    // Same regions as the home page hero ("Clients across").
+    { label: "Clients", href: "/clients", note: "North America · Europe · MENA", flags: ["US", "EU", "AE"] },
+  ]},
   { label: "Work With Me", href: "/work-with-me", groups: [
     { head: "Done With You", sub: "You and I do it together", items: [
       { label: "Fractional CMO", href: "/fractional-cmo", note: "I lead your marketing" },
@@ -55,12 +61,6 @@ const NAV: ReadonlyArray<NavNode> = [
     ]},
     { head: "Do It Yourself", sub: "You run it with my tools", stacked: true, items: [
       { label: "EMOS Platform", href: "/emos-platform", note: "Software to run your own outreach" },
-    ]},
-    { head: "Clients & Results", items: [
-      { label: "Case Studies", href: "https://dmr.agency/case-studies/", note: "The numbers, client by client", external: true },
-      { label: "Testimonials", href: "/testimonials", note: "What clients and event hosts say" },
-      // Same regions as the home page hero ("Clients across").
-      { label: "Clients", href: "/clients", note: "North America · Europe · MENA", flags: ["US", "EU", "AE"] },
     ]},
   ], footer: [
     { label: "Compare all options →", href: "/work-with-me" },
@@ -85,6 +85,7 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "JournoCollabIQ", href: "/tools/journocollabiq", note: "Find the right journalists" },
       { label: "PressIQ", href: "/tools/pressiq", note: "Score your pitch" },
       { label: "PartnerCollabIQ", href: "/tools/partnercollabiq", note: "Find partners" },
+      { label: "Tool videos", href: "/tools#videos", note: "Watch how each one works" },
       { label: "All tools →", href: "/tools" },
     ]},
     { head: "Guides", items: [
@@ -96,6 +97,7 @@ const NAV: ReadonlyArray<NavNode> = [
   ]},
   { label: "About", href: "/about", children: [
     { label: "About Irfan", href: "/about" }, { label: "Podcast", href: "/podcast" },
+    { label: "YouTube", href: "https://www.youtube.com/@syedirfanajmal/", note: "Talks, podcast and tool videos", external: true },
     { label: "Ventures", href: "/ventures" }, { label: "Newsletter", href: "/newsletter" },
   ]},
   { label: "Contact", href: "/contact" },
