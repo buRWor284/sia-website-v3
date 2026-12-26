@@ -5,7 +5,7 @@ import { ResourceDrawing } from "@/components/resources/ResourceDrawing";
 import type { ContentType } from "@/components/resources/resources-content";
 import { TOOL_MEDIA } from "@/components/tools/tool-media";
 
-// "What do you want to do today?" on /guides (26 Dec 2026). Same idea as the
+// "What do you want to do today?" on /resources (26 Dec 2026). Same idea as the
 // picker on /work-with-me: the first line is picked when the page opens, and on
 // phones the answer opens under the line that was tapped. The moving picture
 // plays only after a visitor picks a line, never with reduced motion.

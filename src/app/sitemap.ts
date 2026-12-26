@@ -57,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The /emoshq hub is the indexed EMOS page and links to it.
     { route: "fractional-cmo",                  changeFrequency: "monthly" as const, priority: 0.9 },
     { route: "work-with-me",                    changeFrequency: "monthly" as const, priority: 0.9 },
-    { route: "guides",                          changeFrequency: "weekly"  as const, priority: 0.8 },
+    { route: "resources",                       changeFrequency: "weekly"  as const, priority: 0.8 },
     { route: "contact",                         changeFrequency: "yearly"  as const, priority: 0.6 },
     { route: "strategy-call",                   changeFrequency: "monthly" as const, priority: 0.8 },
     { route: "podcast",                         changeFrequency: "monthly" as const, priority: 0.7 },

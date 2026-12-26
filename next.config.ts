@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // For an hour on 26 Dec 2026 /resources forwarded to /guides, and some browsers
+  // remember that. So /guides shows the /resources page. Never turn this into a
+  // redirect: those browsers would loop between the two addresses.
+  async rewrites() {
+    return [{ source: "/guides", destination: "/resources" }];
+  },
+
   async redirects() {
     const p = true; // permanent: true shorthand
 
@@ -38,21 +45,18 @@ const nextConfig: NextConfig = {
 
     return [
       ...emoshq,
-      // /resources → /guides (26 Dec 2026). "Resources" is now the menu group for
-      // tools, radars and guides. The guides keep their /resources/... addresses.
-      { source: "/resources",         destination: "/guides", permanent: p },
-      { source: "/resources/viewall", destination: "/guides", permanent: p },
+      { source: "/resources/viewall", destination: "/resources", permanent: p },
 
-      // /writing → /guides (slug change)
-      { source: "/writing",        destination: "/guides",        permanent: p },
+      // /writing → /resources (slug change)
+      { source: "/writing",        destination: "/resources",        permanent: p },
       { source: "/writing/:path*", destination: "/resources/:path*", permanent: p },
 
-      // /insights → /guides (section rename)
-      { source: "/insights",        destination: "/guides",        permanent: p },
+      // /insights → /resources (section rename)
+      { source: "/insights",        destination: "/resources",        permanent: p },
       { source: "/insights/:path*", destination: "/resources/:path*", permanent: p },
 
-      // /blog → /guides (retiring blog)
-      { source: "/blog",        destination: "/guides",        permanent: p },
+      // /blog → /resources (retiring blog)
+      { source: "/blog",        destination: "/resources",        permanent: p },
       { source: "/blog/:path*", destination: "/resources/:path*", permanent: p },
 
       // About (merged pages)
@@ -105,16 +109,16 @@ const nextConfig: NextConfig = {
       { source: "/writing-tips/",                                         destination: "/resources/writing-tips",      permanent: p },
       { source: "/the-ultimate-bing-seo-guide",                           destination: "/infographics/bing-seo",       permanent: p },
       { source: "/the-ultimate-bing-seo-guide/",                          destination: "/infographics/bing-seo",       permanent: p },
-      { source: "/become-a-good-writer",                                  destination: "/guides",      permanent: p },
-      { source: "/become-a-good-writer/",                                 destination: "/guides",      permanent: p },
-      { source: "/digital-tools-writers-editors",                         destination: "/guides",      permanent: p },
-      { source: "/digital-tools-writers-editors/",                        destination: "/guides",      permanent: p },
-      { source: "/6-productivity-hacks-entrepreneurs",                    destination: "/guides",                       permanent: p },
-      { source: "/6-productivity-hacks-entrepreneurs/",                   destination: "/guides",                       permanent: p },
-      { source: "/google-analytics-content-marketing",                    destination: "/guides",                       permanent: p },
-      { source: "/google-analytics-content-marketing/",                   destination: "/guides",                       permanent: p },
-      { source: "/maximize-ecommerce-conversions-using-product-discovery",destination: "/guides",                       permanent: p },
-      { source: "/maximize-ecommerce-conversions-using-product-discovery/",destination: "/guides",                      permanent: p },
+      { source: "/become-a-good-writer",                                  destination: "/resources",      permanent: p },
+      { source: "/become-a-good-writer/",                                 destination: "/resources",      permanent: p },
+      { source: "/digital-tools-writers-editors",                         destination: "/resources",      permanent: p },
+      { source: "/digital-tools-writers-editors/",                        destination: "/resources",      permanent: p },
+      { source: "/6-productivity-hacks-entrepreneurs",                    destination: "/resources",                       permanent: p },
+      { source: "/6-productivity-hacks-entrepreneurs/",                   destination: "/resources",                       permanent: p },
+      { source: "/google-analytics-content-marketing",                    destination: "/resources",                       permanent: p },
+      { source: "/google-analytics-content-marketing/",                   destination: "/resources",                       permanent: p },
+      { source: "/maximize-ecommerce-conversions-using-product-discovery",destination: "/resources",                       permanent: p },
+      { source: "/maximize-ecommerce-conversions-using-product-discovery/",destination: "/resources",                      permanent: p },
 
       // Infographics — each old slug → the specific interactive page or gallery
       { source: "/top-11-scientific-benefits-writing-infographic",        destination: "/infographics/writing-benefits", permanent: p },
@@ -174,10 +178,10 @@ const nextConfig: NextConfig = {
       { source: "/author",        destination: "/", permanent: p },
       { source: "/author/:path*", destination: "/", permanent: p },
       // Old blog taxonomy archives -> resources (closest live equivalent)
-      { source: "/category",        destination: "/guides", permanent: p },
-      { source: "/category/:path*", destination: "/guides", permanent: p },
-      { source: "/tag",        destination: "/guides", permanent: p },
-      { source: "/tag/:path*", destination: "/guides", permanent: p },
+      { source: "/category",        destination: "/resources", permanent: p },
+      { source: "/category/:path*", destination: "/resources", permanent: p },
+      { source: "/tag",        destination: "/resources", permanent: p },
+      { source: "/tag/:path*", destination: "/resources", permanent: p },
       // Old WP pagination archives -> section root
       { source: "/page/:path*",         destination: "/",        permanent: p },
       { source: "/podcast/page",        destination: "/podcast", permanent: p },

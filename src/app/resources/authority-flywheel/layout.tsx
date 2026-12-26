@@ -25,7 +25,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.syedirfanajmal.com" },
-        { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.syedirfanajmal.com/guides" },
+        { "@type": "ListItem", position: 2, name: "Resources", item: "https://www.syedirfanajmal.com/resources" },
         { "@type": "ListItem", position: 3, name: "The Authority Flywheel", item: "https://www.syedirfanajmal.com/resources/authority-flywheel" },
       ],
     },

@@ -96,7 +96,7 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "Authority Flywheel", href: "/resources/authority-flywheel", note: "How authority builds up" },
       { label: "Playbooks", href: "/resources#playbooks", note: "Branding, storytelling and more" },
       { label: "Marketing Course", href: "https://www.youtube.com/playlist?list=PLY3hQIOPokOPlMnsJ_GqCIsAlaipM5j7j", note: "Free, 10 hours, in Urdu", external: true, yt: true },
-      { label: "All guides →", href: "/resources" },
+      { label: "All resources →", href: "/resources" },
     ]},
   ]},
   { label: "About", href: "/about", children: [

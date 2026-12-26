@@ -26,7 +26,7 @@ const STATS: ReadonlyArray<[string, string, string]> = [
 const DISPATCH: ReadonlyArray<[string, string, string]> = [
   ["Press",      "Earned Media OS · The Method",        "/emos-academy"],
   ["Speaking",   "Stages & Workshops · Worldwide",    "/speaking"],
-  ["Guides",     "Playbooks, Videos & Podcast",         "/guides"],
+  ["Resources",  "Playbooks, Videos & Podcast",         "/resources"],
   ["Casework",   "What the numbers did",                "#casework"],
 ];
 
@@ -246,7 +246,7 @@ export const Hero = () => (
           {([
             ["Earned Media OS",  "/emos-academy"],
             ["Speaking",         "/speaking"],
-            ["Guides",           "/guides"],
+            ["Resources",        "/resources"],
           ] as const).map(([label, href]) => (
             <a key={label} href={href} className="what-i-do-pill">
               {label} →

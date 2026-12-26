@@ -1,4 +1,4 @@
-// Pictures for the cards on /tools and the picker on /guides, by id in
+// Pictures for the cards on /tools and the picker on /resources, by id in
 // resources-content.ts. `loop` is an animated picture that plays only while a
 // card is pointed at. An item with no entry here shows its drawing instead.
 export type ToolMedia = { still: string; loop?: string; alt: string; /** A designed cover: shown whole on phones. */ cover?: boolean };

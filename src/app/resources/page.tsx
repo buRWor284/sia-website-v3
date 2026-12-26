@@ -12,24 +12,24 @@ import { PodcastTeaser } from "@/components/resources/ResourcesClientShell";
 import { GUIDE_COUNT } from "@/components/resources/resources-content";
 import { getAllEpisodes } from "@/lib/podcast";
 
-// Was /resources until 26 Dec 2026. "Resources" is now the name of the menu
-// group that holds tools, radars and guides; /resources forwards here
-// (next.config.ts). The guides themselves keep their /resources/... addresses.
-const TITLE = "Guides · Free Playbooks, Infographics & Videos";
+// The page behind "Resources" in the menu: a picker, panels for /tools and
+// /radars, then the guides. It was at /guides for an hour on 26 Dec 2026, so
+// /guides still shows this page (rewrites in next.config.ts).
+const TITLE = "Resources · Free Guides, Playbooks & Videos";
 const DESC = "Free guides, playbooks, infographics and videos on earned media, PR, SEO and AI search, by Syed Irfan Ajmal.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  alternates: { canonical: "/guides" },
-  openGraph: { type: "website", title: TITLE, description: DESC, url: "https://www.syedirfanajmal.com/guides" },
+  alternates: { canonical: "/resources" },
+  openGraph: { type: "website", title: TITLE, description: DESC, url: "https://www.syedirfanajmal.com/resources" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
 
 export default function GuidesPage() {
   return (
     <div className="hub">
-      <PageSchema type="CollectionPage" path="/guides" name={TITLE} description={DESC} crumbs={[{ name: "Guides", path: "/guides" }]} />
+      <PageSchema type="CollectionPage" path="/resources" name={TITLE} description={DESC} crumbs={[{ name: "Resources", path: "/resources" }]} />
       <style>{DRAW_CSS}</style>
       <main>
         <div className="hb-band hb-px">

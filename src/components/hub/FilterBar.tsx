@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-// Two-row filter bar on /tools, /radars and /guides: type tabs with counts, then
+// Two-row filter bar on /tools, /radars and /resources: type tabs with counts, then
 // pills. It sticks under the site header on desktop and scrolls sideways on
 // phones (.res-filter-bar and .chip-scroll in mobile-optimization.css).
 // /testimonials has its own bar with the same behaviour.

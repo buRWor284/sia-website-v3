@@ -1,5 +1,5 @@
 // Resource library data: types, CONTENT and GUIDE_COUNT. Tools show on /tools,
-// radars on /radars, everything else on /guides.
+// radars on /radars, everything else on /resources.
 // Extracted from ResourcesClientShell.tsx (2026-08-10) so light consumers
 // can import the data
 // without pulling the whole client shell into their bundle.
@@ -43,7 +43,7 @@ export interface ContentBase {
   private?: boolean;
   beta?: boolean;
   underReview?: boolean;
-  /** Older work: listed in the Archive at the bottom of /guides. */
+  /** Older work: listed in the Archive at the bottom of /resources. */
   archive?: boolean;
   /** Listed, but the tool itself cannot be used yet, so it is left out of every count. */
   notOpenYet?: boolean;
@@ -711,7 +711,7 @@ export const LIVE_CONTENT: ContentItem[] = CONTENT.filter((c) => !c.private && !
 /** True for an item's main type and for its second one, if it has one. */
 export const isOfType = (c: ContentItem, type: ContentType): boolean => c.type === type || c.alsoType === type;
 
-// Everything that is not a tool or a radar: the /guides page and its count.
+// Everything that is not a tool or a radar: the /resources page and its count.
 export const GUIDES: ContentItem[] = LIVE_CONTENT.filter((c) => c.type !== "tool" && c.type !== "radar");
 export const GUIDE_COUNT = GUIDES.length;
 

@@ -1,7 +1,7 @@
 "use client";
 
 // The EMOS curriculum page (/resources/emoscurriculum) and the podcast block it
-// shares with /guides. The list of guides itself is in components/guides.
+// shares with /resources. The list of guides itself is in components/guides.
 
 import { PressSection } from "./PressSection";
 import { getCardHref, isComingSoon, isExternal } from "./links";

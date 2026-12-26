@@ -1,4 +1,4 @@
-/* Shared look of /tools, /radars and /guides (26 Dec 2026): title band, filter
+/* Shared look of /tools, /radars and /resources (26 Dec 2026): title band, filter
    bar, picture cards, "do today" picker and the closing strip. Every class
    starts with hb-, so nothing here can reach another page. */
 .hub{--ink:#1a1410;--ink70:rgba(26,20,16,.74);--ink15:rgba(26,20,16,.18);--paper:#f1ebde;--paper2:#e8e0cc;--yel:#f5b81f;background:var(--paper);color:var(--ink);font-family:var(--font-serif)}

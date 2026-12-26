@@ -1,7 +1,7 @@
 import type { ContentItem, GuideContent, InfographicContent, InteractiveContent, VideoContent } from "./resources-content";
 
 // Where each item in resources-content.ts opens, and the words on its button.
-// Used by /guides and the EMOS curriculum page.
+// Used by /resources and the EMOS curriculum page.
 
 export function getCardHref(item: ContentItem): string | null {
   if (item.type === "playbook") return `/resources/${item.slug}`;

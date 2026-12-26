@@ -703,10 +703,10 @@ const Outro = () => (
       </h2>
       <div style={{ marginTop: 36, display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
         <a
-          href="/guides"
+          href="/resources"
           style={{ padding: "16px 26px", background: PAPER, color: INK, textDecoration: "none", fontFamily: GROT, fontWeight: 800, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase" }}
         >
-          Free guides →
+          Free resources →
         </a>
         <a
           href="/emoshq"

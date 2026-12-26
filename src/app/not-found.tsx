@@ -168,8 +168,8 @@ export default function NotFound() {
               <a href="/" style={{ ...btnBase, background: INK, color: YEL }}>
                 Home &rarr;
               </a>
-              <a href="/guides" style={{ ...btnBase, border: `2px solid ${INK}`, color: INK, background: "transparent" }}>
-                Guides &rarr;
+              <a href="/resources" style={{ ...btnBase, border: `2px solid ${INK}`, color: INK, background: "transparent" }}>
+                Resources &rarr;
               </a>
               <a href="/emos-academy" style={{ ...btnBase, border: `2px solid ${INK}`, color: INK, background: "transparent" }}>
                 EMOS &rarr;

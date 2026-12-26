@@ -40,7 +40,7 @@ const INFOGRAPHICS: InfographicCard[] = CONTENT.filter((c) => isOfType(c, "infog
     tag: c.badge,
     title: c.title,
     blurb: c.type === "infographic" ? c.blurb : c.newsDeck,
-    href: "href" in c && c.href ? c.href : "/guides",
+    href: "href" in c && c.href ? c.href : "/resources",
     year: c.updated ? `${c.y} \u00b7 Updated ${c.updated}` : c.y,
     status: c.underReview ? "coming" : "live",
   }));

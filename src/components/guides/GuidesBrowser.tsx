@@ -28,8 +28,7 @@ const TOPICS: { key: TopicKey; label: string }[] = ([
   { key: "backlinks", label: "Link Building" },
 ] as { key: TopicKey; label: string }[]).filter((t) => GUIDES.some((c) => c.topics.includes(t.key)));
 
-// Links people saved from the old /resources page. The server sends /resources
-// here and the browser keeps the part after the #.
+// Links people saved from the older version of this page.
 const MOVED: Record<string, string> = { tools: "/tools", radars: "/radars", emos: "/resources/emoscurriculum" };
 
 const TAG: Record<string, string> = {

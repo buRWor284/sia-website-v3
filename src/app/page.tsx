@@ -1097,7 +1097,7 @@ export default function HomePage() {
           <div style={{display:'flex',flexWrap:'wrap',gap:'10px 26px'}}>
             <a href="/tools" className="kits-all" style={{color:'var(--INK)'}}>ALL TOOLS →</a>
             <a href="/radars" className="kits-all" style={{color:'var(--INK)'}}>ALL RADARS →</a>
-            <a href="/guides" className="kits-all" style={{color:'var(--INK)'}}>ALL GUIDES →</a>
+            <a href="/resources" className="kits-all" style={{color:'var(--INK)'}}>ALL GUIDES →</a>
           </div>
         </Reveal>
         <div className="kits-grid">

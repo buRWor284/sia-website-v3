@@ -656,7 +656,7 @@ export function PlatformLanding({ signedIn, signedInEmail }: { signedIn: boolean
         <nav aria-label="Site" style={{ display: "flex", flexWrap: "wrap", gap: 22 }}>
           {[
             ["About", "/about"],
-            ["Guides", "/guides"],
+            ["Resources", "/resources"],
             ["Contact", "/contact"],
             ["Refund policy", "/refund-policy"],
           ].map(([label, href]) => (

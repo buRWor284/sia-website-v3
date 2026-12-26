@@ -1,6 +1,6 @@
 import { GROUPS, NEEDS } from "@/data/work-with-me";
 
-// Closing strip on /tools, /radars and /guides: one offer from each of the three
+// Closing strip on /tools, /radars and /resources: one offer from each of the three
 // groups on /work-with-me. Prices and words come from src/data/work-with-me.ts.
 
 const PICKS = ["EMOS Platform", "EMOS Academy", "DMR.agency"].flatMap((name) => {
