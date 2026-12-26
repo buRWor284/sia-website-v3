@@ -16,7 +16,7 @@ const MARKS: ReadonlyArray<Mark> = [
   { name: "HuffPost",                weight: 800, size: 20 },
   { name: "Entrepreneur",            weight: 600, size: 22, serif: true, italic: true },
   { name: "The Next Web",            weight: 800, size: 18 },
-  { name: "Search Engine Journal",   weight: 700, size: 15 },
+  { name: "Search Engine Watch",   weight: 700, size: 15 },
   { name: "SEMrush",                 weight: 700, size: 20, italic: true },
   { name: "SERPed",                  weight: 800, size: 18 },
   { name: "Business.com",            weight: 700, size: 18 },

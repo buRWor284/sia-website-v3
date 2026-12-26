@@ -805,7 +805,7 @@ export default function JournoOutreachChecklistPage() {
           label="The author's own record · Syed Irfan Ajmal"
           kicker="Earned via HARO & similar journalist-outreach platforms"
           lead={<>And it&rsquo;s the same system Syed Irfan Ajmal has used to personally earn backlinks and brand mentions from the likes of:</>}
-          names={["Forbes", "The Next Web", "SEMrush", "Search Engine Journal", "SERPed", "Reader's Digest"]}
+          names={["Forbes", "The Next Web", "SEMrush", "Search Engine Watch", "SERPed", "Reader's Digest"]}
           tail="…and several others."
         />
 
