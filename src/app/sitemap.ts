@@ -57,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The /emoshq hub is the indexed EMOS page and links to it.
     { route: "fractional-cmo",                  changeFrequency: "monthly" as const, priority: 0.9 },
     { route: "work-with-me",                    changeFrequency: "monthly" as const, priority: 0.9 },
-    { route: "resources",                       changeFrequency: "weekly"  as const, priority: 0.8 },
+    { route: "guides",                          changeFrequency: "weekly"  as const, priority: 0.8 },
     { route: "contact",                         changeFrequency: "yearly"  as const, priority: 0.6 },
     { route: "strategy-call",                   changeFrequency: "monthly" as const, priority: 0.8 },
     { route: "podcast",                         changeFrequency: "monthly" as const, priority: 0.7 },
@@ -101,6 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Platform teaser pages (marketing explainers for EMOS-Platform-only tools)
     { route: "tools/assetiq",                   changeFrequency: "monthly" as const, priority: 0.6 },
     { route: "tools/factcheckiq",               changeFrequency: "monthly" as const, priority: 0.6 },
+    { route: "radars",                          changeFrequency: "weekly"  as const, priority: 0.8 },
     // Earned-media data pages (live SignalIQ coverage; refreshed daily)
     { route: "earned-media-radar",              changeFrequency: "daily"   as const, priority: 0.8 },
     { route: "founder-movers",                  changeFrequency: "daily"   as const, priority: 0.8 },

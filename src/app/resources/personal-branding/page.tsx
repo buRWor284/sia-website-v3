@@ -655,8 +655,8 @@ export default function PersonalBrandingGuidePage() {
             {
               title: "Continue reading",
               body: "Explore the other guides — Neuromarketing, Storytelling, and Writing Tips — to build out your full marketing and content toolkit.",
-              cta: "Back to Resources",
-              href: "/resources",
+              cta: "Back to all guides",
+              href: "/guides",
             },
             {
               title: "Get press coverage",

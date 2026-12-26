@@ -1347,8 +1347,8 @@ const BookCall = () => (
           <a href="/tools/signaliq" style={{ color: INK, textDecoration: "underline" }}>SignalIQ</a>
           {" "}or{" "}
           <a href="/tools/pressiq" style={{ color: INK, textDecoration: "underline" }}>PressIQ</a>
-          {" "}first, free tools that map your PR gaps. Bring the output to the call and skip the intake entirely. Full library at{" "}
-          <a href="/resources" style={{ color: INK, textDecoration: "underline" }}>the resources page</a>.
+          {" "}first, free tools that map your PR gaps. Bring the output to the call and skip the intake entirely. Every free tool is on{" "}
+          <a href="/tools" style={{ color: INK, textDecoration: "underline" }}>the tools page</a>.
         </p>
       </div>
       <div style={{ flex: "1 1 340px", borderLeft: `1px solid ${INK}`, paddingLeft: 40 }}>
@@ -1372,16 +1372,15 @@ const ToolsBand = () => (
           Not ready for the call?
         </h3>
         <p style={{ margin: "10px 0 0", fontFamily: SERIF, fontSize: 16, color: INK70, lineHeight: 1.6, fontStyle: "italic", maxWidth: 620 }}>
-          Run the tools my clients use, free in the library: PressIQ,
-          SignalIQ, JournoCollabIQ, PartnerCollabIQ, and 14 more kits,
-          playbooks, and calculators.
+          Run the tools my clients use, free on this site: PressIQ,
+          SignalIQ, JournoCollabIQ, PartnerCollabIQ and more.
         </p>
       </div>
       <a
-        href="/resources"
+        href="/tools"
         style={{ fontFamily: GROT, fontWeight: 800, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: INK, textDecoration: "none", borderBottom: `2px solid ${INK}`, paddingBottom: 4, whiteSpace: "nowrap" }}
       >
-        Browse the library &rarr;
+        See all free tools &rarr;
       </a>
     </div>
   </section>

@@ -42,7 +42,7 @@ const LADDER = [
     title: "Fix it yourself, free",
     body: "The extension hands you a corrected robots.txt and a starter llms.txt on the spot, and the downloadable report explains every finding in plain words. Most sites can be fixed in an afternoon.",
     cta: "Browse the free playbooks",
-    href: "/resources",
+    href: "/guides#playbooks",
   },
   {
     n: "02",

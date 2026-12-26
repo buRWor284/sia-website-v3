@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 import { Subscriptions, CTATicker, Colophon } from '@/components/bureau';
 import { Reveal } from '@/components/motion/Reveal';
 import { ScrollButtons } from '@/components/ScrollButtons';
-import { RESOURCE_COUNT } from '@/components/resources/resources-content';
 import { OFFERS } from '@/data/offers';
 
 /**
@@ -1095,7 +1094,11 @@ export default function HomePage() {
         </div>
         <Reveal className="kits-header">
           <h2 className="section-h2" style={{margin:0}}>Free tools and<br/>live data I&apos;ve built.</h2>
-          <a href="/resources" className="kits-all" style={{color:'var(--INK)'}}>SEE ALL {RESOURCE_COUNT} RESOURCES →</a>
+          <div style={{display:'flex',flexWrap:'wrap',gap:'10px 26px'}}>
+            <a href="/tools" className="kits-all" style={{color:'var(--INK)'}}>ALL TOOLS →</a>
+            <a href="/radars" className="kits-all" style={{color:'var(--INK)'}}>ALL RADARS →</a>
+            <a href="/guides" className="kits-all" style={{color:'var(--INK)'}}>ALL GUIDES →</a>
+          </div>
         </Reveal>
         <div className="kits-grid">
           <Reveal className="kit-card kit-card--lead">

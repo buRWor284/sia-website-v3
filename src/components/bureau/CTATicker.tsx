@@ -32,7 +32,7 @@ export const CTATicker = ({ topOnly = false }: CTATickerProps) => (
         </span>
         <span className="sia-ticker__sep">&nbsp;////&nbsp;</span>
         <span>
-          <a href="/resources#radars" tabIndex={i > 0 ? -1 : undefined}>LIVE RADARS: EARNED MEDIA · KSA TOURISM · FOUNDER MOVERS</a>
+          <a href="/radars" tabIndex={i > 0 ? -1 : undefined}>LIVE RADARS: EARNED MEDIA · KSA TOURISM · FOUNDER MOVERS</a>
         </span>
         <span className="sia-ticker__sep">&nbsp;////&nbsp;</span>
         <span>

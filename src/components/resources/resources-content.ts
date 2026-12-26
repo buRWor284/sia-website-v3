@@ -1,6 +1,7 @@
-// Resource library data — types + CONTENT + RESOURCE_COUNT.
+// Resource library data: types, CONTENT and GUIDE_COUNT. Tools show on /tools,
+// radars on /radars, everything else on /guides.
 // Extracted from ResourcesClientShell.tsx (2026-08-10) so light consumers
-// (e.g. the homepage's "N TOTAL IN THE LIBRARY" link) can import the count
+// can import the data
 // without pulling the whole client shell into their bundle.
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -42,7 +43,7 @@ export interface ContentBase {
   private?: boolean;
   beta?: boolean;
   underReview?: boolean;
-  /** Older work: listed in the Archive at the bottom of /resources. */
+  /** Older work: listed in the Archive at the bottom of /guides. */
   archive?: boolean;
   /** Listed, but the tool itself cannot be used yet, so it is left out of every count. */
   notOpenYet?: boolean;
@@ -135,13 +136,14 @@ export const CONTENT: ContentItem[] = [
     badge: "Video Playlist",
     topics: ["pr", "strategy"],
     title: "EMOS Tools Explained",
+    // The videos themselves are listed in src/data/tool-videos.ts.
     blurb:
-      "Six videos, one for each tool: SignalIQ, AssetIQ, FactCheckIQ, JournoCollabIQ, PressIQ and CoverageIQ.",
+      "Short videos that show each tool at work.",
     youtubeId: "",
-    href: "https://www.youtube.com/playlist?list=PLG2yuHGf_ZNY",
+    href: "/tools#videos",
     y: "2026",
     newsHeadline: "Tool Explainers",
-    newsDeck: "Six videos, one for each EMOS tool, from finding the story to tracking the coverage",
+    newsDeck: "Short videos that show each tool at work",
     hook: "See how each tool works",
   },
   {
@@ -709,12 +711,12 @@ export const LIVE_CONTENT: ContentItem[] = CONTENT.filter((c) => !c.private && !
 /** True for an item's main type and for its second one, if it has one. */
 export const isOfType = (c: ContentItem, type: ContentType): boolean => c.type === type || c.alsoType === type;
 
-// Single source of truth for the count on /resources and the homepage.
-export const countOpen = (items: ContentItem[]): number => items.filter((c) => !c.notOpenYet).length;
-export const RESOURCE_COUNT = countOpen(LIVE_CONTENT);
+// Everything that is not a tool or a radar: the /guides page and its count.
+export const GUIDES: ContentItem[] = LIVE_CONTENT.filter((c) => c.type !== "tool" && c.type !== "radar");
+export const GUIDE_COUNT = GUIDES.length;
 
-// Order of the "Built in 2026" cards on /resources. A new 2026 tool, radar or
-// video that is not named here still shows, after these.
+// Order of the cards on /tools and /radars. A new tool or radar that is not
+// named here still shows, after these.
 export const BUILT_ORDER = [
   "radar-ksa-tourism", "radar-ksa-retail", "radar-ksa-culture", "radar-ksa-arabic",
   "tool-signaliq", "tool-pressiq", "tool-journocollabiq",
@@ -723,20 +725,9 @@ export const BUILT_ORDER = [
   "tool-collabiq", "video-pressiq-explainer",
 ];
 
-// "Start here" row at the top of the unfiltered /resources view: one item of
-// each type, chosen by hand. These are not repeated further down the page.
-export const START_HERE: { type: ContentType; id: string }[] = [
-  { type: "radar", id: "radar-ksa-culture" },
-  { type: "tool", id: "tool-pressiq" },
-  { type: "guide", id: "guide-bing-seo-2026" },
-  { type: "infographic", id: "ig-authority-flywheel" },
-  { type: "playbook", id: "play-personal-branding" },
-  { type: "video", id: "video-emos-tools" },
-];
-
 // Tools Irfan built for his own work. Shown on /tools only and left out of
 // CONTENT on purpose: visitors cannot open them yet, so they must not add to
-// RESOURCE_COUNT. When one opens, give it a page and move it into CONTENT.
+// the count of free tools. When one opens, give it a page and move it into CONTENT.
 export const OWN_TOOLS: { id: string; badge: string; name: string; benefit: string; blurb: string; note: string; ready: boolean }[] = [
   { id: "own-seeniq", badge: "AI answer tracker", name: "SeenIQ", benefit: "See if AI recommends you or a rival.", blurb: "Asks ChatGPT, Gemini and Google AI Mode your buyers\u2019 questions, in English or Arabic, and records who gets named.", note: "Available with client projects", ready: true },
   { id: "own-showiq", badge: "Video maker", name: "ShowIQ", benefit: "Turn a written post into a video.", blurb: "Makes an animated, on-brand LinkedIn video from a short brief, in English or Arabic.", note: "Available with client projects", ready: true },

@@ -21,7 +21,7 @@ Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken 
 
 ## Resources and playbooks
 
-- [Resources hub](https://www.syedirfanajmal.com/resources): Free PR tools, live press-coverage radars, explainer videos, guides and playbooks on earned media, PR, content, and personal branding.
+- [Guides](https://www.syedirfanajmal.com/guides): Free guides, playbooks, infographics and videos on earned media, PR, content, SEO and personal branding.
 - [Personal Branding](https://www.syedirfanajmal.com/resources/personal-branding): Building a personal brand for business results.
 - [Storytelling](https://www.syedirfanajmal.com/resources/storytelling): Brand storytelling techniques.
 - [Neuromarketing](https://www.syedirfanajmal.com/resources/neuromarketing): How neuromarketing works and how to apply it.
@@ -31,6 +31,7 @@ Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken 
 
 ## Radars (live press-coverage data)
 
+- [All radars](https://www.syedirfanajmal.com/radars): Every press radar in one place, by subject.
 - [Earned Media Radar](https://www.syedirfanajmal.com/earned-media-radar): A live map of what the press is covering across PR, earned media, SEO, and AI search. Powered by SignalIQ.
 - [Founder Movers](https://www.syedirfanajmal.com/founder-movers): This week's biggest movers in press coverage across founder and Series-A topics.
 - [KSA Tourism & Hospitality Radar](https://www.syedirfanajmal.com/ksa-tourism-radar): Sourced signals on Saudi tourism (giga-projects, mega-events, hospitality and aviation, faith travel) wired to live press-coverage data.

@@ -14,7 +14,7 @@ const SERIF = "var(--font-serif)";
 
 const OPTIONS = [
   { href: "/",          label: "Home" },
-  { href: "/resources", label: "Resources" },
+  { href: "/guides",    label: "Guides" },
   { href: "/tools",     label: "Free tools" },
 ];
 
