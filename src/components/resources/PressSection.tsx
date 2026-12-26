@@ -1,3 +1,4 @@
+import { useEffect, useRef, type CSSProperties } from "react";
 import { GROT, INK, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens";
 
 // Press section on /resources: a newspaper front page. One lead story, one
@@ -10,8 +11,11 @@ import { GROT, INK, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens
 //     card or lives in the full archive on /about; typed names mixed into a row
 //     of logos look patchy.
 //   • The HBR text is the article's pull quote, verbatim. Do not trim it.
-//   • Logos in /public/assets/press are ink on transparent, made from the
-//     press-kit files.
+//   • Logos in /public/assets/press are ink on transparent. Those with a brand
+//     colour also have a "-color" copy: it shows on hover or focus, and once in
+//     turn when the strip first scrolls into view (so phones see it too).
+//   • The World Bank only allows its logo with written permission, so it stays
+//     a typed article card.
 
 const LEAD = {
   title: "How Qatar Can Become The Silicon Valley Of The Arab World",
@@ -43,13 +47,14 @@ const STORIES: { credit: string; title: string; outlet: string; href: string }[]
 ];
 
 // w/h are the file's own pixels; show is the display width that evens the row out.
-const LOGOS: { name: string; credit: string; file: string; w: number; h: number; show: number; href?: string }[] = [
-  { name: "HuffPost",     credit: "Written for", file: "huffpost",     w: 450, h: 54,  show: 150, href: "https://www.huffpost.com/entry/3-lessons-that-made-me-a-better-human-being-and-entrepreneur_b_8231398" },
+const LOGOS: { name: string; credit: string; file: string; w: number; h: number; show: number; color?: true; href?: string }[] = [
+  { name: "HuffPost",     credit: "Written for", file: "huffpost",     w: 450, h: 54,  show: 150, color: true, href: "https://www.huffpost.com/entry/3-lessons-that-made-me-a-better-human-being-and-entrepreneur_b_8231398" },
   // The Next Web removed the original, so this is the archived copy.
   { name: "The Next Web", credit: "Quoted in",   file: "the-next-web", w: 307, h: 130, show: 104, href: "https://web.archive.org/web/20210128063147/https://thenextweb.com/guests/14-pro-tips-to-do-pr-for-your-startup-differently/" },
   { name: "Entrepreneur", credit: "Linked from", file: "entrepreneur", w: 237, h: 47, show: 150, href: "https://www.entrepreneur.com/article/289512" },
-  { name: "SEMrush",      credit: "Written for", file: "semrush",      w: 272, h: 100, show: 112 },
-  { name: "SERPed",       credit: "Written for", file: "serped",       w: 155, h: 120, show: 70,  href: "https://www.serped.com/experts-on-how-ai-will-change-seo" },
+  { name: "SEMrush",      credit: "Written for", file: "semrush",      w: 272, h: 100, show: 112, color: true },
+  { name: "Aurora",       credit: "Written for", file: "aurora",       w: 360, h: 152, show: 124, color: true, href: "https://aurora.dawn.com/news/1141486/learning-about-seo-20" },
+  { name: "SERPed",       credit: "Written for", file: "serped",       w: 155, h: 120, show: 70, color: true,  href: "https://www.serped.com/experts-on-how-ai-will-change-seo" },
 ];
 
 const CSS = `
@@ -75,20 +80,37 @@ const CSS = `
 .pf-story .pf-caps b{ font-weight:800; color:${INK}; text-align:right; }
 .pf-story:hover{ background:${YEL}; }
 .pf-lead:hover h3, .pf-quote:hover blockquote{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
-.pf-logos{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border:1px solid ${INK}; border-top:0; }
+.pf-logos{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border:1px solid ${INK}; border-top:0; }
 .pf-logos li + li{ border-left:1px solid ${INK}; }
 .pf-logo{ height:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:14px; padding:22px 14px 16px; }
-.pf-logo > span:first-child{ height:56px; display:flex; align-items:center; justify-content:center; }
+.pf-logo > span:first-child{ width:100%; height:56px; display:flex; align-items:center; justify-content:center; }
 .pf-logo i{ font-style:normal; }
-.pf-logo img{ display:block; max-width:100%; height:auto; }
+.pf-logo img{ display:block; width:100%; height:auto; }
 .pf-logo .pf-caps{ font-size:10px; color:${INK55}; white-space:nowrap; }
-.pf a.pf-logo:hover{ background:${YEL}; }
+.pf-mark{ position:relative; display:block; }
+.pf-mark img + img{ position:absolute; inset:0; opacity:0; }
+.pf-mark img{ transition:opacity .25s ease; }
+.pf-logo:hover .pf-mark.two img:first-child, a.pf-logo:focus-visible .pf-mark.two img:first-child{ opacity:0; }
+.pf-logo:hover .pf-mark img + img, a.pf-logo:focus-visible .pf-mark img + img{ opacity:1; }
+.pf a.pf-logo:hover{ background:${PAPER2}; }
+.pf-logo:hover .pf-caps{ color:${INK}; }
+@media (prefers-reduced-motion:no-preference){
+  .pf-run .pf-mark{ animation:pfLift 1.5s ease both; animation-delay:calc(var(--i) * .16s); }
+  .pf-run .pf-mark.two img:first-child{ animation:pfInk 1.5s ease; animation-delay:calc(var(--i) * .16s); }
+  .pf-run .pf-mark img + img{ animation:pfColor 1.5s ease; animation-delay:calc(var(--i) * .16s); }
+}
+@keyframes pfLift{ 0%,60%,100%{ transform:none; } 25%{ transform:translateY(-5px); } }
+@keyframes pfInk{ 0%,100%{ opacity:1; } 20%,70%{ opacity:0; } }
+@keyframes pfColor{ 0%,100%{ opacity:0; } 20%,70%{ opacity:1; } }
 .pf a:focus-visible{ outline:3px solid ${YEL}; outline-offset:-3px; box-shadow:inset 0 0 0 5px ${INK}; }
 @media (max-width:1000px){
   .pf-grid{ grid-template-columns:minmax(0,1fr); }
   .pf-lead{ border-right:0; border-bottom:1px solid ${INK}; }
   .pf-logo .pf-caps{ letter-spacing:.08em; }
   .pf-logo .pf-caps i{ display:none; }
+  .pf-logos{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .pf-logos li:nth-child(n+4){ border-top:1px solid ${INK}; }
+  .pf-logos li:nth-child(3n+1){ border-left:0; }
 }
 @media (max-width:640px){
   .pf{ padding:52px 20px; }
@@ -96,18 +118,29 @@ const CSS = `
   .pf-photo{ width:94%; padding:6px; box-shadow:6px 6px 0 ${INK}; }
   .pf .pf-quote{ padding:26px 20px; }
   .pf-story{ padding:18px 20px; }
-  .pf-logos{ grid-template-columns:repeat(6,minmax(0,1fr)); }
-  .pf-logos li{ grid-column:span 3; }
-  .pf-logos li:nth-child(n+3){ grid-column:span 2; border-top:1px solid ${INK}; }
-  .pf-logos li:nth-child(3){ border-left:0; }
+  .pf-logos{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pf-logos li:nth-child(n+3){ border-top:1px solid ${INK}; }
+  .pf-logos li:nth-child(even){ border-left:1px solid ${INK}; }
+  .pf-logos li:nth-child(odd){ border-left:0; }
   .pf-logo{ padding:18px 10px 14px; }
 }
-@media (prefers-reduced-motion:reduce){ .pf-photo{ transition:none; } }
+@media (prefers-reduced-motion:reduce){ .pf-photo, .pf-mark img{ transition:none; } }
 `;
 
 const EXT = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export function PressSection() {
+  const strip = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const el = strip.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { el.classList.add("pf-run"); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section id="res-press" className="pf">
       <style>{CSS}</style>
@@ -156,13 +189,19 @@ export function PressSection() {
         </div>
       </div>
 
-      <ul className="pf-logos">
-        {LOGOS.map((l) => {
+      <ul className="pf-logos" ref={strip}>
+        {LOGOS.map((l, i) => {
           const body = (
             <>
               <span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/assets/press/${l.file}.png`} alt={l.name} width={l.w} height={l.h} style={{ width: l.show }} loading="lazy" />
+                <span className={l.color ? "pf-mark two" : "pf-mark"} style={{ "--i": i, width: l.show, maxWidth: "100%" } as CSSProperties}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/assets/press/${l.file}.png`} alt={l.name} width={l.w} height={l.h} loading="lazy" />
+                  {l.color ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={`/assets/press/${l.file}-color.png`} alt="" width={l.w} height={l.h} loading="lazy" />
+                  ) : null}
+                </span>
               </span>
               <span className="pf-caps">{l.credit}{l.href ? <i> →</i> : null}</span>
             </>
