@@ -1,6 +1,7 @@
 "use client";
 
 import { ResourceDrawing } from "./ResourceDrawing";
+import { PressSection } from "./PressSection";
 import { BUILT_CSS, COMPACT_CSS, DRAW_CSS } from "./built-cards";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Mark, SCaps, SectionMast } from "@/components/bureau/primitives";
@@ -729,80 +730,6 @@ function PodcastTeaser({ episodeCount }: { episodeCount: number }) {
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// PRESS
-// ─────────────────────────────────────────────────────────────────────────────
-
-const PRESS_OUTLETS: [string, string][] = [
-  // Two separate credits: he writes for the Middle East edition and is quoted in the US one.
-  ["Forbes Middle East", "Contributor"],
-  ["Forbes (USA)", "Quoted"],
-  ["Harvard Business Review", "Case study"],
-  ["HuffPost", "Contributor"],
-  ["The Next Web (TNW)", "Quoted"],
-  ["Entrepreneur", "Linked from"],
-  ["Search Engine Journal", "Contributor"],
-  ["SEMrush Blog", "Contributor"],
-  ["Business.com", "Contributor"],
-  ["Reader's Digest", "Featured"],
-  ["Virgin Startup", "Contributor"],
-  ["The World Bank Blog", "Contributor"],
-  ["CNET", "Featured"],
-  ["SERPed", "Contributor"],
-];
-
-function PressSection() {
-  return (
-    <section id="res-press" style={{ background: PAPER, padding: "70px 56px", borderTop: `1px solid ${INK}` }}>
-      {/* Section mast */}
-      <div style={{ marginBottom: 44 }}>
-        <div style={{ borderTop: `1px solid ${INK}` }}><div style={{ marginTop: 3, borderTop: `3px solid ${INK}` }} /></div>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 0 7px" }}>
-          <span style={{ display: "inline-block", padding: "4px 9px 5px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase" }}>Press</span>
-          <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: INK55 }}>Bylines & Citations · Selected publications</span>
-          <div style={{ flex: 1, height: 1, background: "rgba(26,20,16,.35)" }} />
-        </div>
-        <div style={{ borderTop: `1px solid ${INK}` }} />
-      </div>
-
-      <div className="res-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 80, alignItems: "start" }}>
-        <div>
-          <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px,4.5vw,58px)", lineHeight: 1.0, letterSpacing: "-0.025em", color: INK, margin: "0 0 20px" }}>
-            Where the writing<br /><em>has <span style={{ background: YEL, color: INK, padding: "0 0.1em" }}>gone.</span></em>
-          </h2>
-          <p style={{ fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.65, color: INK70, maxWidth: 360 }}>
-            Publications I have written for, been quoted in, or been featured by. A fuller index lives on the About page.
-          </p>
-        </div>
-        <div className="res-press-cols" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0 }}>
-          {/* Left col */}
-          <div>
-            {PRESS_OUTLETS.slice(0, Math.ceil(PRESS_OUTLETS.length / 2)).map(([n, note]) => (
-              <div key={n} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "12px 16px 12px 0", borderBottom: `1px solid ${INK15}` }}>
-                <span style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 15.5, color: INK }}>{n}</span>
-                <span style={{ fontFamily: GROT, fontSize: 9, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: INK55 }}>{note}</span>
-              </div>
-            ))}
-          </div>
-          {/* Right col */}
-          <div style={{ paddingLeft: 20, borderLeft: `1px solid ${INK15}` }}>
-            {PRESS_OUTLETS.slice(Math.ceil(PRESS_OUTLETS.length / 2)).map(([n, note]) => (
-              <div key={n} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "12px 0", borderBottom: `1px solid ${INK15}` }}>
-                <span style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 15.5, color: INK }}>{n}</span>
-                <span style={{ fontFamily: GROT, fontSize: 9, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: INK55 }}>{note}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div style={{ marginTop: 36, paddingTop: 28, borderTop: `1px solid ${INK15}` }}>
-        <a href="/about#press" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "11px 20px", background: INK, color: PAPER, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", textDecoration: "none" }}>See the full press archive →</a>
       </div>
     </section>
   );
