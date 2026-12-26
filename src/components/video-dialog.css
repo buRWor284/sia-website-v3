@@ -1,0 +1,47 @@
+/* Video thumbnail button, large player and the tool video cards.
+   !important on the image beats the phone rule in globals.css that sets every
+   image to height: auto. */
+.vd-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #1a1410; cursor: pointer; overflow: hidden; }
+.vd-thumb img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; display: block; }
+.vd-play { position: absolute; left: 0; bottom: 0; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; padding-left: 4px; background: #f5b81f; color: #1a1410; border: 1px solid #1a1410; font-size: 20px; }
+.vd-thumb:hover .vd-play { background: #f1ebde; }
+.vd-thumb:focus-visible { outline: 3px solid #f5b81f; outline-offset: -3px; }
+.vd-len { position: absolute; right: 8px; bottom: 8px; padding: 3px 7px; background: #1a1410; color: #f1ebde; font-family: var(--font-grot); font-weight: 700; font-size: 12px; line-height: 1.4; }
+
+.vd-dialog { margin: auto; padding: 0; width: min(1280px, 96vw, 150vh); max-width: none; max-height: none; border: 1px solid #f5b81f; background: #1a1410; color: #f1ebde; }
+.vd-dialog::backdrop { background: rgba(14,13,10,.86); }
+.vd-bar { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; padding-left: 16px; font-family: var(--font-grot); font-weight: 700; font-size: 14px; line-height: 1.3; }
+.vd-bar span { padding: 12px 0; }
+.vd-bar button { flex: none; min-height: 44px; padding: 0 16px; border: 0; background: #f5b81f; color: #1a1410; font-family: var(--font-grot); font-weight: 800; font-size: 12px; cursor: pointer; }
+.vd-bar button:hover { background: #f1ebde; }
+.vd-bar button:focus-visible { outline: 3px solid #f1ebde; outline-offset: -5px; }
+.vd-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.vd-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Cards: /tools and /emos-platform */
+.tv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 700px) { .tv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1060px) {
+  .tv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tv-grid[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Five: two wide ones, then three, so no gap is left. */
+  .tv-grid[data-n="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tv-grid[data-n="5"] > * { grid-column: span 2; }
+  .tv-grid[data-n="5"] > :nth-child(-n+2) { grid-column: span 3; }
+}
+.tv-card { margin: 0; min-width: 0; display: flex; flex-direction: column; border: 1px solid #1a1410; background: #e8e0cc; color: #1a1410; }
+.tv-card .vd-thumb { border-bottom: 1px solid #1a1410; }
+.tv-card figcaption { padding: 14px 18px 18px; font-family: var(--font-serif); font-size: 16px; line-height: 1.45; color: rgba(26,20,16,.8); }
+.tv-card b { display: block; margin-bottom: 4px; font-size: 21px; line-height: 1.2; color: #1a1410; }
+.tv-card small { display: block; margin-top: 6px; font-family: var(--font-grot); font-size: 12.5px; color: rgba(26,20,16,.72); }
+
+/* One video with a line beside it: the tool pages */
+.tv-strip { display: grid; grid-template-columns: 232px minmax(0, 1fr); border: 1px solid #1a1410; background: #e8e0cc; color: #1a1410; text-align: left; }
+.tv-strip .vd-thumb { height: 100%; min-height: 130px; border-right: 1px solid #1a1410; }
+.tv-strip-text { padding: 16px 20px; align-self: center; font-family: var(--font-serif); font-size: 16px; line-height: 1.45; }
+.tv-strip-text b { display: block; margin-bottom: 4px; font-size: 21px; line-height: 1.2; }
+.tv-strip-text small { display: block; margin-top: 6px; font-family: var(--font-grot); font-size: 12.5px; color: rgba(26,20,16,.72); }
+@media (max-width: 560px) {
+  .tv-strip { grid-template-columns: minmax(0, 1fr); }
+  .tv-strip .vd-thumb { height: auto; border-right: 0; border-bottom: 1px solid #1a1410; }
+}

@@ -72,13 +72,15 @@ const ALL_ITEMS: ReadonlyArray<GalleryItem> = [
   // ── VIDEOS ────────────────────────────────────────────────────────────────
   { format:"video", country:"UAE",       id:"uSn4s5ZbJcQ", title:"Panel · Marketing to the Modern Muslim Traveller", where:"ATM Dubai, UAE · April 2018",    startAt:743 },
   { format:"video", country:"UAE",       id:"2mJ3o2LyWAc", title:"Media Hacks · Free Publicity Online",              where:"IN5, Dubai, UAE · 2018"          },
+  { format:"video", country:"UAE",       id:"r9aVhbQBxsw", title:"Inbound Marketing Workshop",                       where:"AstroLabs, Dubai, UAE"           },
   { format:"video", country:"Malaysia",  id:"50SIoLI-TW4", title:"Digital Marketing Workshop @ MaGIC",               where:"Cyberjaya, Malaysia · 2019"      },
   { format:"video", country:"Indonesia", id:"OwQpDj4c1LE", title:"DMSS Conference · Media Hacks workshop",           where:"Bali, Indonesia · October 2017"  },
   { format:"video", country:"Pakistan",  id:"rRUS5dlJdc4", title:"Personal Branding Workshop",                       where:"Durshal, KP, Pakistan"           },
   { format:"video", country:null,        id:"zBUeBo4srpA", title:"Writing Your Way to Success",                      where:"20-min webinar · 3 case studies" },
 ];
 
-const PLAYLIST    = "https://www.youtube.com/watch?v=9Zn9TE6Nz6Y&list=PLY3hQIOPokONs4kpRS0d9rLQ6gjv6Hlij";
+// "SIA Workshops & Speaking". Until 26 Dec 2026 this opened the podcast playlist.
+const PLAYLIST    = "https://www.youtube.com/playlist?list=PLY3hQIOPokON_uNiEcWBJXBf43FSswXtY";
 const TOTAL_PHOTOS = ALL_ITEMS.filter(i => i.format === "photo").length;
 const TOTAL_VIDEOS = ALL_ITEMS.filter(i => i.format === "video").length;
 const TOTAL_ITEMS  = ALL_ITEMS.length;
@@ -418,7 +420,7 @@ const VideoReelPlayer = ({ videos }: { videos: VideoItem[] }) => {
             fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase",
             border: `1px solid rgba(250,250,250,.3)`,
           }}>
-            Full playlist on YouTube ↗
+            All my talks on YouTube ↗
           </a>
         </div>
       </div>

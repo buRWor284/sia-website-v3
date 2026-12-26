@@ -29,6 +29,7 @@ import {
 import { HRule, SCaps } from "@/components/bureau/primitives";
 import { ToolHeader } from "@/components/tools/ToolHeader";
 import { ToolPipelineFooter } from "@/components/tools/ToolPipelineFooter";
+import { ToolVideoStrip } from "@/components/tools/ToolVideos";
 
 /* ── On-ink paper transparencies (spec: paper #f1ebde on ink) ─────────────── */
 const P72 = "rgba(241,235,222,.72)";
@@ -212,6 +213,7 @@ export default function AssetIQPage() {
               </div>
             </header>
 
+            <ToolVideoStrip tool="assetiq" style={{ padding: "32px clamp(16px,3vw,40px) 0" }} />
             <div style={{ padding: "40px 40px 8px" }}>
 
               {/* ── ACT ① SIGNAL IN ──────────────────────────────────────────── */}

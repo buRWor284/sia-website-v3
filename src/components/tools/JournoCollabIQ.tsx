@@ -9,6 +9,7 @@
 import { useState, useEffect, useReducer, useRef } from "react";
 import { QUOTA_LIMITS } from "@/lib/gate/quota-limits";
 import { ToolPipelineFooter } from "@/components/tools/ToolPipelineFooter";
+import { ToolVideoStrip } from "@/components/tools/ToolVideos";
 import { EmailGateModal, EmosCTAStrip } from "@/components/tools/ToolCTAStrips";
 
 // ── Design tokens ──────────────────────────────────────────────────────────────
@@ -257,7 +258,8 @@ function Stage1({ state, dispatch }: { state: CollabState; dispatch: React.Dispa
       title="Find the journalists who'll actually cover this."
       subtitle="JournoCollabIQ surfaces the reporters who cover your beat, grounded in their recent work, then gives you the angle, a media list, and a targeting brief to land the story."
       heroExtra={
-        <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 40 }}>
+        <>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 20 }}>
           <a href="/tools/journocollabiq/how-it-works" target="_blank" rel="noopener noreferrer" style={{ ...ghostBtn(), padding: "10px 18px", fontSize: 11, textDecoration: "none" }}>
             See a worked example →
           </a>
@@ -265,6 +267,8 @@ function Stage1({ state, dispatch }: { state: CollabState; dispatch: React.Dispa
             8 fit criteria · 5 stages · 3 tiers
           </span>
         </div>
+        <ToolVideoStrip tool="journocollabiq" style={{ marginBottom: 40 }} />
+        </>
       }
     >
       <div style={{ marginBottom: 48 }}>

@@ -144,6 +144,21 @@ export const CONTENT: ContentItem[] = [
     newsDeck: "Six videos, one for each EMOS tool, from finding the story to tracking the coverage",
     hook: "See how each tool works",
   },
+  {
+    id: "video-inbound-course-urdu",
+    type: "video",
+    badge: "Free Course · In Urdu",
+    topics: ["content-marketing", "seo", "strategy"],
+    title: "Inbound Marketing Course (in Urdu)",
+    blurb:
+      "Five live sessions, ten hours in all, taught in Urdu to the students of IDM Pakistan in 2018. Free on YouTube.",
+    youtubeId: "",
+    href: "https://www.youtube.com/playlist?list=PLY3hQIOPokOPlMnsJ_GqCIsAlaipM5j7j",
+    y: "2018",
+    newsHeadline: "Ten Hours, in Urdu",
+    newsDeck: "Ten hours of live inbound marketing classes, in Urdu, from 2018",
+    hook: "A full course, free, in Urdu",
+  },
   // ── TOOLS ────────────────────────────────────────────────────────────────
   {
     id: "tool-pressiq",

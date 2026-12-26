@@ -18,27 +18,28 @@ type FooterCol = {
 
 // Same groups and names as the top menu (SiteHeader.tsx, NAV). Change one,
 // change the other. No Home link: the logo does that job. Tools & Resources is a
-// short pick, not the full menu list: the KSA radars sit under "Press trend
+// short pick, not the full menu list: every radar sits under "Press trend
 // radars", JournoCollabIQ and the rest under "All tools". (26 Dec 2026)
 const COLS: ReadonlyArray<FooterCol> = [
   {
-    head: "Work With Me",
+    head: "Clients & Results",
     items: [
-      { label: "Fractional CMO", href: "/fractional-cmo" },
-      { label: "DMR.agency ↗",   href: "https://dmr.agency", external: true },
       { label: "Case Studies ↗", href: "https://dmr.agency/case-studies/", external: true },
       { label: "Testimonials",   href: "/testimonials" },
       { label: "Clients",        href: "/clients" },
-      { label: "Compare all options →", href: "/work-with-me" },
     ],
   },
   {
-    head: "EMOS",
+    head: "Work With Me",
     items: [
-      { label: "EMOS Academy",    href: "/emos-academy" },
-      { label: "EMOS Platform",   href: "/emos-platform" },
+      { label: "Fractional CMO",  href: "/fractional-cmo" },
       { label: "EMOS Residency",  href: "/emos-residency" },
+      { label: "EMOS Academy",    href: "/emos-academy" },
       { label: "EMOS Curriculum", href: "/resources/emoscurriculum" },
+      { label: "Team Workshops",  href: "/speaking" },
+      { label: "DMR.agency ↗",    href: "https://dmr.agency", external: true },
+      { label: "EMOS Platform",   href: "/emos-platform" },
+      { label: "Compare all options →", href: "/work-with-me" },
       { label: "Tour EMOS HQ →",  href: "/emoshq" },
     ],
   },
@@ -57,8 +58,8 @@ const COLS: ReadonlyArray<FooterCol> = [
       { label: "SignalIQ:",        note: "find a story",     href: "/tools/signaliq" },
       { label: "PressIQ:",         note: "score your pitch", href: "/tools/pressiq" },
       { label: "PartnerCollabIQ:", note: "find partners",    href: "/tools/partnercollabiq" },
+      { label: "Tool videos",            href: "/tools#videos" },
       { label: "All tools →",            href: "/tools" },
-      { label: "Earned Media Radar",     href: "/earned-media-radar" },
       { label: "Press trend radars →",   href: "/resources#radars" },
       { label: "All resources →",        href: "/resources" },
     ],
@@ -75,10 +76,11 @@ const COLS: ReadonlyArray<FooterCol> = [
   },
 ];
 
+// YouTube has its own labelled button above these icons.
+const YOUTUBE = "https://www.youtube.com/@syedirfanajmal/";
 const SOCIAL: ReadonlyArray<FooterLink> = [
   { label: "LinkedIn",       href: "https://www.linkedin.com/in/syedirfanajmal/" },
   { label: "X",              href: "https://x.com/syedirfanajmal" },
-  { label: "YouTube",        href: "https://youtube.com/@syedirfanajmal/" },
   { label: "Apple Podcasts", href: "https://podcasts.apple.com/us/podcast/syed-irfan-ajmal/id1347540466" },
   { label: "Spotify",        href: "https://open.spotify.com/show/4ZUfaOaYVckXQ7Q9JnMS92" },
 ];
@@ -203,6 +205,11 @@ export const Colophon = () => (
       </div>
       <div className="colophon-side">
         <Link href={CALENDLY} className="colophon-book">Book a strategy call →</Link>
+        <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="colophon-yt" aria-label="Watch on YouTube: talks, podcast and tool videos (opens in a new tab)">
+          <svg viewBox={SOCIAL_ICONS.YouTube.viewBox} width="30" height="30" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS.YouTube.d} /></svg>
+          <span><b>Watch on YouTube</b>Talks, podcast and tool videos</span>
+          <span aria-hidden="true">↗</span>
+        </a>
         <ul className="colophon-social" aria-label="Social and podcast links">
           {SOCIAL.map((l) => (
             <li key={l.label}>
@@ -232,10 +239,14 @@ export const Colophon = () => (
                 </li>
               ) : (
                 <li key={item.label}>
-                  <Link href={item.href} className="colophon-link" style={S.link}>
+                  {/* Section links use a plain <a>, as in SiteHeader.tsx */}
+                  {item.href.includes("#") ? <a href={item.href} className="colophon-link" style={S.link}>
                     {item.label}
                     {item.note && <span style={S.note}> {item.note}</span>}
-                  </Link>
+                  </a> : <Link href={item.href} className="colophon-link" style={S.link}>
+                    {item.label}
+                    {item.note && <span style={S.note}> {item.note}</span>}
+                  </Link>}
                 </li>
               )
             )}

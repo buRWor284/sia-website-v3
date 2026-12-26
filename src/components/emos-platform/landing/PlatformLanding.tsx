@@ -2,6 +2,8 @@ import Link from "next/link";
 import { EmosFamilyBar } from "@/components/EmosFamilyBar";
 import type { CSSProperties, ReactNode } from "react";
 import { QUOTES } from "@/data/testimonial-quotes";
+import { ToolVideoGrid } from "@/components/tools/ToolVideos";
+import { TOOL_VIDEOS } from "@/data/tool-videos";
 import { ZoomShot } from "./ZoomShot";
 import { BUILDER_CREDS, COMPARISON, EARNED_MEDIA_STATS, EMOS_PLATFORM_ONBOARDING_URL, FAQ, PRICE_BOX_ALLOWANCES, type FaqItem } from "./content";
 
@@ -425,6 +427,10 @@ export function PlatformLanding({ signedIn, signedInEmail }: { signedIn: boolean
             );
           })}
         </div>
+
+        {/* FactCheckIQ is left out: it is not in the Platform. */}
+        <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(24px,2.6vw,34px)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: "48px 0 18px", color: INK }}>Watch the tools work</h3>
+        <ToolVideoGrid videos={TOOL_VIDEOS.filter((v) => !v.notInPlatform)} />
       </section>
 
       {/* ── § 02 Free tools vs Platform ──────────────────────────────────── */}

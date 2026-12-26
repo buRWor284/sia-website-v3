@@ -768,6 +768,24 @@ body > * { position: relative; z-index: 2; }
 }
 .colophon-book:hover { background: #ffc83a; }
 .colophon-book:focus-visible { outline: 3px solid #f1ebde; outline-offset: 2px; }
+.colophon-yt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 1px solid #f5b81f;
+  color: #f1ebde;
+  font: 500 14px/1.35 var(--font-grot), Arial, sans-serif;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+.colophon-yt svg { flex: none; color: #f5b81f; }
+.colophon-yt b { display: block; font-size: 16px; font-weight: 800; }
+.colophon-yt > span:last-child { margin-left: auto; color: #f5b81f; font-weight: 700; }
+.colophon-yt:hover, .colophon-yt:focus-visible { background: #f5b81f; color: #1a1410; }
+.colophon-yt:is(:hover, :focus-visible) > :is(svg, span) { color: #1a1410; }
+.colophon-yt:focus-visible { outline: 3px solid #f1ebde; outline-offset: 2px; }
 .colophon-social {
   list-style: none;
   margin: 12px 0 0;

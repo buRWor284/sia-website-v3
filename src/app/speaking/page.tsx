@@ -141,6 +141,8 @@ const REELS: ReadonlyArray<Reel> = [
     venue: "Arabian Travel Market 2018", city: "Dubai",     region: "UAE",        note: "Onstage with industry leaders.", badge: "Featured", startAt: 743 },
   { id: "2mJ3o2LyWAc", title: "Media Hacks · Free Publicity Online",
     venue: "IN5 Innovation Hub",        city: "Dubai",     region: "UAE",        note: "Workshop · the earned-media playbook"                           },
+  { id: "r9aVhbQBxsw", title: "Inbound Marketing Workshop",
+    venue: "AstroLabs",                 city: "Dubai",     region: "UAE",        note: "Workshop · 59 minutes"                                          },
   { id: "50SIoLI-TW4", title: "Digital Marketing Workshop at MaGIC",
     venue: "MaGIC",                     city: "Cyberjaya", region: "Malaysia",   note: "Workshop · marketing for entrepreneurs"                         },
   { id: "OwQpDj4c1LE", title: "DMSS Conference · Media Hacks",
@@ -505,7 +507,7 @@ const WatchTheWork = () => {
         {/* Left - reel list */}
         <div>
           <h2 style={{ margin: 0, fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(28px, 5vw, 50px)", color: PAPER, lineHeight: 1.0, letterSpacing: "-0.025em" }}>
-            Six reels<br />
+            Seven reels<br />
             <span style={{ fontStyle: "italic", color: YEL }}>from the road.</span>
           </h2>
           <p style={{ marginTop: 16, fontFamily: SERIF, fontSize: 15.5, color: "rgba(250,250,250,.7)", lineHeight: 1.5, maxWidth: 360 }}>

@@ -8,6 +8,7 @@ import { QUOTES, TESTIMONIAL_COUNT } from "@/data/testimonial-quotes";
 import { CLIENTS_TIER1, CLIENTS_TIER2 } from "@/data/clients";
 import { OfferDrawing } from "@/components/OfferDrawing";
 import { DRAW_CSS } from "@/components/resources/built-cards";
+import { VideoDialog } from "@/components/VideoDialog";
 import { NeedPicker } from "./NeedPicker";
 import "./work-with-me.css";
 
@@ -191,6 +192,14 @@ export default function WorkWithMePage() {
                   <span><b>Brie Moreau</b>Co-founder, DMSS.io Conference, Bali</span>
                 </div>
               </div>
+            </div>
+            <div className="wwm-vid">
+              <div className="wwm-vid-text">
+                <p className="wwm-stat">3&times;</p>
+                <p className="wwm-stat-l">sales growth. Hear it from the client.</p>
+                <div className="wwm-who"><span><b>Yasir Hussain Sheikh</b>CEO, ALRUG</span><Link href="/testimonials">See all the videos</Link></div>
+              </div>
+              <VideoDialog id="g1W-7bJUmeA" title="Yasir Hussain Sheikh, CEO of ALRUG, on how his sales grew 3x" length="0:39" />
             </div>
             <ul className="wwm-logos" aria-label="Some of the clients I have worked with">
               {LOGOS.map((l) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { CARD_COPY } from "./card-copy";
 import { BUILT_CSS, COMPACT_CSS, DRAW_CSS } from "@/components/resources/built-cards";
 import { ResourceDrawing } from "@/components/resources/ResourceDrawing";
@@ -65,6 +65,11 @@ const GRID_CSS = `
   @media (min-width: 700px) { .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1060px) { .tl-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1240px) { .tl-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tl-help { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-top: 16px; padding: 16px 20px; border: 1px solid ${INK}; }
+  .tl-help p { margin: 0; font-family: ${SERIF}; font-size: 18px; line-height: 1.4; }
+  .tl-help a { padding: 13px 18px; background: ${INK}; color: ${YEL}; font-family: ${GROT}; font-weight: 800; font-size: 11px; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+  .tl-help a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .tl-help a:focus-visible { outline: 3px solid ${INK}; outline-offset: 3px; }
   .tl-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 20px; padding-top: 12px; border-top: 2px solid ${INK}; }
   .tl-head h2 { margin: 0; font-family: ${GROT}; font-weight: 800; font-size: 19px; line-height: 1.3; letter-spacing: .03em; text-transform: uppercase; }
   .tl-head p { margin: 0; font-family: ${SERIF}; font-size: 17px; line-height: 1.4; color: ${INK70}; }
@@ -131,7 +136,7 @@ function RadarArt({ id }: { id: string }) {
   );
 }
 
-export function ToolsClientShell({ pipeline, otherTools, radars, ownTools }: { pipeline: PipelineTool[]; otherTools: ExtraTool[]; radars: ExtraTool[]; ownTools: ExtraTool[] }) {
+export function ToolsClientShell({ pipeline, otherTools, radars, ownTools, videos, videoCount }: { pipeline: PipelineTool[]; otherTools: ExtraTool[]; radars: ExtraTool[]; ownTools: ExtraTool[]; videos: ReactNode; videoCount: number }) {
   const [tab, setTab] = useState<Tab>("all");
 
   // Honour a shared #emos / #howitworks / #other / #radars / #all link on first load.
@@ -141,6 +146,18 @@ export function ToolsClientShell({ pipeline, otherTools, radars, ownTools }: { p
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from URL hash on first load
       setTab(hash as Tab);
     }
+  }, []);
+
+  // The menu links to #videos. That section only shows under "All" and "How It
+  // Works", so a visitor on another tab is moved to "All" first.
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash !== "#videos") return;
+      setTab((t) => (t === "howitworks" ? t : "all"));
+      requestAnimationFrame(() => document.getElementById("videos")?.scrollIntoView());
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   const selectTab = (key: Tab) => {
@@ -214,6 +231,19 @@ export function ToolsClientShell({ pipeline, otherTools, radars, ownTools }: { p
               );
             })}
           </div>
+
+          <div className="tl-help">
+            <p><strong>Want help with these steps?</strong> EMOS Academy walks you through them.</p>
+            <a href="/emos-academy">Explore EMOS Academy →</a>
+          </div>
+        </section>
+      )}
+
+      {/* ── Videos ───────────────────────────────────────────────────────── */}
+      {(tab === "all" || isHowItWorks) && (
+        <section id="videos" style={{ padding: "20px 56px", scrollMarginTop: "calc(var(--site-header-h, 0px) + 12px)" }}>
+          <SectionHead title="Watch the tools work" goal="Short walkthroughs with sample data." count={`${videoCount} videos`} />
+          {videos}
         </section>
       )}
 

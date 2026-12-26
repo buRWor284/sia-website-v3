@@ -15,6 +15,7 @@ import Link from "next/link";
 import { PAPER, PAPER2, INK, INK55, INK35, INK15, YEL, SERIF, GROT, MONO } from "@/lib/tokens";
 import { ToolHeader } from "@/components/tools/ToolHeader";
 import { ToolPipelineFooter } from "@/components/tools/ToolPipelineFooter";
+import { ToolVideoStrip } from "@/components/tools/ToolVideos";
 import { EmailCaptureStrip, EmosCTAStrip } from "@/components/tools/ToolCTAStrips";
 import { SectionMast, DataSourceNote } from "@/components/coverageiq/primitives";
 import { CIQ_CSS } from "@/components/coverageiq/core-css";
@@ -263,6 +264,7 @@ export default function CoverageIQ() {
 
       {/* ── Main content ─────────────────────────────────────────────────── */}
       <main style={{ maxWidth: 1240, marginInline: "auto", padding: "32px clamp(20px,4vw,56px) 80px" }}>
+        {activeTab === "pipeline" && <ToolVideoStrip tool="coverageiq" style={{ maxWidth: 640, marginBottom: 28 }} />}
         <SectionMast {...sectionMastProps[activeTab]} />
         {activeTab === "pipeline"  && <PipelineView pitches={vmPitches} />}
         {activeTab === "followups" && <FollowUpsView pitches={vmPitches} />}

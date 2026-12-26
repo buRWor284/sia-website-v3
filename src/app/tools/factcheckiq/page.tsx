@@ -28,6 +28,7 @@ import {
 import { HRule, SCaps } from "@/components/bureau/primitives";
 import { ToolHeader } from "@/components/tools/ToolHeader";
 import { ToolPipelineFooter } from "@/components/tools/ToolPipelineFooter";
+import { ToolVideoStrip } from "@/components/tools/ToolVideos";
 
 const P72 = "rgba(241,235,222,.72)";
 const P55 = "rgba(241,235,222,.55)";
@@ -278,6 +279,7 @@ export default function FactcheckIQPage() {
               </div>
             </header>
 
+            <ToolVideoStrip tool="factcheckiq" style={{ padding: "32px clamp(16px,3vw,40px) 0" }} />
             <div style={{ padding: "38px 40px 44px" }}>
 
               {/* ── LANE 1 — RAW DRAFT IN ────────────────────────────────────── */}

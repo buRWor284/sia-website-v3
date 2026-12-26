@@ -24,6 +24,7 @@ import Script from "next/script";
 import { getJsPDF } from "@/lib/pdf/house-style";
 import { buildSignalIqReport } from "@/lib/pdf/signaliq-report";
 import { ToolPipelineFooter } from "@/components/tools/ToolPipelineFooter";
+import { ToolVideoStrip } from "@/components/tools/ToolVideos";
 import { EmailGateModal, EmosCTAStrip } from "@/components/tools/ToolCTAStrips";
 import { ToolHeader } from "@/components/tools/ToolHeader";
 import SignalIQToolCore, { type SiqPdfContext } from "@/components/signaliq/SignalIQToolCore";
@@ -456,6 +457,7 @@ export default function SignalIQPage() {
           <div style={{ marginTop: 12 }}>
             <SourcesTicker />
           </div>
+          <ToolVideoStrip tool="signaliq" style={{ maxWidth: 760, margin: "0 auto", padding: "28px clamp(22px,5vw,56px) 0" }} />
           <ProofStrip />
           <div style={{ textAlign: "center", padding: "clamp(20px,3vw,36px) clamp(22px,5vw,56px)" }}>
             <button

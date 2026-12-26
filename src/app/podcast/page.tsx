@@ -133,7 +133,7 @@ const NOTABLE_GUESTS: ReadonlyArray<Guest> = [
 const PLATFORMS: ReadonlyArray<[string, string]> = [
   ["Apple Podcasts", "https://podcasts.apple.com/us/podcast/syed-irfan-ajmal/id1347540466"],
   ["Spotify",        "https://open.spotify.com/show/4ZUfaOaYVckXQ7Q9JnMS92"],
-  ["YouTube",        "https://youtube.com/@syedirfanajmal/"],
+  ["YouTube",        "https://www.youtube.com/playlist?list=PLY3hQIOPokONs4kpRS0d9rLQ6gjv6Hlij"],
   ["Pocket Casts",   "https://pca.st/itunes/1347540466"],
   ["RSS feed",       RSS_URL],
 ];

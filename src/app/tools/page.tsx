@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { PageSchema } from "@/lib/seo/page-schema";
-import Link from "next/link";
 import { Colophon, Subscriptions } from "@/components/bureau";
 import { ScrollButtons } from "@/components/ScrollButtons";
 import { CARD_COPY } from "@/components/tools/card-copy";
 import { BUILT_ORDER, LIVE_CONTENT, OWN_TOOLS, type ContentItem } from "@/components/resources/resources-content";
-import { GROT, INK, PAPER, SERIF, YEL, INK70 } from "@/lib/tokens";
+import { GROT, INK, PAPER, SERIF, YEL } from "@/lib/tokens";
+import { ToolVideoGrid } from "@/components/tools/ToolVideos";
+import { TOOL_VIDEOS } from "@/data/tool-videos";
 import { ToolsClientShell, type PipelineTool, type ExtraTool } from "@/components/tools/ToolsClientShell";
 
 // Copy is deliberately "four free tools", not "six": AssetIQ is a platform
@@ -97,6 +98,9 @@ const RADARS = EXTRA.filter((t) => t.kind === "radar");
 const OWN: ExtraTool[] = OWN_TOOLS.map(({ ready, ...t }) => ({ ...t, kind: ready ? "own" : "soon", tile: true, cta: "Ask About It", href: "/contact" }));
 const FREE_TOOLS = PIPELINE.filter((t) => t.status === "live").length + OTHER_TOOLS.filter((t) => t.kind === "tool").length;
 
+// The narrated video leads; the silent walkthroughs follow in pipeline order.
+const VIDEOS = [...TOOL_VIDEOS].sort((a, b) => Number(!!a.silent) - Number(!!b.silent));
+
 export default function ToolsIndexPage() {
   return (
     <div style={{ background: PAPER, fontFamily: SERIF, color: INK }}>
@@ -120,40 +124,22 @@ export default function ToolsIndexPage() {
           },
         ]}
       />
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      {/* Compact single-bar masthead — matches /resources hero pattern. */}
-      <section
-        style={{
-          background: PAPER,
-          borderBottom: `1px solid ${INK}`,
-          padding: "18px 56px",
-          display: "flex",
-          alignItems: "center",
-          gap: 20,
-          flexWrap: "wrap",
-        }}
-      >
-        <span style={{ display: "inline-block", padding: "4px 9px 5px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", flexShrink: 0 }}>
+      {/* ── Title ────────────────────────────────────────────────────────── */}
+      {/* Black band, as on /resources. It covers the whole page; the six EMOS
+          steps are explained in their own section below. */}
+      <section className="px-page" style={{ background: INK, borderBottom: `4px solid ${YEL}`, padding: "30px 56px 32px" }}>
+        <span style={{ display: "inline-block", padding: "6px 9px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 11, lineHeight: 1, letterSpacing: "0.14em", textTransform: "uppercase" }}>
           {FREE_TOOLS} free tools · {RADARS.length} free radars
         </span>
-
-        <h1 className="hub-h1" style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(20px,2.3vw,28px)", lineHeight: 1.15, letterSpacing: "-0.02em", color: INK, margin: 0 }}>
-          The earned-media pipeline, <em style={{ fontStyle: "italic" }}>one tool at a time.</em>
+        <h1 style={{ margin: "14px 0 0", fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(28px, 3.9vw, 52px)", lineHeight: 1.12, letterSpacing: "-0.02em", color: PAPER }}>
+          Free tools to help you <em style={{ fontStyle: "italic", color: YEL }}>get press coverage.</em>
         </h1>
-
-        <p style={{ fontFamily: SERIF, fontSize: 13, lineHeight: 1.5, color: INK70, margin: 0, maxWidth: 340, flex: "1 1 260px" }}>
-          Six steps from a story idea to press coverage, then more tools, and radars of what the press is covering. <Link href="/emos-academy" style={{ color: INK }}>EMOS Academy</Link> guides you through it.
+        <p style={{ margin: "12px 0 0", maxWidth: 680, fontFamily: SERIF, fontSize: 18, lineHeight: 1.45, color: "rgba(241,235,222,.82)" }}>
+          Find a story, pitch the right journalist and track the result. Plus radars that show what the press is covering.
         </p>
-
-        <a
-          href="/emos-academy"
-          style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 16px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", textDecoration: "none", flexShrink: 0, marginLeft: "auto" }}
-        >
-          Explore EMOS Academy →
-        </a>
       </section>
 
-      <ToolsClientShell pipeline={PIPELINE} otherTools={OTHER_TOOLS} radars={RADARS} ownTools={OWN} />
+      <ToolsClientShell pipeline={PIPELINE} otherTools={OTHER_TOOLS} radars={RADARS} ownTools={OWN} videos={<ToolVideoGrid videos={VIDEOS} />} videoCount={TOOL_VIDEOS.length} />
 
       <Subscriptions sectionNumber="07" />
       <Colophon />
