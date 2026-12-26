@@ -37,7 +37,7 @@ export const CLIENTS_PRE: ReadonlyArray<Client> = [
     country: "DE",
     countryLabel: "Germany",
     role: "Marketing / programme contributor",
-    when: "2008–2010",
+    when: "2012",
     blurb:
       "Germany's official agency for international development cooperation. " +
       "One of the world's largest such agencies — operates in 120+ countries " +
@@ -67,7 +67,7 @@ export const CLIENTS_PRE: ReadonlyArray<Client> = [
     country: "DK",
     countryLabel: "Brønshøj, Copenhagen",
     role: "Digital / marketing",
-    when: "2008",
+    when: "2009",
     blurb:
       "Danish digital organisation based in Copenhagen. An early-career " +
       "engagement in the Scandinavian tech scene before the move into " +
@@ -169,7 +169,7 @@ export const CLIENTS_TIER1: ReadonlyArray<Client> = [
       "hardest one and two word tyre keywords in the UK.",
     role: "SEO + content + link building",
     caseStudy: "https://dmr.agency/case-studies/tyres-ecommerce-seo/",
-    logo: null,
+    logo: "/assets/clients/tyreshopper.png",
     services: ["EMOS"],
   },
   {
@@ -273,7 +273,7 @@ export const CLIENTS_TIER2: ReadonlyArray<Client> = [
   },
   {
     key: "manchester", name: "The Manchester College", sector: "Education", country: "UK", location: "United Kingdom",
-    logo: null,
+    logo: "/assets/clients/manchester_college.png",
     blurb: "Further education college.",
   },
   {
