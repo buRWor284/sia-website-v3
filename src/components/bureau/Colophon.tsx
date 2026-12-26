@@ -38,13 +38,14 @@ const COLS: ReadonlyArray<FooterCol> = [
     ],
   },
   {
-    head: "The Work",
+    head: "Work With Me",
     items: [
-      { label: "Fractional CMO", href: "/fractional-cmo" },
-      { label: "Speaking",       href: "/speaking" },
-      { label: "Case Studies ↗", href: "https://dmr.agency/case-studies/", external: true },
-      { label: "Resources",      href: "/resources" },
-      { label: "DMR.agency ↗",   href: "https://dmr.agency", external: true },
+      { label: "All Ways to Work",     href: "/work-with-me" },
+      { label: "Fractional CMO",       href: "/fractional-cmo" },
+      { label: "Speaking & Workshops", href: "/speaking" },
+      { label: "DMR.agency ↗",         href: "https://dmr.agency", external: true },
+      { label: "EMOS HQ",              href: "/emoshq" },
+      { label: "Case Studies ↗",       href: "https://dmr.agency/case-studies/", external: true },
     ],
   },
   {
@@ -52,6 +53,7 @@ const COLS: ReadonlyArray<FooterCol> = [
     items: [
       { label: "Home",       href: "/" },
       { label: "About",      href: "/about" },
+      { label: "Resources",  href: "/resources" },
       { label: "Podcast",    href: "/podcast" },
       { label: "Gallery",    href: "/gallery" },
       { label: "Press Kit",  href: "/press-kit" },

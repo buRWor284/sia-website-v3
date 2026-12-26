@@ -5,6 +5,7 @@ import { Subscriptions, CTATicker, Colophon } from '@/components/bureau';
 import { Reveal } from '@/components/motion/Reveal';
 import { ScrollButtons } from '@/components/ScrollButtons';
 import { RESOURCE_COUNT } from '@/components/resources/resources-content';
+import { OFFERS } from '@/data/offers';
 
 /**
  * Homepage v4 Cream edition (SIA-homepage-v3 design)
@@ -208,14 +209,17 @@ const css = `
     color: var(--INK); line-height: .92; letter-spacing: -.03em; margin: 0 0 60px;
   }
   .services-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
+    display: grid; grid-template-columns: repeat(2, 1fr);
     border: 2px solid var(--INK);
   }
+  .services-more { margin: 28px 0 0; font-family: var(--sans); font-weight: 800; font-size: 16px; line-height: 1.4; }
+  .services-more a { text-decoration: underline; text-underline-offset: 4px; }
   .service-card {
     border-right: 2px solid var(--INK);
     display: flex; flex-direction: column; min-height: 380px; background: var(--BG);
   }
-  .service-card:last-child { border-right: none; }
+  .service-card:nth-child(2n) { border-right: none; }
+  .service-card:nth-child(-n+2) { border-bottom: 2px solid var(--INK); }
   .service-card__head {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     padding: 18px 32px; background: var(--INK);
@@ -1047,62 +1051,37 @@ export default function HomePage() {
           <span className="sec-idx__label">WHAT I DO</span>
 
         </div>
-        <h2 className="section-h2">Three ways to work,<br/>plainly stated.</h2>
+        <h2 className="section-h2">Four ways to work,<br/>plainly stated.</h2>
+        {/* Offers come from src/data/offers.ts, shared with /work-with-me */}
         <div className="services-grid">
-          <div className="service-card">
-            <div className="service-card__head">
-              <span className="service-card__num">01</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/brands/emos-monogram.svg" alt="EMOS logo" width={56} height={56} loading="lazy" decoding="async" className="service-card__mark" />
+          {OFFERS.map((o, i) => (
+            <div className="service-card" key={o.id}>
+              <div className="service-card__head">
+                <span className="service-card__num">{`0${i + 1}`}</span>
+                {"img" in o.mark
+                  // eslint-disable-next-line @next/next/no-img-element
+                  ? <img src={o.mark.img} alt={o.mark.alt} width={56} height={56} loading="lazy" decoding="async" className="service-card__mark" />
+                  : <span className="service-card__mark" aria-hidden="true">{o.mark.text}</span>}
+              </div>
+              <div className="service-card__main">
+                <span className="service-card__way">{o.way}</span>
+                <h3 className="service-card__title">{o.title}</h3>
+                <p className="service-card__body">{o.body}</p>
+                <ul className="offer-list">
+                  {o.lines.map((l) => (
+                    <li key={l.label}>
+                      {l.href
+                        ? <a href={l.href}><strong>{l.label}</strong> {l.text}</a>
+                        : <span><strong>{l.label}</strong> {l.text}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a href={o.href} {...(o.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="service-card__cta">{o.cta} <span className="mono-arrow">{o.external ? "↗" : "→"}</span></a>
             </div>
-            <div className="service-card__main">
-              <span className="service-card__way">Use my system</span>
-              <h3 className="service-card__title">EMOS HQ</h3>
-              <p className="service-card__body">The home of EMOS, my Earned Media Operating System. Pick how you want to run it:</p>
-              <ul className="offer-list">
-                <li><a href="/emos-academy"><strong>Academy →</strong> Learn it with me in a 4 to 8 week group. From $2,000.</a></li>
-                <li><a href="/emos-platform"><strong>Platform →</strong> Run it yourself with the software.</a></li>
-                <li><a href="/emos-residency"><strong>Residency →</strong> I build it inside your company.</a></li>
-              </ul>
-            </div>
-            <a href="/emoshq" className="service-card__cta">Tour EMOS HQ <span className="mono-arrow">→</span></a>
-          </div>
-          <div className="service-card">
-            <div className="service-card__head">
-              <span className="service-card__num">02</span>
-              <span className="service-card__mark" aria-hidden="true">SIA</span>
-            </div>
-            <div className="service-card__main">
-              <span className="service-card__way">Hire me</span>
-              <h3 className="service-card__title">Fractional CMO</h3>
-              <p className="service-card__body">For founders without a marketing leader. You get a senior brain without the full-time price tag.</p>
-              <ul className="offer-list">
-                <li><span><strong>Rhythm:</strong> weekly cadence.</span></li>
-                <li><span><strong>Strategy:</strong> full ownership.</span></li>
-                <li><span><strong>Execution:</strong> agency-level, through DMR.</span></li>
-              </ul>
-            </div>
-            <a href="/fractional-cmo" className="service-card__cta">Inquire <span className="mono-arrow">→</span></a>
-          </div>
-          <div className="service-card">
-            <div className="service-card__head">
-              <span className="service-card__num">03</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/brands/dmr-knot.png" alt="DMR.agency logo" width={56} height={56} loading="lazy" decoding="async" className="service-card__mark" />
-            </div>
-            <div className="service-card__main">
-              <span className="service-card__way">Hire my team</span>
-              <h3 className="service-card__title">Done-For-You Agency</h3>
-              <p className="service-card__body">Projects handled end-to-end by the team at DMR.agency: strategy, execution and reporting.</p>
-              <ul className="offer-list">
-                <li><span><strong>GEO:</strong> get found in AI answers.</span></li>
-                <li><span><strong>SEO-PR:</strong> earn coverage and links.</span></li>
-                <li><span><strong>Content marketing:</strong> planned, written and published.</span></li>
-              </ul>
-            </div>
-            <a href="https://dmr.agency" target="_blank" rel="noopener noreferrer" className="service-card__cta">Visit DMR.agency <span className="mono-arrow">↗</span></a>
-          </div>
+          ))}
         </div>
+        <p className="services-more"><a href="/work-with-me">Not sure which one? Compare all four →</a></p>
         <div className="spacer-100"></div>
       </section>
 

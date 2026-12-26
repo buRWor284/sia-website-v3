@@ -12,23 +12,35 @@ const CREAM45 = "rgba(250,250,250,.70)"; // was .45 (4.37:1 at 8.5px); raised 20
 const CREAM12 = "rgba(250,250,250,.12)";
 const CREAM70 = "rgba(250,250,250,.70)";
 
-type NavLeaf = { label: string; href: string; tag?: string; tagOutline?: boolean; external?: boolean; live?: boolean };
+type NavLeaf = { label: string; href: string; tag?: string; tagOutline?: boolean; external?: boolean; live?: boolean;
+  /** Belongs to another menu item too: never highlights this one. */
+  crossLink?: boolean };
 type NavNode = {
   label: string;
   href?: string; // dropdown parents with an href are clickable (navigate to their hub page)
   children?: ReadonlyArray<NavLeaf>;
+  groups?: ReadonlyArray<{ head: string; items: ReadonlyArray<NavLeaf> }>; // headed columns
 };
 
+/**
+ * Five items (26 Dec 2026). The logo is the Home link, so there is no Home item.
+ * Everything that can be bought sits under Work With Me; radars, tools and
+ * guides share one grouped menu.
+ */
 const NAV: ReadonlyArray<NavNode> = [
-  { label: "Home",           href: "/"              },
   {
-    label: "About",
-    href: "/about",
+    label: "Work With Me",
+    href: "/work-with-me",
     children: [
-      { label: "About Overview", href: "/about"      },
-      { label: "Podcast",        href: "/podcast"    },
-      { label: "Ventures",       href: "/ventures"   },
-      { label: "Newsletter",     href: "/newsletter" },
+      { label: "All Ways to Work",     href: "/work-with-me" },
+      { label: "Fractional CMO",       href: "/fractional-cmo",     tag: "Hire me" },
+      { label: "Speaking & Workshops", href: "/speaking",           tag: "Book me", crossLink: true },
+      { label: "DMR.agency",           href: "https://dmr.agency",  tag: "Done-for-you", external: true },
+      { label: "EMOS HQ",              href: "/emoshq",             tag: "My system" },
+      { label: "EMOS Academy",         href: "/emos-academy",       tag: "Done-with-you" },
+      { label: "EMOS Platform",        href: "/emos-platform",      tag: "Do-it-yourself" },
+      { label: "EMOS Residency",       href: "/emos-residency",     tag: "In your company" },
+      { label: "Case Studies",         href: "https://dmr.agency/case-studies/", external: true },
     ],
   },
   {
@@ -44,58 +56,63 @@ const NAV: ReadonlyArray<NavNode> = [
     ],
   },
   {
-    label: "Earned Media",
-    href: "/earned-media-radar",
-    children: [
-      { label: "Earned Media Radar", href: "/earned-media-radar",             tag: "Live", live: true },
-      { label: "KSA Tourism Radar",  href: "/ksa-tourism-radar",              tag: "Live", live: true },
-      { label: "KSA Retail Radar",   href: "/ksa-retail-radar",               tag: "Live", live: true },
-      { label: "KSA Culture Radar",  href: "/ksa-culture-radar",              tag: "New"            },
-      { label: "Founder Movers",     href: "/founder-movers",                 tag: "New"            },
-      { label: "Saudi Radars in Arabic", href: "/ar" },
-      { label: "EMOS HQ",            href: "/emoshq" },
-      { label: "EMOS Platform",      href: "/emos-platform",     tag: "Do-it-yourself" },
-      { label: "EMOS Academy",       href: "/emos-academy",      tag: "Done-with-you"  },
-      { label: "EMOS Residency",     href: "/emos-residency",    tag: "In your company" },
-      { label: "DMR.agency",         href: "https://dmr.agency", tag: "Done-for-you", external: true },
-      { label: "Case Studies",       href: "/case-studies" },
-    ],
-  },
-  { label: "Fractional CMO", href: "/fractional-cmo" },
-  {
-    label: "Tools",
-    href: "/tools",
-    children: [
-      { label: "PressIQ",              href: "/tools/pressiq"              },
-      { label: "SignalIQ",             href: "/tools/signaliq"             },
-      { label: "CoverageIQ",           href: "/tools/coverageiq"           },
-      { label: "JournoCollabIQ",       href: "/tools/journocollabiq"       },
-      { label: "PartnerCollabIQ",      href: "/tools/partnercollabiq"      },
-      { label: "Authority ROI Calculator", href: "/tools/authority-calculator" },
-      { label: "AssetIQ",              href: "/tools/assetiq", tag: "Preview", tagOutline: true },
-      { label: "FactCheckIQ",          href: "/tools/factcheckiq", tag: "Soon", tagOutline: true },
-      { label: "AI Visibility Checker", href: "/ai-visibility", tag: "Soon", tagOutline: true },
-      { label: "All tools →",          href: "/tools"                      },
-    ],
-  },
-  {
-    label: "Resources",
+    label: "Tools & Resources",
     href: "/resources",
+    groups: [
+      {
+        head: "Radars",
+        items: [
+          { label: "Earned Media Radar", href: "/earned-media-radar", tag: "Live", live: true },
+          { label: "KSA Tourism Radar",  href: "/ksa-tourism-radar",  tag: "Live", live: true },
+          { label: "KSA Retail Radar",   href: "/ksa-retail-radar",   tag: "Live", live: true },
+          { label: "KSA Culture Radar",  href: "/ksa-culture-radar",  tag: "New" },
+          { label: "Founder Movers",     href: "/founder-movers",     tag: "New" },
+          { label: "Saudi Radars in Arabic", href: "/ar" },
+        ],
+      },
+      {
+        head: "Free tools",
+        items: [
+          { label: "SignalIQ",        href: "/tools/signaliq"        },
+          { label: "JournoCollabIQ",  href: "/tools/journocollabiq"  },
+          { label: "PressIQ",         href: "/tools/pressiq"         },
+          { label: "CoverageIQ",      href: "/tools/coverageiq"      },
+          { label: "PartnerCollabIQ", href: "/tools/partnercollabiq" },
+          { label: "Authority ROI Calculator", href: "/tools/authority-calculator" },
+          { label: "All tools →",     href: "/tools"                 },
+        ],
+      },
+      {
+        head: "Guides & videos",
+        items: [
+          { label: "Bing & AI Search Guide", href: "/infographics/bing-seo" },
+          { label: "Authority Flywheel",     href: "/resources/authority-flywheel" },
+          { label: "Playbooks",              href: "/resources#playbooks" },
+          { label: "Infographics",           href: "/infographics" },
+          { label: "Tool Videos",            href: "https://www.youtube.com/playlist?list=PLG2yuHGf_ZNY", external: true },
+          { label: "EMOS Curriculum",        href: "/resources/emoscurriculum" },
+          { label: "All resources →",        href: "/resources" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "About",
+    href: "/about",
     children: [
-      { label: "Live Radars",             href: "/resources#radars" },
-      { label: "Free Tools",              href: "/resources#tools" },
-      { label: "Tool Videos",             href: "https://www.youtube.com/playlist?list=PLG2yuHGf_ZNY", external: true },
-      { label: "Bing & AI Search Guide",  href: "/infographics/bing-seo" },
-      { label: "Authority Flywheel",      href: "/resources/authority-flywheel" },
-      { label: "Playbooks",               href: "/resources#playbooks" },
-      { label: "Infographics",            href: "/infographics" },
-      { label: "AI Visibility Checker",   href: "/ai-visibility", tag: "Soon", tagOutline: true },
-      { label: "EMOS Curriculum",         href: "/resources/emoscurriculum" },
-      { label: "All resources →",   href: "/resources"                   },
+      { label: "About Overview", href: "/about"      },
+      { label: "Podcast",        href: "/podcast"    },
+      { label: "Ventures",       href: "/ventures"   },
+      { label: "Newsletter",     href: "/newsletter" },
     ],
   },
   { label: "Contact",        href: "/contact"       },
 ];
+
+/** Every link under a menu item, grouped or not. */
+function leavesOf(node: NavNode): ReadonlyArray<NavLeaf> {
+  return node.groups ? node.groups.flatMap((g) => g.items) : node.children ?? [];
+}
 
 function isActive(href: string, pathname: string): boolean {
   if (!href.startsWith("/")) return false; // external
@@ -104,7 +121,7 @@ function isActive(href: string, pathname: string): boolean {
 }
 
 function isNodeActive(node: NavNode, pathname: string): boolean {
-  if (node.children?.some((c) => isActive(c.href, pathname))) return true;
+  if (leavesOf(node).some((c) => !c.crossLink && isActive(c.href, pathname))) return true;
   return node.href ? isActive(node.href, pathname) : false;
 }
 
@@ -115,6 +132,13 @@ const navItemStyle = (active: boolean): CSSProperties => ({
   textDecoration: "none",
   transition: "color .12s",
 });
+
+const groupHeadStyle: CSSProperties = {
+  padding: "10px 16px 6px",
+  fontFamily: GROT, fontSize: 9.5, fontWeight: 800,
+  letterSpacing: ".18em", textTransform: "uppercase",
+  color: YEL,
+};
 
 function NavTag({ label, outline }: { label: string; outline?: boolean }) {
   return (
@@ -316,7 +340,7 @@ export const SiteHeader = () => {
         >
           {NAV.map((node) => {
             const active = isNodeActive(node, pathname);
-            if (!node.children) {
+            if (!node.children && !node.groups) {
               return node.href ? (
                 <Link key={node.label} href={node.href} style={navItemStyle(active)}>
                   {node.label}
@@ -379,7 +403,24 @@ export const SiteHeader = () => {
                       padding: "6px 0",
                       display: "flex", flexDirection: "column",
                     }}>
-                      {node.children.map((c) => (
+                      {node.groups ? (
+                        <div style={{ display: "flex" }}>
+                          {node.groups.map((g, gi) => (
+                            <div key={g.head} style={{ minWidth: 216, borderLeft: gi ? `1px solid ${CREAM12}` : "none" }}>
+                              <div style={groupHeadStyle}>{g.head}</div>
+                              {g.items.map((c) => (
+                                <DropdownLink
+                                  key={c.href}
+                                  c={c}
+                                  variant="desktop"
+                                  active={isActive(c.href, pathname)}
+                                  onNavigate={() => setOpenMenu(null)}
+                                />
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      ) : leavesOf(node).map((c) => (
                         <DropdownLink
                           key={c.href}
                           c={c}
@@ -421,7 +462,7 @@ export const SiteHeader = () => {
         }}
       >
         {NAV.map((node) => {
-          if (!node.children) {
+          if (!node.children && !node.groups) {
             if (!node.href) return null;
             return (
               <Link
@@ -462,14 +503,19 @@ export const SiteHeader = () => {
               </button>
               {expanded && (
                 <div style={{ display: "flex", flexDirection: "column", paddingLeft: 14 }}>
-                  {node.children.map((c) => (
-                    <DropdownLink
-                      key={c.href}
-                      c={c}
-                      variant="mobile"
-                      active={isActive(c.href, pathname)}
-                      onNavigate={() => setMenuOpen(false)}
-                    />
+                  {(node.groups ?? [{ head: "", items: leavesOf(node) }]).map((g) => (
+                    <div key={g.head || node.label} style={{ display: "flex", flexDirection: "column" }}>
+                      {g.head && <div style={{ ...groupHeadStyle, padding: "18px 0 4px" }}>{g.head}</div>}
+                      {g.items.map((c) => (
+                        <DropdownLink
+                          key={c.href}
+                          c={c}
+                          variant="mobile"
+                          active={isActive(c.href, pathname)}
+                          onNavigate={() => setMenuOpen(false)}
+                        />
+                      ))}
+                    </div>
                   ))}
                 </div>
               )}

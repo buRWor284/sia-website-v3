@@ -81,6 +81,11 @@ const nextConfig: NextConfig = {
       // Hidden page renamed and moved (2026-12-24)
       { source: "/decoding-saudi", destination: "/ksa-culture-radar", permanent: p },
 
+      // /case-studies was only a "Coming soon" page. Temporary (307) until the
+      // case studies are hosted on this site; then delete this line (2026-12-26).
+      { source: "/case-studies", destination: "https://dmr.agency/case-studies/", permanent: false },
+      { source: "/services",     destination: "/work-with-me", permanent: false },
+
       // Speaker one-sheet refreshed (2026-10-20): June PDF replaced by the October
       // one. Old pitch emails link to the June URL, so keep it alive. statusCode
       // 301 (not permanent: true, which sends 308) because a true 301 was asked for.
