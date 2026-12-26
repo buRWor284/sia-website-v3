@@ -112,8 +112,8 @@ export const CLIENTS_TIER1: ReadonlyArray<Client> = [
     name: "Centriq",
     sector: "SaaS · Home management",
     country: "US",
-    stat: "+600%",
-    statLabel: "app sign-ups · later raised $11M in funding",
+    stat: "6×",
+    statLabel: "average daily sign-ups · later raised $11M in funding",
     blurb:
       "San Francisco SaaS for household-item management. Worked across " +
       "acquisition, content, and PR; the company subsequently raised $11M.",

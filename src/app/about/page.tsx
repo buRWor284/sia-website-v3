@@ -599,7 +599,7 @@ const CaseStudies = () => {
 // ─── § D · Testimonials ───────────────────────────────────────────────────────
 
 const Testimonials = () => (
-  <section className="sx" style={{ background: PAPER, paddingTop: 72, paddingBottom: 72 }}>
+  <section id="client-words" className="sx" style={{ scrollMarginTop: 110, background: PAPER, paddingTop: 72, paddingBottom: 72 }}>
     <SectionMast n="D" label="Client words · On the record" />
 
     <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 48 }}>

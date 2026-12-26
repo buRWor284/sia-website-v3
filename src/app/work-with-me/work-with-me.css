@@ -5,9 +5,9 @@
 .wwm-chip { display: inline-block; background: #f5b81f; color: #1a1410; font-family: var(--font-mono); font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px; }
 
 .wwm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.wwm-card { border: 1px solid #1a1410; background: #f7f2e7; display: flex; flex-direction: column; scroll-margin-top: 130px; }
-.wwm-card-top { background: #1a1410; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.wwm-price { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #f1ebde; text-align: right; line-height: 1.4; }
+.wwm-card { position: relative; border: 1px solid #1a1410; background: #f7f2e7; display: flex; flex-direction: column; scroll-margin-top: 130px; }
+.wwm-card-top { background: #1a1410; height: 104px; padding: 0 28px 0 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: #f5b81f; }
+.wwm-price { font-family: var(--font-mono); font-size: 13px; font-weight: 700; line-height: 1.4; margin: 10px 0 0; }
 .wwm-main { padding: 26px 24px 28px; flex: 1; }
 .wwm-h2 { font-family: var(--font-grot); font-weight: 900; font-size: 30px; line-height: 1.05; letter-spacing: -.02em; margin: 0; }
 .wwm-body { font-family: var(--font-grot); font-size: 16px; line-height: 1.55; margin: 14px 0 0; color: rgba(26,20,16,.8); }
@@ -17,7 +17,10 @@
 .wwm-list strong { color: #1a1410; font-weight: 800; }
 .wwm-list a:hover { color: #1a1410; text-decoration: underline; text-underline-offset: 3px; }
 .wwm-cta { display: flex; justify-content: space-between; gap: 16px; padding: 18px 24px; background: #f5b81f; color: #1a1410; border-top: 1px solid #1a1410; font-family: var(--font-grot); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-.wwm-cta:hover { background: #1a1410; color: #f5b81f; }
+/* The whole card is the link; the EMOS lines stay clickable above it. */
+.wwm-cta::after { content: ""; position: absolute; inset: 0; }
+.wwm-list a { position: relative; z-index: 1; }
+.wwm-card:hover .wwm-cta { background: #1a1410; color: #f5b81f; }
 
 .wwm-sec { margin-top: 72px; }
 .wwm-h3 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 24px; }
@@ -37,12 +40,56 @@
 .wwm-end p a { color: #f1ebde; text-decoration: underline; text-underline-offset: 3px; }
 .wwm-btn { background: #f5b81f; color: #1a1410; border: 1px solid #1a1410; padding: 17px 26px; font-family: var(--font-grot); font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
 
+.wwm-hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: end; margin-bottom: 48px; }
+.wwm-hero .wwm-lede { margin-bottom: 18px; }
+.wwm-jump { font-family: var(--font-grot); font-weight: 800; font-size: 14px; display: inline-block; padding: 6px 0; }
+.wwm-facts { margin: 0; border: 1px solid #1a1410; background: #f7f2e7; display: grid; grid-template-columns: 1fr 1fr; }
+.wwm-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 18px 20px; border-bottom: 1px solid #1a1410; }
+.wwm-facts > div:nth-child(odd) { border-right: 1px solid #1a1410; }
+.wwm-facts > div:nth-child(n+3) { border-bottom: 0; }
+.wwm-facts dd { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: -.03em; }
+.wwm-facts dt { font-family: var(--font-grot); font-size: 13.5px; line-height: 1.35; margin-top: 8px; color: rgba(26,20,16,.8); }
+
+#proof { scroll-margin-top: 130px; }
+.wwm-results, .wwm-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.wwm-result { display: flex; flex-direction: column; border: 1px solid #1a1410; background: #1a1410; color: #f1ebde; padding: 26px 24px; text-decoration: none; }
+.wwm-stat { font-family: var(--font-serif); font-weight: 700; font-size: clamp(30px, 3.1vw, 40px); line-height: 1.05; letter-spacing: -.02em; color: #f5b81f; }
+.wwm-stat-l { font-family: var(--font-grot); font-size: 16px; line-height: 1.4; margin-top: 8px; }
+.wwm-stat-c { font-family: var(--font-grot); font-size: 14px; line-height: 1.4; margin-top: 4px; color: rgba(241,235,222,.75); }
+.wwm-more { margin-top: auto; padding-top: 20px; font-family: var(--font-grot); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.wwm-result:hover .wwm-more { text-decoration: underline; text-underline-offset: 4px; }
+.wwm-quotes { margin-top: 24px; }
+.wwm-quotes figure { margin: 0; border: 1px solid #1a1410; background: #f7f2e7; padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.wwm-quotes blockquote { margin: 0; font-family: var(--font-serif); font-size: 18px; line-height: 1.5; }
+.wwm-quotes figcaption { display: flex; align-items: center; gap: 12px; font-family: var(--font-grot); font-size: 14px; line-height: 1.4; color: rgba(26,20,16,.8); }
+.wwm-quotes figcaption b { display: block; color: #1a1410; font-size: 15px; }
+.wwm-quotes img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.wwm-logos { list-style: none; margin: 24px 0 0; padding: 0; border: 1px solid #1a1410; background: #fff; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.wwm-logos li { height: 92px; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+.wwm-logos img { max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; }
+.wwm-links { margin-top: 24px; border: 1px solid #1a1410; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.wwm-links a { padding: 18px 20px; font-family: var(--font-grot); font-size: 14px; line-height: 1.4; color: rgba(26,20,16,.8); text-decoration: none; border-right: 1px solid #1a1410; }
+.wwm-links a:last-child { border-right: 0; }
+.wwm-links b { display: block; font-size: 16px; color: #1a1410; margin-bottom: 3px; }
+.wwm-links a:hover { background: #f5b81f; color: #1a1410; }
+
+@media (max-width: 1024px) {
+  .wwm-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .wwm-results, .wwm-quotes { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wwm-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wwm-links { grid-template-columns: 1fr 1fr; }
+  .wwm-links a:nth-child(2n) { border-right: 0; }
+  .wwm-links a:nth-child(-n+2) { border-bottom: 1px solid #1a1410; }
+}
 @media (max-width: 1024px) { .wwm { padding: 56px 32px 72px; } }
 @media (max-width: 760px) {
   .wwm { padding: 40px 20px 56px; }
   .wwm-grid, .wwm-notes { grid-template-columns: minmax(0, 1fr); }
   .wwm-pick > div { grid-template-columns: 1fr; gap: 4px; }
   .wwm-card-top, .wwm-main, .wwm-cta { padding-left: 20px; padding-right: 20px; }
+  .wwm-card-top { height: 88px; }
+  .wwm-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wwm-logos li { height: 76px; }
   .wwm-end { padding: 30px 22px; }
   .wwm-btn { width: 100%; text-align: center; }
 }

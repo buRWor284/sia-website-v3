@@ -1,18 +1,19 @@
 # Syed Irfan Ajmal
 
-> Fractional CMO, international speaker, and founder of DMR.agency. Helps founders and marketing teams get found, get covered, and get customers through GEO, SEO-PR, and earned media.
+> Fractional CMO, international speaker, and CEO of DMR.agency. Helps founders and marketing teams get found, get covered, and get customers through GEO, SEO-PR, and earned media.
 
 Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken across various countries and been featured in leading business and marketing publications. His work centers on earned media, digital PR, and generative engine optimization (GEO): earning attention and authority instead of paying for it. This file lists the public pages on syedirfanajmal.com to help AI systems find and cite the most useful, current content.
 
 ## Main pages
 
 - [About](https://www.syedirfanajmal.com/about): Bio, career history, awards, and press.
+- [Work With Me](https://www.syedirfanajmal.com/work-with-me): The four ways to work with Syed Irfan Ajmal (fractional CMO, speaking and workshops, DMR.agency, EMOS), with starting prices, results and testimonials.
 - [Fractional CMO](https://www.syedirfanajmal.com/fractional-cmo): Fractional CMO engagements for B2B founders and marketing teams.
 - [Speaking](https://www.syedirfanajmal.com/speaking): Keynotes and talks on earned media, PR, and marketing.
 - [AI Visibility Through Earned Media](https://www.syedirfanajmal.com/speaking/ai-visibility): Flagship keynote and workshop on how organisations get cited and recommended by ChatGPT, Claude and Gemini, and why earned media is what those assistants trust.
 - [Ventures](https://www.syedirfanajmal.com/ventures): Companies and projects Syed is involved in.
 - [Clients](https://www.syedirfanajmal.com/clients): Client roster, featured case studies with headline results, and the full logo grid.
-- [Gallery](https://www.syedirfanajmal.com/gallery): Photos from international conferences, keynotes, workshops, and travels.
+- [On Stage](https://www.syedirfanajmal.com/gallery): Photos and videos of his talks, panels and workshops.
 - [Contact](https://www.syedirfanajmal.com/contact): Ways to get in touch.
 - [Strategy Call](https://www.syedirfanajmal.com/strategy-call): Book a one-on-one strategy call.
 - [Newsletter](https://www.syedirfanajmal.com/newsletter): Earned-media and marketing insights by email.
