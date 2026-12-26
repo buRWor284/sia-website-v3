@@ -332,7 +332,7 @@ export default async function MoversPage() {
               Apply to the Academy
             </Link>
             <Link href={LINKS.book} className="emr-tlink">
-              Book a discovery call
+              Book a strategy call
             </Link>
           </div>
         </section>

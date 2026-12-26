@@ -326,7 +326,7 @@ const CMOLead = () => (
           href="#cal-inline-fractional-cmo"
           style={{ marginTop: 22, display: "block", textAlign: "center", padding: "14px 18px", background: INK, color: PAPER, textDecoration: "none", fontFamily: GROT, fontWeight: 800, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", cursor: "pointer" }}
         >
-          Book a discovery call &rarr;
+          Book a strategy call &rarr;
         </a>
       </aside>
     </div>
@@ -929,7 +929,7 @@ const FAQ = () => (
         </span>
       </h2>
       <p style={{ margin: 0, fontFamily: SERIF, fontSize: 18.5, color: INK70, lineHeight: 1.55, maxWidth: 540 }}>
-        The ones that come up most in discovery calls. Better to have them answered before we speak.
+        The ones that come up most in strategy calls. Better to have them answered before we speak.
       </p>
     </div>
     <div style={{ border: `1px solid ${INK}`, marginTop: 40 }}>
@@ -1289,7 +1289,7 @@ const BookCall = () => (
               cursor: "pointer",
             }}
           >
-            <span>Book a discovery call</span>
+            <span>Book a strategy call</span>
             <span style={{ fontFamily: SERIF, fontSize: 20 }}>→</span>
           </a>
 

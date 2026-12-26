@@ -166,7 +166,7 @@ export const Mast = ({
             flexShrink: 0,
           }}
         >
-          Book a discovery call →
+          Book a strategy call →
         </a>
       </nav>
 
@@ -245,7 +245,7 @@ export const Mast = ({
               textTransform: "uppercase",
             }}
           >
-            Book a discovery call →
+            Book a strategy call →
           </a>
         </nav>
       )}

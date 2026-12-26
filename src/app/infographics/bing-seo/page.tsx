@@ -586,7 +586,7 @@ export default function BingSeoGuidePage() {
             { title: "Read the 2015 original", body: "This guide replaced a faithfully restored 2015 article. The original, with its illustrated infographic, is preserved.", cta: "View the 2015 archive", href: "/infographics/bing-seo-2015" },
             { title: "Get cited by AI", body: "The EMOS programme turns earned media into AI visibility: brand mentions and coverage in the outlets the answer engines trust.", cta: "Learn about EMOS", href: "/emos-academy" },
             { title: "Bring it to your team", body: "My main talk covers how organisations get cited by ChatGPT, Claude and Gemini through earned media, with a live audit in the room.", cta: "See the session", href: "/speaking/ai-visibility" },
-            { title: "Work with Syed", body: "For a fractional CMO arrangement or a done-for-you earned media programme, book a discovery call.", cta: "Book a call", href: CALENDLY },
+            { title: "Work with Syed", body: "For a fractional CMO arrangement or a done-for-you earned media programme, book a strategy call.", cta: "Book a call", href: CALENDLY },
           ].map(({ title, body, cta, href }) => (
             <div key={title} style={{ borderTop: `2px solid ${INK}`, paddingTop: 20 }}>
               <h3 style={{ margin: "0 0 12px", fontFamily: SERIF, fontWeight: 700, fontSize: 22, lineHeight: 1.15 }}>{title}</h3>

@@ -89,7 +89,7 @@ function buildAutoReplyHtml(name: string): string {
   <p style="line-height: 1.6;">
     If it's urgent, feel free to
     <a href="https://calendly.com/sia_dmr_agency/emos" style="color: #1a1410; font-weight: bold;">
-      book a discovery call directly</a>.
+      book a strategy call directly</a>.
   </p>
   <p style="margin-top: 24px; line-height: 1.6;">
     — Irfan<br/>

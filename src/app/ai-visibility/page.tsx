@@ -54,8 +54,8 @@ const LADDER = [
   {
     n: "03",
     title: "Have it done for you",
-    body: "A fractional CMO engagement puts 22+ years of earned-media practice on your team: the fixes, the strategy and the coverage that makes AI quote you.",
-    cta: "Book a discovery call",
+    body: "A fractional CMO engagement puts 22+ years in tech, marketing and sales, 13 of them running an earned-media agency, on your team: the fixes, the strategy and the coverage that makes AI quote you.",
+    cta: "Book a strategy call",
     href: "/strategy-call",
   },
 ];

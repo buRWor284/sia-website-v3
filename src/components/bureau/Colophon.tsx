@@ -194,7 +194,7 @@ export const Colophon = () => (
         </p>
       </div>
       <div className="colophon-side">
-        <Link href={CALENDLY} className="colophon-book">Book a discovery call →</Link>
+        <Link href={CALENDLY} className="colophon-book">Book a strategy call →</Link>
         <ul className="colophon-social" aria-label="Social and podcast links">
           {SOCIAL.map((l) => (
             <li key={l.label}>

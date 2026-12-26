@@ -214,7 +214,7 @@ export default function WritingTipsGuidePage() {
               </span>
             </h1>
             <p style={{ margin: 0, fontSize: 20, lineHeight: 1.6, color: INK70, maxWidth: 580 }}>
-              "Writing tips again?" There are a lot of writing tips available on the Internet, so why read this one? Because these come from someone who has been published in Forbes, Harvard Business Review, HuffPost, The Next Web, and Entrepreneur — and who knows which tips actually compound into results.
+              "Writing tips again?" There are a lot of writing tips available on the Internet, so why read this one? Because these come from someone who has written for Forbes Middle East, HuffPost and SEMrush, and been featured as a case study in Harvard Business Review — and who knows which tips actually compound into results.
             </p>
           </div>
           <div style={{ paddingTop: 8 }}>
@@ -367,7 +367,7 @@ export default function WritingTipsGuidePage() {
           {[
             { title: "Continue reading", body: "Explore the other guides — Personal Branding, Neuromarketing, and Storytelling — to build out your full marketing toolkit.", cta: "Back to Resources", href: "/resources" },
             { title: "Get press coverage", body: "The EMOS programme applies these content and writing skills to earned media — landing you in Forbes, HBR, and your category's key publications.", cta: "Learn about EMOS", href: "/emos-academy" },
-            { title: "Work with Syed", body: "For a fractional CMO arrangement or a done-for-you earned media programme, book a discovery call.", cta: "Book a call", href: CALENDLY },
+            { title: "Work with Syed", body: "For a fractional CMO arrangement or a done-for-you earned media programme, book a strategy call.", cta: "Book a call", href: CALENDLY },
           ].map(({ title, body, cta, href }) => (
             <div key={title} style={{ borderTop: `2px solid ${INK}`, paddingTop: 20 }}>
               <h3 style={{ margin: "0 0 12px", fontWeight: 700, fontSize: 22, lineHeight: 1.15 }}>{title}</h3>

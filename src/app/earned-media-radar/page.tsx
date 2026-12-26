@@ -83,7 +83,7 @@ export default async function RadarPage() {
           </p>
           <div className="emr-cta-row">
             <Link href={LINKS.book} className="emr-btn-yellow">
-              Book a discovery call
+              Book a strategy call
             </Link>
             <Link href={LINKS.signaliq} className="emr-tlink">
               or start with SignalIQ, free
@@ -331,7 +331,7 @@ export default async function RadarPage() {
               credits back in full.
             </p>
             <Link href={LINKS.book} className="emr-btn-yellow cta">
-              Book a discovery call
+              Book a strategy call
             </Link>
           </div>
         </div>
@@ -367,7 +367,7 @@ export default async function RadarPage() {
             ))}
           </div>
           <p className="emr-proof-body">
-            Not a titled ex-CMO, and I&rsquo;d rather say that plainly than let three letters imply something they haven&rsquo;t earned. An operator: 22 years
+            Not a titled ex-CMO, and I&rsquo;d rather say that plainly than let three letters imply something they haven&rsquo;t earned. An operator: 22+ years
             building companies since 2004, 13 of them running DMR.agency &mdash; the same team behind every result here.
           </p>
           <p style={{ marginTop: 20 }}>
@@ -385,7 +385,7 @@ export default async function RadarPage() {
             only question is whether you watch it yourself, learn to work it, or hand it to someone who does this for a living.
           </p>
           <Link href={LINKS.book} className="emr-btn-yellow">
-            Book a discovery call
+            Book a strategy call
           </Link>
           <p className="emr-micro">Thirty minutes, no pitch deck. The easiest first step is a Marketing Leadership Audit, and if you go further it pays for itself.</p>
           <div className="emr-secondary-links">

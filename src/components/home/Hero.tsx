@@ -130,7 +130,7 @@ export const Hero = () => (
                 textTransform: "uppercase",
               }}
             >
-              Book a discovery call →
+              Book a strategy call →
             </a>
             <a
               href="/emos-academy"

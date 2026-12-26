@@ -79,7 +79,7 @@ export default function TestimonialsPage() {
               <p>Read the case studies, see the four ways to work with me, or book a call.</p>
             </div>
             <div className="tst-btns">
-              <Link href={CALENDLY} className="tst-btn">Book a discovery call →</Link>
+              <Link href={CALENDLY} className="tst-btn">Book a strategy call →</Link>
               <Link href="/work-with-me" className="tst-btn tst-btn--line">Ways to work →</Link>
               <a href="https://dmr.agency/case-studies/" target="_blank" rel="noopener noreferrer" className="tst-btn tst-btn--line">Case studies ↗</a>
             </div>

@@ -321,7 +321,7 @@ export function ResultClient() {
 
       <div className="aivis-actions" style={{ marginTop: 20, display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
         <a href="/strategy-call" style={{ background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 14, padding: "12px 20px", textDecoration: "none", flex: "1 1 100%", textAlign: "center" }}>
-          Get these fixed for me: book a discovery call →
+          Get these fixed for me: book a strategy call →
         </a>
         <button type="button" onClick={downloadMd} style={{ background: INK, color: "#f1ebde", fontFamily: GROT, fontWeight: 700, fontSize: 13, padding: "10px 16px", border: "none", cursor: "pointer" }}>
           Download report (.md)

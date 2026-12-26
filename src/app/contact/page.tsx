@@ -361,7 +361,7 @@ export default function ContactPage() {
                   href: "mailto:sia@syedirfanajmal.com",
                 },
                 {
-                  label: "Discovery call",
+                  label: "Strategy call",
                   value: "Book a strategy call →",
                   href: CALENDLY,
                 },
@@ -466,7 +466,7 @@ export default function ContactPage() {
                 color: INK70,
               }}
             >
-              Book a 30-minute discovery call directly. We&rsquo;ll review your
+              Book a 30-minute strategy call directly. We&rsquo;ll review your
               situation, discuss whether EMOS or a fractional arrangement is a good
               fit, and answer any questions you have.
             </p>
@@ -490,13 +490,13 @@ export default function ContactPage() {
                 textTransform: "uppercase",
               }}
             >
-              Book a discovery call →
+              Book a strategy call →
             </a>
           </div>
 
           <div>
             {[
-              { time: "30 min", label: "Discovery call", desc: "Is this a fit?" },
+              { time: "30 min", label: "Strategy call", desc: "Is this a fit?" },
               { time: "60 min", label: "Strategy session", desc: "For existing clients" },
               { time: "15 min", label: "Speaker enquiry", desc: "Event brief + availability" },
             ].map(({ time, label, desc }) => (

@@ -784,7 +784,7 @@ export default function HomePage() {
               Without <strong>paying for attention.</strong>
             </p>
             <div className="hero-ctas">
-              <a href="/strategy-call" className="btn-primary">Book a discovery call <span className="mono-arrow">→</span></a>
+              <a href="/strategy-call" className="btn-primary">Book a strategy call <span className="mono-arrow">→</span></a>
               <a href="/speaking" className="btn-outline">Book me to speak</a>
             </div>
           </div>
@@ -1082,7 +1082,7 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-        <p className="services-more"><a href="/work-with-me">Not sure which one? Compare all four →</a></p>
+        <p className="services-more"><a href="/work-with-me">Not sure which one? See how we can work together →</a></p>
         <div className="spacer-100"></div>
       </section>
 

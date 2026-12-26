@@ -666,7 +666,7 @@ export default function PersonalBrandingGuidePage() {
             },
             {
               title: "Work with Syed",
-              body: "For a fractional CMO arrangement or a done-for-you earned media programme, book a discovery call to discuss your situation.",
+              body: "For a fractional CMO arrangement or a done-for-you earned media programme, book a strategy call to discuss your situation.",
               cta: "Book a call",
               href: CALENDLY,
             },

@@ -714,7 +714,7 @@ export default function NeuromarketingGuidePage() {
             },
             {
               title: "Work with Syed",
-              body:  "For a fractional CMO arrangement or a done-for-you earned media programme, book a discovery call.",
+              body:  "For a fractional CMO arrangement or a done-for-you earned media programme, book a strategy call.",
               cta:   "Book a call",
               href:  CALENDLY,
             },
