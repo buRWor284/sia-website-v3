@@ -62,7 +62,6 @@ const COLS: ReadonlyArray<FooterCol> = [
       { label: "SignalIQ:",        note: "find a story",     href: "/tools/signaliq" },
       { label: "PressIQ:",         note: "score your pitch", href: "/tools/pressiq" },
       { label: "PartnerCollabIQ:", note: "find partners",    href: "/tools/partnercollabiq" },
-      { label: "Tool videos",            href: "/tools#videos" },
       { label: "All tools →",            href: "/tools" },
       { label: "Press trend radars →",   href: "/resources#radars" },
       { label: "All resources →",        href: "/resources" },
