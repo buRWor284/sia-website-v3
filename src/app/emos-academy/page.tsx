@@ -15,6 +15,7 @@ import { Figure } from "@/components/bureau/EmosFigures";
 import { EmosTOC } from "@/components/bureau/EmosTOC";
 import CoverageFlywheel from "@/components/bureau/CoverageFlywheel";
 import { RadarCallout } from "@/components/bureau/RadarCallout";
+import { PublishedVideos } from "@/components/bureau/PublishedVideos";
 import {
   GROT,
   INK,
@@ -264,7 +265,7 @@ export default function EmosPage() {
                     <div className="pc-title">Columnist · Agency Operator · ~13 Years</div>
                   </div>
                   <div className="pc-creds">
-                    <div className="pc-cred"><div className="pc-cred-label">Written &amp; Cited In</div><div className="pc-cred-text"><Chip href={FORBES_AUTHOR_PAGE}>Forbes</Chip>, <Chip href={HBR_CASE_STUDY}>HBR</Chip>, HuffPost, <Chip href={WORLD_BANK_POST}>World Bank</Chip>, SEJ, The Next Web, Yahoo, MSN, SEMrush, SERPed <em>+ more</em></div></div>
+                    <div className="pc-cred"><div className="pc-cred-label">Written &amp; Cited In</div><div className="pc-cred-text"><Chip href={FORBES_AUTHOR_PAGE}>Forbes Middle East</Chip>, <Chip href={HBR_CASE_STUDY}>HBR (case study)</Chip>, HuffPost, <Chip href={WORLD_BANK_POST}>World Bank</Chip>, Search Engine Watch, The Next Web, Yahoo, MSN, SEMrush, SERPed <em>+ more</em></div></div>
                     <div className="pc-cred"><div className="pc-cred-label">International Speaker</div><div className="pc-cred-text">Arabian Travel Market · MaGIC Malaysia · Astrolabs Dubai · DMSS.io Bali</div></div>
                     <div className="pc-cred"><div className="pc-cred-label">Custom Workshops</div><div className="pc-cred-text">Delivered for SEMrush (NYSE: SEMR) &amp; Uhubs (SaaS, UK)</div></div>
                   </div>
@@ -408,10 +409,10 @@ export default function EmosPage() {
                 {[
                   { num: "01", title: "Get Quoted", weeksA: "Weeks 1 to 4", weeksB: "Foundation & Accelerate", conn: "", dark: false,
                     desc: "Pitching muscle built. First verified Tier 2/3 placements earned. Investor-ready citation list starts taking shape.",
-                    items: ["Quotable zones mapped & media kit live","5 personalized pitch templates","15+ pitches submitted with tracking sheet","At least 1 verified placement"], assets: [] as string[] },
+                    items: ["Quotable zones mapped & media kit live","5 personalized pitch templates","15+ pitches submitted with tracking sheet","Target: 1 verified placement"], assets: [] as string[] },
                   { num: "02", title: "Build Authority Assets", weeksA: "Weeks 5 to 8", weeksB: "Accelerate only", conn: "Builds into →", dark: false,
                     desc: "Syed works alongside you on your first 5 pitches. One owned linkable asset goes live. Tier 1 outreach in motion.",
-                    items: ["Done-with-you first 5 placements","Original report or data study","Infographic and mapographic","Direct outreach to 15 to 20 Tier 1 journalists"], assets: ["Report","Data study","AI mini-tool","Calculator","Quiz"] },
+                    items: ["Done-with-you first 5 pitches","Original report or data study","Infographic and mapographic","Direct outreach to 15 to 20 Tier 1 journalists"], assets: ["Report","Data study","AI mini-tool","Calculator","Quiz"] },
                   { num: "03", title: "Scale & Systemize", weeksA: "Post-cohort", weeksB: "Accelerate-led", conn: "Compounds into →", dark: true,
                     desc: "The machine runs without you. Coverage compounds month over month, long after the cohort ends.",
                     items: ["20+ named-journalist target list","VA-ready system & sourcing module","90-day scaling plan","5-return extraction from every placement"], assets: [] as string[] },
@@ -469,7 +470,7 @@ export default function EmosPage() {
                 <thead><tr><th style={{ width: "38%" }}></th><th>Foundation</th><th>Accelerate ★ Best Value</th></tr></thead>
                 <tbody>
                   {[
-                    ["Duration","4 weeks","8 weeks"],["Investment","$2,000 one-time","$3,500 one-time"],["Slack access","30 days","90 days"],["Weekly group calls","✓","✓"],["1-on-1 calls","·","✓"],["Done-with-you first 5 placements","·","✓"],["Linkable asset build","·","✓"],["EMOS Tools","Outreach Checklist","Full suite"],["Placement target","1 in 60 days","2 in 90 days"],
+                    ["Duration","4 weeks","8 weeks"],["Investment","$2,000 one-time","$3,500 one-time"],["Slack access","30 days","90 days"],["Weekly group calls","✓","✓"],["1-on-1 calls","·","✓"],["Done-with-you first 5 pitches","·","✓"],["Linkable asset build","·","✓"],["EMOS Tools","Outreach Checklist","Full suite"],["Placement target","1 in 60 days","2 in 90 days"],
                   ].map(([label,f,a],i) => (
                     <tr key={label}><td>{label}</td><td>{i===8?<strong>{f}</strong>:f}</td><td>{i===8?<strong>{a}</strong>:a}</td></tr>
                   ))}
@@ -483,7 +484,7 @@ export default function EmosPage() {
                   { q:"Week 1 · Foundation & Platform Setup", a:"How the journalist outreach ecosystem actually works. Identifying your quotable zones. The Relevancy Spectrum framework. Media kit and bio templates ready to send.", d:"All platforms live. Media kit complete. 3 polished bio variations." },
                   { q:"Week 2 · Pitch Writing Mastery", a:"Anatomy of a winning pitch, written for the journalist's reader. Speed vs. quality. Subject line psychology. Live pitch teardowns on your real submissions.", d:"5 personalized pitch templates. First batch of 8 to 10 submitted." },
                   { q:"Week 3 · Volume, Tracking & Optimization", a:"A sustainable pitching routine. Tracking the metrics that matter. The 700+ site blacklist. Common rejection patterns and how to overcome them.", d:"15+ pitches submitted. Tracking system live. Optimization plan documented." },
-                  { q:"Week 4 · Advanced Strategies, VA & Scale", a:"Building journalist relationships for repeat coverage. Breaking news monitoring. Extracting five returns from every placement. VA sourcing and training: a part-time VA runs $500 to $1,500 per month offshore, $1,500 to $3,000 in the US.", d:"At least 1 verified placement. 20+ named journalist target list. 90-day scaling plan." },
+                  { q:"Week 4 · Advanced Strategies, VA & Scale", a:"Building journalist relationships for repeat coverage. Breaking news monitoring. Extracting five returns from every placement. VA sourcing and training: a part-time VA runs $500 to $1,500 per month offshore, $1,500 to $3,000 in the US.", d:"Target: at least 1 verified placement. 20+ named journalist target list. 90-day scaling plan." },
                 ].map(item => (
                   <div className="emos-acc-item" key={item.q}><button className="emos-acc-q"><span className="emos-acc-q-text">{item.q}</span><span className="emos-acc-icon">+</span></button><div className="emos-acc-body"><div className="emos-acc-body-inner">{item.a}<div className="emos-acc-deliverable"><strong>Deliverable:</strong> {item.d}</div></div></div></div>
                 ))}
@@ -577,6 +578,18 @@ export default function EmosPage() {
                   <div className="emos-t1-body"><p className="emos-t1-body-p">&ldquo;So chuffed to see a keyword rank to position #4 in Google that gets over 160,000 searches a month. Most with commercial intent. Can&#39;t thank Syed and the team enough; they&#39;re now ranking hundreds of keywords for us. Exceptional professionalism.&rdquo;</p><span className="emos-t1-rl">Role · Irfan Ajmal</span><span className="emos-t1-rv">SEO · Digital PR · Earned media</span><a href="https://www.dmr.agency/case-studies/auto-retailer-seo/" target="_blank" rel="noopener noreferrer" className="emos-t1-cy">See case study →</a></div>
                 </div>
               </T1Grid>
+
+              {/* People coached to get published (SIA Xposure Builder, 2017) + the contributor offer */}
+              <h3 id="published" className="sec-h2" style={{ marginTop: 72, marginBottom: 12 }}>People I coached to get published.</h3>
+              <p className="sec-sub" style={{ marginBottom: 32 }}>They took my earlier course, SIA Xposure Builder, in 2017. Hear it from them.</p>
+              <PublishedVideos />
+              <div className="pv-offer">
+                <h4>Become a contributor.</h4>
+                <div>
+                  <p>Being quoted is one way into the press. Writing the article yourself is another. In the Academy you learn to find the right publications, pitch the right editors, and earn bylines your buyers read.</p>
+                  <p>Editors decide what they publish, so I don&#39;t promise a specific outlet.</p>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -643,7 +656,7 @@ export default function EmosPage() {
                     <div className="emos-price-card-best-badge">★ Best Value</div>
                     <div className="emos-price-name emos-price-name-best">Accelerate</div><div className="emos-price-amount">$3.5K</div><div className="emos-price-period">one-time · 8 weeks</div>
                     <div className="emos-price-features">
-                      <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span><strong style={{ color: YEL }}>Done-with-you first 5 placements</strong></div>
+                      <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span><strong style={{ color: YEL }}>Done-with-you first 5 pitches</strong></div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>Group + 1-on-1 strategy calls</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>90-day Slack access</div>
                       <div className="emos-price-feat"><span className="emos-price-feat-check">✓</span>Target: 2 placements in 90 days</div>
@@ -684,7 +697,6 @@ export default function EmosPage() {
                   <div>
                     <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(24px,3vw,36px)", color: PAPER, lineHeight: 1.1, marginBottom: 16 }}>5 seats. Rolling applications.<br />Here&#39;s how to claim one.</h3>
                     <p style={{ fontFamily: SERIF, fontSize: 17, lineHeight: 1.65, color: "rgba(250,250,250,.60)" }}>One short application. I review every submission personally within 48 hours. If it&#39;s a fit, I&#39;ll send a Calendly link to talk through the details.</p>
-                    <p style={{ marginTop: 14, fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: ".16em", textTransform: "uppercase", color: "rgba(250,250,250,.40)" }}>Both tracks include lifetime access to every future EMOS cohort</p>
                   </div>
                   <div>
                     {[["1","Submit your application","5 minutes"],["2","Personal review by Syed","within 48 hours"],["3","15-minute call to confirm fit","qualified applicants only"],["4","Decision and onboarding",""]].map(([n,text,sub]) => (

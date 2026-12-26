@@ -1,0 +1,23 @@
+.pv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.pv-card { margin: 0; background: #f1ebde; border: 1px solid #1a1410; display: flex; flex-direction: column; }
+.pv-frame { position: relative; aspect-ratio: 16 / 9; background: #1a1410; border-bottom: 1px solid #1a1410; }
+.pv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pv-frame button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.pv-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pv-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; padding-left: 4px; background: #f5b81f; color: #1a1410; border: 1px solid #1a1410; font-size: 20px; }
+.pv-frame button:hover .pv-play { background: #f1ebde; }
+.pv-frame button:focus-visible { outline: 3px solid #f5b81f; outline-offset: -3px; }
+.pv-len { position: absolute; right: 8px; bottom: 8px; padding: 3px 7px; background: #1a1410; color: #f1ebde; font-family: var(--font-grot); font-weight: 700; font-size: 12px; }
+.pv-card figcaption { padding: 18px 20px 22px; display: flex; flex-direction: column; align-items: flex-start; }
+.pv-outlet { background: #f5b81f; color: #1a1410; padding: 4px 8px; font-family: var(--font-grot); font-weight: 800; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.pv-card b { margin-top: 12px; font-family: var(--font-serif); font-weight: 700; font-size: 21px; line-height: 1.15; color: #1a1410; }
+.pv-line { margin-top: 8px; font-family: var(--font-serif); font-size: 16px; line-height: 1.5; color: rgba(26,20,16,.8); }
+.pv-offer { margin-top: 24px; background: #1a1410; color: #f1ebde; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; align-items: center; }
+.pv-offer h4 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; color: #f5b81f; }
+.pv-offer p { margin: 0; font-family: var(--font-serif); font-size: 17px; line-height: 1.55; color: rgba(241,235,222,.9); }
+.pv-offer p + p { margin-top: 10px; font-size: 15px; color: rgba(241,235,222,.75); }
+@media (max-width: 1000px) { .pv-grid { gap: 14px; } .pv-card figcaption { padding: 14px 14px 18px; } .pv-outlet { font-size: 10px; letter-spacing: .04em; } }
+@media (max-width: 720px) {
+  .pv-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pv-offer { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 22px; }
+}
