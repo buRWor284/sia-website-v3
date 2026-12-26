@@ -1,7 +1,10 @@
+"use client";
+
 import { useEffect, useRef, type CSSProperties } from "react";
 import { GROT, INK, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens";
 
-// Press section on /resources: a newspaper front page. One lead story, one
+// Press front page, shared by /resources (PressSection) and /about#press
+// (components/about/PressArchive.tsx). One lead story, one
 // inverted quote card, three article cards, then a one-colour logo strip.
 //
 // Rules worth keeping:
@@ -14,6 +17,8 @@ import { GROT, INK, INK55, INK70, PAPER, PAPER2, SERIF, YEL } from "@/lib/tokens
 //   • Logos in /public/assets/press are ink on transparent. Those with a brand
 //     colour also have a "-color" copy: it shows on hover or focus, and once in
 //     turn when the strip first scrolls into view (so phones see it too).
+//   • Story cards show the outlet's logo where we have one. Forbes always says
+//     "(USA)" next to it, because that credit is a quote, not a byline.
 //   • The World Bank only allows its logo with written permission, so it stays
 //     a typed article card.
 
@@ -25,7 +30,7 @@ const LEAD = {
 
 const HBR_HREF = "https://hbr.org/2019/12/how-to-motivate-your-team-during-crunch-time";
 
-const STORIES: { credit: string; title: string; outlet: string; href: string }[] = [
+const STORIES: { credit: string; title: string; outlet: string; href: string; logo?: { file: string; w: number; h: number; show: number; after?: string } }[] = [
   {
     credit: "Written for",
     title: "Why an introvert like me looks forward to attending the Digital Youth Summit",
@@ -36,12 +41,14 @@ const STORIES: { credit: string; title: string; outlet: string; href: string }[]
     credit: "Written for",
     title: "Why inbound marketing is the way forward",
     outlet: "Aurora",
+    logo: { file: "aurora", w: 360, h: 152, show: 78 },
     href: "https://aurora.dawn.com/news/1141405",
   },
   {
     credit: "Quoted in",
     title: "5 Successful Entrepreneurs Share Their Self Confidence Secrets",
     outlet: "Forbes (USA)",
+    logo: { file: "forbes", w: 440, h: 114, show: 74, after: "(USA)" },
     href: "https://www.forbes.com/sites/kateharrison/2019/03/26/5-successful-entrepreneurs-share-their-self-confidence-secrets/",
   },
 ];
@@ -57,7 +64,7 @@ const LOGOS: { name: string; credit: string; file: string; w: number; h: number;
   { name: "SERPed",       credit: "Written for", file: "serped",       w: 155, h: 120, show: 70, color: true,  href: "https://www.serped.com/experts-on-how-ai-will-change-seo" },
 ];
 
-const CSS = `
+export const PRESS_CSS = `
 .pf{ background:${PAPER}; color:${INK}; padding:70px 56px; border-top:1px solid ${INK}; }
 .pf a{ color:inherit; text-decoration:none; }
 .pf-caps{ font-family:${GROT}; font-weight:800; font-size:11px; letter-spacing:.14em; text-transform:uppercase; line-height:1.4; }
@@ -71,13 +78,15 @@ const CSS = `
 .pf-photo{ display:block; width:min(86%,640px); height:auto; margin:0 auto; background:${PAPER}; border:1px solid ${INK}; padding:10px; box-shadow:10px 10px 0 ${INK}; transform:rotate(-2deg); transition:transform .25s ease; }
 .pf-lead:hover .pf-photo{ transform:rotate(0deg); }
 .pf-lead h3{ font-family:${SERIF}; font-weight:700; font-size:clamp(26px,2.9vw,42px); line-height:1.04; letter-spacing:-.025em; margin:14px 0 12px; }
+.pf-note{ font-family:${SERIF}; font-size:16px; line-height:1.5; color:${INK70}; margin:0 0 14px; max-width:58ch; }
 .pf-side{ display:flex; flex-direction:column; }
 .pf .pf-quote{ flex:1; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; gap:24px; background:${INK}; color:${PAPER}; padding:32px; }
 .pf-quote blockquote{ font-family:${SERIF}; font-style:italic; font-size:clamp(21px,2vw,29px); line-height:1.26; letter-spacing:-.01em; margin:0; }
 .pf-story{ display:block; padding:20px 32px 21px; border-top:1px solid ${INK}; }
-.pf-story h3{ font-family:${SERIF}; font-weight:700; font-size:21px; line-height:1.16; letter-spacing:-.015em; margin:8px 0 0; }
-.pf-story .pf-caps{ display:flex; justify-content:space-between; gap:16px; color:${INK70}; }
-.pf-story .pf-caps b{ font-weight:800; color:${INK}; text-align:right; }
+.pf-story h3{ font-family:${SERIF}; font-weight:700; font-size:21px; line-height:1.16; letter-spacing:-.015em; margin:5px 0 0; }
+.pf-story .pf-caps{ display:flex; justify-content:space-between; align-items:center; min-height:32px; gap:16px; color:${INK70}; }
+.pf-story .pf-caps b{ display:inline-flex; align-items:center; gap:7px; font-weight:800; color:${INK}; text-align:right; }
+.pf-story .pf-caps img{ display:block; height:auto; }
 .pf-story:hover{ background:${YEL}; }
 .pf-lead:hover h3, .pf-quote:hover blockquote{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
 .pf-logos{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border:1px solid ${INK}; border-top:0; }
@@ -129,7 +138,8 @@ const CSS = `
 
 const EXT = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-export function PressSection() {
+// The lead story, HBR quote, story cards and logo strip. Needs PRESS_CSS on the page.
+export function PressFront({ note }: { note?: string }) {
   const strip = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const el = strip.current;
@@ -142,17 +152,7 @@ export function PressSection() {
   }, []);
 
   return (
-    <section id="res-press" className="pf">
-      <style>{CSS}</style>
-
-      <div className="pf-head">
-        <div>
-          <span className="pf-caps pf-chip">Press</span>
-          <h2 className="pf-h2">Where the writing <em>has <span>gone.</span></em></h2>
-        </div>
-        <a className="pf-caps pf-all" href="/about#press">See the full press archive →</a>
-      </div>
-
+    <>
       <div className="pf-grid">
         <a className="pf-lead" href={LEAD.href} {...EXT}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -167,6 +167,7 @@ export function PressSection() {
           <div>
             <span className="pf-caps pf-chip">Written for · In print</span>
             <h3>{LEAD.title}</h3>
+            {note ? <p className="pf-note">{note}</p> : null}
             <span className="pf-caps">{LEAD.outlet} →</span>
           </div>
         </a>
@@ -182,7 +183,15 @@ export function PressSection() {
           </a>
           {STORIES.map((s) => (
             <a key={s.href} className="pf-story" href={s.href} {...EXT}>
-              <span className="pf-caps"><span>{s.credit}</span><b>{s.outlet} →</b></span>
+              <span className="pf-caps"><span>{s.credit}</span><b>
+                {s.logo ? (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/assets/press/${s.logo.file}.png`} alt={s.logo.after ? s.outlet.replace(` ${s.logo.after}`, "") : s.outlet} width={s.logo.w} height={s.logo.h} style={{ width: s.logo.show }} loading="lazy" />
+                    {s.logo.after}
+                  </>
+                ) : s.outlet} →
+              </b></span>
               <h3>{s.title}</h3>
             </a>
           ))}
@@ -215,6 +224,22 @@ export function PressSection() {
           );
         })}
       </ul>
+    </>
+  );
+}
+
+export function PressSection() {
+  return (
+    <section id="res-press" className="pf">
+      <style>{PRESS_CSS}</style>
+      <div className="pf-head">
+        <div>
+          <span className="pf-caps pf-chip">Press</span>
+          <h2 className="pf-h2">Where the writing <em>has <span>gone.</span></em></h2>
+        </div>
+        <a className="pf-caps pf-all" href="/about#press">See the full press archive →</a>
+      </div>
+      <PressFront />
     </section>
   );
 }
