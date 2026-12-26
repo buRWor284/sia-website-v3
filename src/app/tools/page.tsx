@@ -1,3 +1,4 @@
+import { OWN_TOOL_PAGES } from "@/data/own-tools";
 import type { Metadata } from "next";
 import { PageSchema } from "@/lib/seo/page-schema";
 import { Colophon, Subscriptions } from "@/components/bureau";
@@ -110,11 +111,14 @@ const OTHER: ToolItem[] = LIVE_CONTENT.flatMap((c): ToolItem[] => {
   }];
 }).sort((a, b) => Number(a.access === "soon") - Number(b.access === "soon") || rank(a.id) - rank(b.id));
 
-// No page of their own yet, so the button goes to the contact page.
-const OWN: ToolItem[] = OWN_TOOLS.map((t) => ({
+// A tool with a page in own-tools.ts links to it. One without (Read Receipts) goes to the contact page.
+const OWN: ToolItem[] = OWN_TOOLS.map((t) => {
+  const page = OWN_TOOL_PAGES.find((p) => p.id === t.id);
+  return {
   id: t.id, group: "own", access: t.ready ? "client" : "soon", look: t.ready ? "own" : "dashed", label: t.ready ? "With client projects" : t.note,
-  name: t.name, benefit: t.benefit, how: t.blurb, cta: "Ask about it", href: "/contact", media: TOOL_MEDIA[t.id],
-}));
+  name: t.name, benefit: t.benefit, how: t.blurb, cta: page ? "See how it works" : "Ask about it", href: page ? `/tools/${page.slug}` : "/contact", media: TOOL_MEDIA[t.id],
+  };
+});
 
 const ITEMS = [...STEPS, ...OTHER, ...OWN];
 // Counted from the cards. Tools that are paid or not open yet are left out.

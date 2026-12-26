@@ -50,6 +50,12 @@ Syed Irfan Ajmal is a fractional CMO and earned-media strategist who has spoken 
 - [FactCheckIQ](https://www.syedirfanajmal.com/tools/factcheckiq): How FactCheckIQ turns a draft into a graded, sourced fact-check report. Coming soon to the EMOS Platform.
 - [AI Visibility Checker](https://www.syedirfanajmal.com/ai-visibility): Coming soon (early access open): a free Chrome extension that scores any website 0-100 on whether ChatGPT, Claude, Perplexity and Gemini can see it.
 
+## Tools Irfan built for his own work (not free tools)
+
+- [SeenIQ](https://www.syedirfanajmal.com/tools/seeniq): Asks ChatGPT, Gemini and Google AI Mode the questions buyers ask, in English or Arabic, and records who gets named. Available with client projects.
+- [ShowIQ](https://www.syedirfanajmal.com/tools/showiq): Turns a short written brief into a 24-second animated LinkedIn video, in English or Arabic. Available with client projects.
+- [BotReadIQ](https://www.syedirfanajmal.com/tools/botreadiq): Turns a folder of PDFs into clean text for AI tools and checks each file for missed lines. Coming soon.
+
 ## Podcast
 
 - [Podcast](https://www.syedirfanajmal.com/podcast): The SIA Show, interviews on PR, SEO, backlinks, and earned media.

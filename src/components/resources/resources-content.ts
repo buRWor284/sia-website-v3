@@ -727,7 +727,8 @@ export const BUILT_ORDER = [
 
 // Tools Irfan built for his own work. Shown on /tools only and left out of
 // CONTENT on purpose: visitors cannot open them yet, so they must not add to
-// the count of free tools. When one opens, give it a page and move it into CONTENT.
+// the count of free tools. Their pages (/tools/seeniq and so on) are written in
+// src/data/own-tools.ts. When one opens to everyone, move it into CONTENT.
 export const OWN_TOOLS: { id: string; badge: string; name: string; benefit: string; blurb: string; note: string; ready: boolean }[] = [
   { id: "own-seeniq", badge: "AI answer tracker", name: "SeenIQ", benefit: "See if AI recommends you or a rival.", blurb: "Asks ChatGPT, Gemini and Google AI Mode your buyers\u2019 questions, in English or Arabic, and records who gets named.", note: "Available with client projects", ready: true },
   { id: "own-showiq", badge: "Video maker", name: "ShowIQ", benefit: "Turn a written post into a video.", blurb: "Makes an animated, on-brand LinkedIn video from a short brief, in English or Arabic.", note: "Available with client projects", ready: true },

@@ -101,6 +101,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Platform teaser pages (marketing explainers for EMOS-Platform-only tools)
     { route: "tools/assetiq",                   changeFrequency: "monthly" as const, priority: 0.6 },
     { route: "tools/factcheckiq",               changeFrequency: "monthly" as const, priority: 0.6 },
+    { route: "tools/seeniq",                 changeFrequency: "monthly" as const, priority: 0.6 },
+    { route: "tools/showiq",                 changeFrequency: "monthly" as const, priority: 0.6 },
+    { route: "tools/botreadiq",              changeFrequency: "monthly" as const, priority: 0.6 },
     { route: "radars",                          changeFrequency: "weekly"  as const, priority: 0.8 },
     // Earned-media data pages (live SignalIQ coverage; refreshed daily)
     { route: "earned-media-radar",              changeFrequency: "daily"   as const, priority: 0.8 },
