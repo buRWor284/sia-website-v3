@@ -136,7 +136,7 @@ function RadarArt({ id }: { id: string }) {
   );
 }
 
-export function ToolsClientShell({ pipeline, otherTools, radars, ownTools, videos, videoCount }: { pipeline: PipelineTool[]; otherTools: ExtraTool[]; radars: ExtraTool[]; ownTools: ExtraTool[]; videos: ReactNode; videoCount: number }) {
+export function ToolsClientShell({ pipeline, otherTools, radars, ownTools, videos }: { pipeline: PipelineTool[]; otherTools: ExtraTool[]; radars: ExtraTool[]; ownTools: ExtraTool[]; videos: ReactNode }) {
   const [tab, setTab] = useState<Tab>("all");
 
   // Honour a shared #emos / #howitworks / #other / #radars / #all link on first load.
@@ -241,8 +241,9 @@ export function ToolsClientShell({ pipeline, otherTools, radars, ownTools, video
 
       {/* ── Videos ───────────────────────────────────────────────────────── */}
       {(tab === "all" || isHowItWorks) && (
-        <section id="videos" style={{ padding: "20px 56px", scrollMarginTop: "calc(var(--site-header-h, 0px) + 12px)" }}>
-          <SectionHead title="Watch the tools work" goal="Short walkthroughs with sample data." count={`${videoCount} videos`} />
+        <section id="videos" className="tv-band" style={{ scrollMarginTop: "var(--site-header-h, 0px)" }}>
+          <h2>Watch the tools <em>work.</em></h2>
+          <p className="tv-band-sub">Pick a tool. Each video uses sample data. Only the PressIQ video has sound.</p>
           {videos}
         </section>
       )}

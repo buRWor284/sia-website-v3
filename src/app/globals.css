@@ -780,11 +780,10 @@ body > * { position: relative; z-index: 2; }
   text-decoration: none;
   transition: background .15s ease, color .15s ease;
 }
-.colophon-yt svg { flex: none; color: #f5b81f; }
 .colophon-yt b { display: block; font-size: 16px; font-weight: 800; }
 .colophon-yt > span:last-child { margin-left: auto; color: #f5b81f; font-weight: 700; }
 .colophon-yt:hover, .colophon-yt:focus-visible { background: #f5b81f; color: #1a1410; }
-.colophon-yt:is(:hover, :focus-visible) > :is(svg, span) { color: #1a1410; }
+.colophon-yt:is(:hover, :focus-visible) > span { color: #1a1410; }
 .colophon-yt:focus-visible { outline: 3px solid #f1ebde; outline-offset: 2px; }
 .colophon-social {
   list-style: none;
@@ -828,14 +827,22 @@ body > * { position: relative; z-index: 2; }
 .grid-colophon {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense; /* phones: Speaking moves up beside Clients & Results, no gap */
   gap: 28px 20px;
   padding-bottom: 36px;
 }
+/* Work With Me: one heading, links in two columns */
+.colophon-wide { grid-column: span 2; }
+.colophon-split { columns: 2; column-gap: 20px; }
+.colophon-split li { break-inside: avoid; }
 @media (min-width: 640px) {
   .grid-colophon { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 }
-@media (min-width: 1024px) {
-  .grid-colophon { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+@media (min-width: 640px) {
+  .colophon-split { column-gap: 32px; }
+}
+@media (min-width: 1200px) {
+  .grid-colophon { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px; }
 }
 /* Keeps the last link in the bottom bar clear of the floating scroll buttons. */
 @media (min-width: 641px) {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Availability } from "@/components/Availability";
 import { CALENDLY } from "@/lib/tokens";
 import { SOCIAL_ICONS } from "./social-icons";
+import { YouTubeIcon } from "./YouTubeIcon";
 
 type FooterLink = {
   label: string;
@@ -13,6 +14,8 @@ type FooterLink = {
 
 type FooterCol = {
   head: string;
+  /** Twice as wide, with the links in two columns under one heading. */
+  wide?: boolean;
   items: ReadonlyArray<FooterLink>;
 };
 
@@ -31,6 +34,7 @@ const COLS: ReadonlyArray<FooterCol> = [
   },
   {
     head: "Work With Me",
+    wide: true,
     items: [
       { label: "Fractional CMO",  href: "/fractional-cmo" },
       { label: "EMOS Residency",  href: "/emos-residency" },
@@ -206,7 +210,7 @@ export const Colophon = () => (
       <div className="colophon-side">
         <Link href={CALENDLY} className="colophon-book">Book a strategy call →</Link>
         <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="colophon-yt" aria-label="Watch on YouTube: talks, podcast and tool videos (opens in a new tab)">
-          <svg viewBox={SOCIAL_ICONS.YouTube.viewBox} width="30" height="30" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS.YouTube.d} /></svg>
+          <YouTubeIcon w={38} />
           <span><b>Watch on YouTube</b>Talks, podcast and tool videos</span>
           <span aria-hidden="true">↗</span>
         </a>
@@ -226,10 +230,10 @@ export const Colophon = () => (
     <div className="grid-colophon" style={S.grid}>
 
       {/* Link columns */}
-      {COLS.map(({ head, items }) => (
-        <div key={head}>
+      {COLS.map(({ head, wide, items }) => (
+        <div key={head} className={wide ? "colophon-wide" : undefined}>
           <div style={S.colHead}>{head}</div>
-          <ul style={S.linkList}>
+          <ul className={wide ? "colophon-split" : undefined} style={wide ? { ...S.linkList, display: undefined } : S.linkList}>
             {items.map((item) =>
               item.external ? (
                 <li key={item.label}>

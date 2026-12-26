@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Flag } from "@/components/bureau/primitives";
+import { YouTubeIcon } from "@/components/bureau/YouTubeIcon";
 import { CALENDLY, GROT, INK, SERIF, YEL, YEL2 } from "@/lib/tokens";
 
 /* ─── Token aliases matching homepage design ──────────────────────────────── */
@@ -16,6 +17,8 @@ const CREAM70 = "rgba(250,250,250,.70)";
 type NavLeaf = { label: string; href: string; tag?: string; tagOutline?: boolean; external?: boolean; note?: string;
   /** Small region flags after the label; decorative, the note names the regions. */
   flags?: ReadonlyArray<"US" | "EU" | "AE">;
+  /** Red YouTube icon before the label. */
+  yt?: boolean;
   /** Belongs to another menu item too: never highlights this one. */
   crossLink?: boolean };
 type NavNode = {
@@ -88,16 +91,17 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "Tool videos", href: "/tools#videos", note: "Watch how each one works" },
       { label: "All tools →", href: "/tools" },
     ]},
-    { head: "Guides", items: [
+    { head: "Guides & course", items: [
       { label: "Bing & AI Search Guide", href: "/infographics/bing-seo", note: "Get found in AI answers" },
       { label: "Authority Flywheel", href: "/resources/authority-flywheel", note: "How authority builds up" },
       { label: "Playbooks", href: "/resources#playbooks", note: "Branding, storytelling and more" },
+      { label: "Marketing Course", href: "https://www.youtube.com/playlist?list=PLY3hQIOPokOPlMnsJ_GqCIsAlaipM5j7j", note: "Free, 10 hours, in Urdu", external: true, yt: true },
       { label: "All resources →", href: "/resources" },
     ]},
   ]},
   { label: "About", href: "/about", children: [
     { label: "About Irfan", href: "/about" }, { label: "Podcast", href: "/podcast" },
-    { label: "YouTube", href: "https://www.youtube.com/@syedirfanajmal/", note: "Talks, podcast and tool videos", external: true },
+    { label: "YouTube", href: "https://www.youtube.com/@syedirfanajmal/", note: "Talks, podcast and tool videos", external: true, yt: true },
     { label: "Ventures", href: "/ventures" }, { label: "Newsletter", href: "/newsletter" },
   ]},
   { label: "Contact", href: "/contact" },
@@ -186,7 +190,7 @@ function DropdownLink({ c, variant, active, onNavigate }: {
   const inner = (
     <>
       <span style={{ display: "block" }}>
-        {c.label}{c.external ? " ↗" : ""}{c.tag && <NavTag label={c.tag} outline={c.tagOutline} />}
+        {c.yt && <span style={{ marginRight: 8 }}><YouTubeIcon /></span>}{c.label}{c.external ? " ↗" : ""}{c.tag && <NavTag label={c.tag} outline={c.tagOutline} />}
         {c.flags && (
           <span aria-hidden="true" style={{ marginLeft: 10, whiteSpace: "nowrap" }}>
             {c.flags.map((f) => <Flag key={f} c={f} w={18} />)}

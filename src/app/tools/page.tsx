@@ -5,7 +5,7 @@ import { ScrollButtons } from "@/components/ScrollButtons";
 import { CARD_COPY } from "@/components/tools/card-copy";
 import { BUILT_ORDER, LIVE_CONTENT, OWN_TOOLS, type ContentItem } from "@/components/resources/resources-content";
 import { GROT, INK, PAPER, SERIF, YEL } from "@/lib/tokens";
-import { ToolVideoGrid } from "@/components/tools/ToolVideos";
+import { ToolVideoStage } from "@/components/tools/ToolVideos";
 import { TOOL_VIDEOS } from "@/data/tool-videos";
 import { ToolsClientShell, type PipelineTool, type ExtraTool } from "@/components/tools/ToolsClientShell";
 
@@ -98,9 +98,6 @@ const RADARS = EXTRA.filter((t) => t.kind === "radar");
 const OWN: ExtraTool[] = OWN_TOOLS.map(({ ready, ...t }) => ({ ...t, kind: ready ? "own" : "soon", tile: true, cta: "Ask About It", href: "/contact" }));
 const FREE_TOOLS = PIPELINE.filter((t) => t.status === "live").length + OTHER_TOOLS.filter((t) => t.kind === "tool").length;
 
-// The narrated video leads; the silent walkthroughs follow in pipeline order.
-const VIDEOS = [...TOOL_VIDEOS].sort((a, b) => Number(!!a.silent) - Number(!!b.silent));
-
 export default function ToolsIndexPage() {
   return (
     <div style={{ background: PAPER, fontFamily: SERIF, color: INK }}>
@@ -139,7 +136,7 @@ export default function ToolsIndexPage() {
         </p>
       </section>
 
-      <ToolsClientShell pipeline={PIPELINE} otherTools={OTHER_TOOLS} radars={RADARS} ownTools={OWN} videos={<ToolVideoGrid videos={VIDEOS} />} videoCount={TOOL_VIDEOS.length} />
+      <ToolsClientShell pipeline={PIPELINE} otherTools={OTHER_TOOLS} radars={RADARS} ownTools={OWN} videos={<ToolVideoStage videos={TOOL_VIDEOS} />} />
 
       <Subscriptions sectionNumber="07" />
       <Colophon />
