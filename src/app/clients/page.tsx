@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ScrollButtons } from "@/components/ScrollButtons";
 import { Colophon, Subscriptions } from "@/components/bureau";
 import {
   Flag,
@@ -57,16 +56,16 @@ const Hero = () => (
           <em style={{ fontStyle: "italic", fontWeight: 600 }}>engagements</em>, filed.
         </h1>
         <p style={{ marginTop: 12, fontFamily: SERIF, fontStyle: "italic", fontSize: 16, lineHeight: 1.5, color: INK70, maxWidth: 480 }}>
-          Eight featured case studies with results. A supporting roster of clients across 20+ countries.
+          Twelve featured clients, each with a result and a case study. A supporting roster of clients across 20+ countries.
         </p>
       </div>
 
       {/* Right: topic index */}
       <div className="res-hero-right">
         {[
-          { label: "Pre-Agency",    sub: "Public sector · Civic tech" },
           { label: "Featured",      sub: `${CLIENTS_TIER1.length} case studies with results` },
-          { label: "Full Roster",   sub: "All clients · Open archive" },
+          { label: "Full Roster",   sub: "More clients · What we did" },
+          { label: "Pre-Agency",    sub: "Before DMR.agency" },
         ].map(t => (
           <div key={t.label}>
             <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 17, color: INK, lineHeight: 1.2, letterSpacing: "-0.008em" }}>{t.label}</div>
@@ -79,7 +78,7 @@ const Hero = () => (
   </section>
 );
 
-// ─── Section A · Pre-agency ───────────────────────────────────────────────────
+// ─── Section C · Pre-agency ───────────────────────────────────────────────────
 
 const PreAgencyCard = ({ c }: { c: Client }) => (
   <article
@@ -162,8 +161,8 @@ const PreAgencyCard = ({ c }: { c: Client }) => (
 );
 
 const PreAgency = () => (
-  <section className="sx" style={{ background: PAPER, paddingTop: 40, paddingBottom: 64 }}>
-    <SectionMast n="A" label="Before founding DMR.agency · The pre-agency desk" />
+  <section className="sx" style={{ background: PAPER, paddingTop: 0, paddingBottom: 64 }}>
+    <SectionMast n="C" label="Before founding DMR.agency · The pre-agency desk" />
     <div className="grid-pre-agency">
       {CLIENTS_PRE.map((c) => (
         <PreAgencyCard key={c.key} c={c} />
@@ -172,7 +171,7 @@ const PreAgency = () => (
   </section>
 );
 
-// ─── Section B · Tier 1 (interactive expand) ──────────────────────────────────
+// ─── Section A · Tier 1 (interactive expand) ──────────────────────────────────
 
 type Tier1CardProps = { c: Client; open: boolean; onToggle: () => void };
 
@@ -324,6 +323,32 @@ const Tier1Card = ({ c, open, onToggle }: Tier1CardProps) => {
         </div>
       </div>
 
+      {/* Case study link, visible without opening the card */}
+      {!open && c.caseStudy && (
+        <a
+          href={c.caseStudy}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Read the ${c.name} case study on DMR.agency`}
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            marginTop: "auto",
+            alignSelf: "flex-start",
+            padding: "6px 0 3px",
+            borderBottom: `2px solid ${YEL}`,
+            color: INK,
+            textDecoration: "none",
+            fontFamily: GROT,
+            fontWeight: 800,
+            fontSize: 11,
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+          }}
+        >
+          Case study ↗
+        </a>
+      )}
+
       {/* Expanded body */}
       {open && (
         <div>
@@ -399,8 +424,8 @@ const Tier1Card = ({ c, open, onToggle }: Tier1CardProps) => {
 const Tier1 = () => {
   const [openKey, setOpenKey] = useState<string | null>(null);
   return (
-    <section className="sx" style={{ background: PAPER, paddingTop: 0, paddingBottom: 64 }}>
-      <SectionMast n="B" label="Featured engagements · Results on the record" />
+    <section className="sx" style={{ background: PAPER, paddingTop: 40, paddingBottom: 64 }}>
+      <SectionMast n="A" label="Featured engagements · Results on the record" />
       <div className="grid-tier1">
         {CLIENTS_TIER1.map((c) => (
           <Tier1Card
@@ -411,11 +436,31 @@ const Tier1 = () => {
           />
         ))}
       </div>
+      <a
+        href="https://dmr.agency/case-studies/"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: "inline-block",
+          marginTop: 24,
+          padding: "12px 18px",
+          border: `1px solid ${INK}`,
+          color: INK,
+          textDecoration: "none",
+          fontFamily: GROT,
+          fontWeight: 700,
+          fontSize: 11.5,
+          letterSpacing: "0.16em",
+          textTransform: "uppercase",
+        }}
+      >
+        All case studies on DMR.agency ↗
+      </a>
     </section>
   );
 };
 
-// ─── Section C · Tier 2 ───────────────────────────────────────────────────────
+// ─── Section B · Tier 2 ───────────────────────────────────────────────────────
 
 const Tier2Cell = ({ c }: { c: Client }) => (
   <div
@@ -427,12 +472,13 @@ const Tier2Cell = ({ c }: { c: Client }) => (
       flexDirection: "column",
       alignItems: "center",
       gap: 12,
+      minWidth: 0,
       minHeight: 138,
     }}
   >
     <div
       style={{
-        flex: 1,
+        minHeight: 64,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -473,13 +519,23 @@ const Tier2Cell = ({ c }: { c: Client }) => (
       >
         {c.sector}
       </div>
+      {c.location && (
+        <div style={{ marginTop: 3, fontFamily: SERIF, fontStyle: "italic", fontSize: 13.5, color: INK55, lineHeight: 1.3 }}>
+          {c.location}
+        </div>
+      )}
+      {c.blurb && (
+        <p style={{ margin: "8px 0 0", fontFamily: SERIF, fontSize: 14, color: INK70, lineHeight: 1.4 }}>
+          {c.blurb}
+        </p>
+      )}
     </div>
   </div>
 );
 
 const Tier2 = () => (
   <section className="sx" style={{ background: PAPER, paddingTop: 0, paddingBottom: 80 }}>
-    <SectionMast n="C" label="Additional clients · The wider roster" />
+    <SectionMast n="B" label="Additional clients · The wider roster" />
     <div className="grid-tier2">
       {CLIENTS_TIER2.map((c) => (
         <Tier2Cell key={c.key} c={c} />
@@ -530,12 +586,12 @@ const EditorsNote = () => (
             color: INK,
           }}
         >
-          This roster is selective, not exhaustive. The pre-agency engagements
-          are the ones I refer back to most often — GIZ, Marcus Evans, and
-          InfoShare gave the early shape to how I think about marketing under
-          institutional weight. The featured DMR.agency engagements are the
-          ones where the numbers are documented and the case studies hold up
-          to a careful reading.
+          This roster is selective, not exhaustive. The featured DMR.agency
+          engagements are the ones where the numbers are documented and the
+          case studies hold up to a careful reading. The pre-agency
+          engagements are the ones I refer back to most often: GIZ, Marcus
+          Evans, and InfoShare gave the early shape to how I think about
+          marketing under institutional weight.
         </p>
         <p
           style={{
@@ -548,8 +604,7 @@ const EditorsNote = () => (
           }}
         >
           Engagements omitted on purpose: one defunct startup; a weapons
-          retailer; a regional-only client that doesn&rsquo;t signal the
-          international scope of the practice; a confidential bottler. None
+          retailer; and a client whose name is confidential. None
           of those were unsuccessful; they were just not the right shape for
           this page.
         </p>
@@ -618,13 +673,12 @@ export default function ClientsPage() {
   return (
     <div style={{ background: PAPER, minHeight: "100vh" }}>
       <Hero />
-      <PreAgency />
       <Tier1 />
       <Tier2 />
+      <PreAgency />
       <EditorsNote />
       <Subscriptions sectionNumber="E" />
       <Colophon />
-      <ScrollButtons />
     </div>
   );
 }

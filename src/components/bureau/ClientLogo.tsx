@@ -36,8 +36,8 @@ export function ClientLogo({ client, height = 56, maxWidth = 200 }: Props) {
             fontSize: Math.min(height * 0.42, 24),
             letterSpacing: "-0.01em",
             color: INK,
-            lineHeight: 1,
-            whiteSpace: "nowrap",
+            lineHeight: 1.05,
+            textAlign: "center",
           }}
         >
           {client.wordmark || client.name}
