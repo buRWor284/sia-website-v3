@@ -59,17 +59,18 @@ const NAV: ReadonlyArray<NavNode> = [
     { label: "On Stage", href: "/gallery", note: "Photos and videos of my talks" },
   ]},
   { label: "Tools & Resources", href: "/resources", groups: [
-    { head: "Radars", items: [
+    { head: "Press trend radars", items: [
       { label: "Earned Media Radar", href: "/earned-media-radar", note: "PR, SEO and AI search topics" },
       { label: "KSA Tourism Radar", href: "/ksa-tourism-radar", note: "Saudi travel" },
       { label: "KSA Retail Radar", href: "/ksa-retail-radar", note: "Saudi shopping" },
       { label: "KSA Culture Radar", href: "/ksa-culture-radar", note: "Saudi sport and entertainment" },
-      { label: "Press trend radars →", href: "/resources#radars" },
+      { label: "All radars →", href: "/resources#radars" },
     ]},
     { head: "Free tools", items: [
       { label: "SignalIQ", href: "/tools/signaliq", note: "Find a story" },
       { label: "JournoCollabIQ", href: "/tools/journocollabiq", note: "Find the right journalists" },
       { label: "PressIQ", href: "/tools/pressiq", note: "Score your pitch" },
+      { label: "PartnerCollabIQ", href: "/tools/partnercollabiq", note: "Find partners" },
       { label: "All tools →", href: "/tools" },
     ]},
     { head: "Guides", items: [
