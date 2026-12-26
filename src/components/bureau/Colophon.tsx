@@ -15,8 +15,9 @@ type FooterCol = {
 };
 
 // Same groups and names as the top menu (SiteHeader.tsx, NAV). Change one,
-// change the other. No Home link: the logo does that job. KSA Retail Radar is
-// left out to keep the column short; "All radars" has it. (26 Dec 2026)
+// change the other. No Home link: the logo does that job. Tools & Resources is a
+// short pick, not the full menu list: the KSA radars sit under "Press trend
+// radars", JournoCollabIQ and the rest under "All tools". (26 Dec 2026)
 const COLS: ReadonlyArray<FooterCol> = [
   {
     head: "Work With Me",
@@ -51,12 +52,13 @@ const COLS: ReadonlyArray<FooterCol> = [
   {
     head: "Tools & Resources",
     items: [
-      { label: "Earned Media Radar", href: "/earned-media-radar" },
-      { label: "KSA Tourism Radar",  href: "/ksa-tourism-radar" },
-      { label: "KSA Culture Radar",  href: "/ksa-culture-radar" },
-      { label: "All radars →",       href: "/resources#radars" },
-      { label: "Free tools →",       href: "/tools" },
-      { label: "All resources →",    href: "/resources" },
+      { label: "SignalIQ: find a story",         href: "/tools/signaliq" },
+      { label: "PressIQ: score your pitch",      href: "/tools/pressiq" },
+      { label: "PartnerCollabIQ: find partners", href: "/tools/partnercollabiq" },
+      { label: "All tools →",                    href: "/tools" },
+      { label: "Earned Media Radar",             href: "/earned-media-radar" },
+      { label: "Press trend radars →",           href: "/resources#radars" },
+      { label: "All resources →",                href: "/resources" },
     ],
   },
   {

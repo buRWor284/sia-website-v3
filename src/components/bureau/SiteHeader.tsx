@@ -64,7 +64,7 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "KSA Tourism Radar", href: "/ksa-tourism-radar", note: "Saudi travel" },
       { label: "KSA Retail Radar", href: "/ksa-retail-radar", note: "Saudi shopping" },
       { label: "KSA Culture Radar", href: "/ksa-culture-radar", note: "Saudi sport and entertainment" },
-      { label: "All radars →", href: "/resources#radars" },
+      { label: "Press trend radars →", href: "/resources#radars" },
     ]},
     { head: "Free tools", items: [
       { label: "SignalIQ", href: "/tools/signaliq", note: "Find a story" },
