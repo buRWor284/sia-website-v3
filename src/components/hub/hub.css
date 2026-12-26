@@ -205,3 +205,6 @@
 /* Phones: globals.css sets height:auto on images, so the small pictures keep their shape. */
 .hb-dr-t img{aspect-ratio:16/10}
 @media (prefers-reduced-motion:no-preference){.hb-go-draw .d-line{animation:d-line .7s ease-out backwards}.hb-go-draw .d-pop{animation:d-pop .6s ease-out backwards}.hb-go-draw .d-pulse{animation:d-pulse .7s ease-in-out}.hb-go-draw .d-spin,.hb-go-draw .d-roll{animation:d-spin 1.6s ease-in-out}}
+/* /tools#videos stops below the header and, on desktop, the sticky filter bar. */
+.hb-videos{scroll-margin-top:calc(var(--site-header-h,110px) + 102px)}
+@media (max-width:1100px){.hb-videos{scroll-margin-top:var(--site-header-h,60px)}}

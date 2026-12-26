@@ -75,7 +75,7 @@ export function ToolsBrowser({ items, videos }: { items: ToolItem[]; videos: Rea
               </section>
             )}
             {g.key === "emos" && showVideos && (
-              <section id="videos" className="tv-band" style={{ scrollMarginTop: "var(--site-header-h, 110px)" }}>
+              <section id="videos" className="tv-band hb-videos">
                 <h2>Watch the tools <em>work.</em></h2>
                 <p className="tv-band-sub">Pick a tool. Each video uses sample data. Only the PressIQ video has sound.</p>
                 {videos}

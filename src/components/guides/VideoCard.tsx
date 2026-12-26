@@ -22,13 +22,12 @@ const PLAYABLE: Record<string, Playable> = {
   }),
   ...(others.length > 0 && {
     "video-emos-tools": {
-      embed: others.length > 1 ? `${others[0].id}?playlist=${others.slice(1).map((v) => v.id).join(",")}` : others[0].id,
+      // The first id is in the list too: without it YouTube starts at the second video.
+      embed: others.length > 1 ? `${others[0].id}?playlist=${others.map((v) => v.id).join(",")}` : others[0].id,
       cover: "video-tools-cover", length: `${others.length} videos · no sound`, more: { label: "Pick one tool →", href: "/tools#videos" },
     },
   }),
-  // Lecture 1 has "Allow embedding" off on YouTube (checked 26 Dec 2026), so the
-  // course cannot play here. Once it is on, add: embed: `videoseries?list=${COURSE}`
-  "video-inbound-course-urdu": { cover: "video-course-cover", length: "5 lectures", more: { label: "Open on YouTube ↗", href: `https://www.youtube.com/playlist?list=${COURSE}` } },
+  "video-inbound-course-urdu": { embed: `videoseries?list=${COURSE}`, cover: "video-course-cover", length: "5 lectures", more: { label: "Open on YouTube ↗", href: `https://www.youtube.com/playlist?list=${COURSE}` } },
 };
 
 export const isPlayable = (c: ContentItem): boolean => c.id in PLAYABLE;
