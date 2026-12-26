@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import { GROT, INK, INK15, INK55, PAPER, YEL } from "@/lib/tokens";
 import { QUOTES } from "@/data/testimonial-quotes";
 import { VIDEO_TESTIMONIALS } from "@/data/video-testimonials";
 import { PLACES, TESTIMONIALS, WORK_LABELS, WORK_TYPES, type TestimonialEntry, type TestimonialGroup } from "@/data/testimonials";
@@ -47,10 +48,53 @@ function Card({ t, featured }: { t: TestimonialEntry; featured?: boolean }) {
   );
 }
 
-function Chip({ on, n, onClick, children }: { on: boolean; n: number; onClick: () => void; children: ReactNode }) {
+// The filter bar copies FilterBar in components/resources/ResourcesClientShell.tsx
+// style for style (Irfan, 26 Dec 2026: the two must look exactly alike). Change
+// one, change the other. `res-filter-bar`, `px-page` and `chip-scroll` are the
+// shared classes for sticky, side padding and sideways scrolling.
+const DIM = "rgba(26,20,16,.68)";
+// Lines the bar up with the 1240px column on wide screens.
+const SIDE = "max(56px, calc((100% - 1240px) / 2))";
+
+function Tab({ on, n, onClick, children }: { on: boolean; n: number; onClick: () => void; children: ReactNode }) {
+  const off = n === 0 && !on;
   return (
-    <button type="button" className="tst-filter" aria-pressed={on} disabled={n === 0 && !on} onClick={onClick}>
-      {children} <span>{n}</span>
+    <button
+      type="button" aria-pressed={on} disabled={off} onClick={onClick}
+      style={{
+        display: "flex", alignItems: "center", gap: 6,
+        padding: "11px 14px", border: "none", cursor: off ? "default" : "pointer",
+        background: "transparent", opacity: off ? 0.4 : 1,
+        fontFamily: GROT, fontWeight: on ? 800 : 600,
+        fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase",
+        color: on ? INK : INK55,
+        borderBottom: on ? `2px solid ${INK}` : "2px solid transparent",
+        marginBottom: -2, whiteSpace: "nowrap",
+        transition: "color 0.12s, border-color 0.12s",
+      }}
+    >
+      {children}
+      <span style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: "0.06em", color: on ? INK : DIM }}>{n}</span>
+    </button>
+  );
+}
+
+function Pill({ on, off, onClick, children }: { on: boolean; off: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button" aria-pressed={on} disabled={off} onClick={onClick}
+      style={{
+        padding: "5px 12px 6px",
+        border: `1px solid ${on ? INK : "rgba(26,20,16,.25)"}`,
+        background: on ? YEL : "transparent",
+        color: on ? INK : INK55, opacity: off ? 0.4 : 1,
+        fontFamily: GROT, fontWeight: on ? 800 : 600,
+        fontSize: 9.5, letterSpacing: "0.14em", textTransform: "uppercase",
+        cursor: off ? "default" : "pointer", whiteSpace: "nowrap",
+        transition: "all 0.12s",
+      }}
+    >
+      {children}
     </button>
   );
 }
@@ -64,31 +108,48 @@ export function TestimonialBrowser() {
   const showVideos = place === "all" && (work === "all" || work === "video");
   const located = TESTIMONIALS.filter((t) => t.place).length;
   const reset = () => { setWork("all"); setPlace("all"); };
+  const videos = place === "all" ? VIDEO_TESTIMONIALS.length : 0;
+  const results = work === "video" ? videos : shown.length + (showVideos ? videos : 0);
 
   return (
     <>
-      <div className="tst-bar">
-        <div className="tst-row" role="group" aria-label="Filter by type of work">
-          <span className="tst-row-l">Type of work</span>
-          <Chip on={work === "all"} n={count("all", place)} onClick={() => setWork("all")}>All</Chip>
-          {WORK_TYPES.map((w) => <Chip key={w} on={work === w} n={count(w, place)} onClick={() => setWork(w)}>{WORK_LABELS[w]}</Chip>)}
-          <Chip on={work === "video"} n={place === "all" ? VIDEO_TESTIMONIALS.length : 0} onClick={() => setWork("video")}>On video</Chip>
+      <div className="res-filter-bar" style={{ position: "sticky", top: 0, zIndex: 90, marginTop: 44, background: PAPER, borderTop: `1px solid ${INK15}`, borderBottom: `2px solid ${INK}` }}>
+        <div
+          className="px-page chip-scroll" role="group" aria-label="Filter by type of work"
+          style={{ display: "flex", alignItems: "stretch", padding: `0 ${SIDE}`, overflowX: "auto", borderBottom: `1px solid ${INK15}` }}
+        >
+          <div style={{ display: "flex", alignItems: "center", paddingRight: 20, marginRight: 4, flexShrink: 0, borderRight: `1px solid ${INK15}` }}>
+            <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.28em", textTransform: "uppercase", color: DIM }}>Type</span>
+          </div>
+          <Tab on={work === "all"} n={count("all", place) + videos} onClick={() => setWork("all")}>All testimonials</Tab>
+          {WORK_TYPES.map((w) => <Tab key={w} on={work === w} n={count(w, place)} onClick={() => setWork(w)}>{WORK_LABELS[w]}</Tab>)}
+          <Tab on={work === "video"} n={videos} onClick={() => setWork("video")}>Videos</Tab>
         </div>
-        <div className="tst-row" role="group" aria-label="Filter by place">
-          <span className="tst-row-l">Place</span>
-          <Chip on={place === "all"} n={work === "video" ? VIDEO_TESTIMONIALS.length : count(work, "all")} onClick={() => setPlace("all")}>Anywhere</Chip>
-          {PLACES.map((p) => <Chip key={p} on={place === p} n={count(work, p)} onClick={() => setPlace(p)}>{p}</Chip>)}
+        <div
+          className="px-page chip-scroll" role="group" aria-label="Filter by place"
+          style={{ display: "flex", alignItems: "center", padding: `8px ${SIDE}`, gap: 7, overflowX: "auto" }}
+        >
+          <span style={{ fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.24em", textTransform: "uppercase", color: "rgba(26,20,16,.62)", flexShrink: 0, marginRight: 4 }}>Place</span>
+          {PLACES.map((p) => <Pill key={p} on={place === p} off={place !== p && count(work, p) === 0} onClick={() => setPlace(place === p ? "all" : p)}>{p}</Pill>)}
+          {filtering && (
+            <button
+              type="button" onClick={reset}
+              style={{
+                marginLeft: 4, padding: "4px 10px", background: "transparent", border: "none", color: DIM,
+                fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase", cursor: "pointer", flexShrink: 0,
+              }}
+            >
+              ✕ Clear
+            </button>
+          )}
+          <span aria-live="polite" style={{ marginLeft: "auto", flexShrink: 0, fontFamily: GROT, fontWeight: 600, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: DIM }}>
+            {results} result{results !== 1 ? "s" : ""}
+          </span>
         </div>
-        <p className="tst-status" aria-live="polite">
-          {!filtering
-            ? `Showing all ${TESTIMONIALS.length} written testimonials and ${VIDEO_TESTIMONIALS.length} videos.`
-            : work === "video"
-              ? `Showing ${VIDEO_TESTIMONIALS.length} videos.`
-              : `Showing ${shown.length} of ${TESTIMONIALS.length} written testimonials.${place !== "all" ? ` Place means where the client or event was, and is listed for ${located} of them.` : ""}`}
-          {filtering && <button type="button" onClick={reset}>Clear filters</button>}
-        </p>
       </div>
 
+      <div className="tst-in">
+      {place !== "all" && <p className="tst-note">Place means where the client or event was. It is listed for {located} of the {TESTIMONIALS.length} written testimonials.</p>}
       {SECTIONS.map((s) => {
         const items = shown.filter((t) => t.group === s.id);
         return (
@@ -125,6 +186,7 @@ export function TestimonialBrowser() {
           <div className="tst-grid">{early.map((t) => <Card key={t.id} t={t} />)}</div>
         </details>
       ))}
+      </div>
     </>
   );
 }

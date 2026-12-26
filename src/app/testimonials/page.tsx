@@ -42,7 +42,11 @@ export default function TestimonialsPage() {
             </div>
           </header>
 
-          <TestimonialBrowser />
+        </div>
+
+        <TestimonialBrowser />
+
+        <div className="tst-in">
 
           <p className="tst-src">
             Most of these are public recommendations on{" "}
