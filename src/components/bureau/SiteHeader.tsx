@@ -72,8 +72,10 @@ const NAV: ReadonlyArray<NavNode> = [
   { label: "Speaking", href: "/speaking", children: [
     { label: "Keynotes & Workshops", href: "/speaking", note: "Panels and fireside chats too" },
     { label: "AI Visibility", href: "/speaking/ai-visibility", tag: "In demand", note: "My main talk: get found in AI answers" },
-    { label: "Press Kit & PDFs", href: "/press-kit", note: "Bio, headshots and one-pagers" },
+    { label: "AI Visibility for Travel", href: "/speaking/ai-visibility/travel", note: "The same talk, for travel and tourism" },
+    { label: "What Hosts Say", href: "/speaking#testimonials", note: "Quotes from organisers and attendees" },
     { label: "On Stage", href: "/gallery", note: "Photos and videos of my talks" },
+    { label: "Press Kit & PDFs", href: "/press-kit", note: "Bio, headshots and one-pagers" },
   ]},
   { label: "Resources", href: "/resources", groups: [
     { head: "Press trend radars", items: [

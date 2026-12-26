@@ -1160,7 +1160,8 @@ const HostQuotes = () => {
   const gridQuotes = HOST_QUOTES.slice(0, -2);
   const barQuotes = HOST_QUOTES.slice(-2);
   return (
-    <section className="sx" style={{ background: PAPER, paddingBottom: 90 }}>
+    // The Speaking menu and the footer link here (/speaking#testimonials).
+    <section id="testimonials" className="sx" style={{ background: PAPER, paddingBottom: 90, scrollMarginTop: "calc(var(--site-header-h, 110px) + 24px)" }}>
       <SectionMast n="05" label="What Hosts Say · On the record" />
       <div className="grid-testimonials" style={{ border: `1px solid ${INK}` }}>
         {gridQuotes.map((tm, i) => (

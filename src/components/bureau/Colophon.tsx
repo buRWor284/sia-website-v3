@@ -52,8 +52,10 @@ const COLS: ReadonlyArray<FooterCol> = [
     items: [
       { label: "Keynotes & Workshops", href: "/speaking" },
       { label: "AI Visibility",    href: "/speaking/ai-visibility" },
-      { label: "Press Kit & PDFs", href: "/press-kit" },
+      { label: "AI Visibility for Travel", href: "/speaking/ai-visibility/travel" },
+      { label: "What Hosts Say",   href: "/speaking#testimonials" },
       { label: "On Stage",         href: "/gallery" },
+      { label: "Press Kit & PDFs", href: "/press-kit" },
     ],
   },
   {
