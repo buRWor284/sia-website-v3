@@ -54,7 +54,9 @@ const STORIES: { credit: string; title: string; outlet: string; href: string; lo
 ];
 
 // w/h are the file's own pixels; show is the display width that evens the row out.
-const LOGOS: { name: string; credit: string; file: string; w: number; h: number; show: number; color?: true; href?: string }[] = [
+export type PressLogo = { name: string; credit: string; file: string; w: number; h: number; show: number; color?: true; href?: string };
+
+const LOGOS: PressLogo[] = [
   { name: "HuffPost",     credit: "Written for", file: "huffpost",     w: 450, h: 54,  show: 150, color: true, href: "https://www.huffpost.com/entry/3-lessons-that-made-me-a-better-human-being-and-entrepreneur_b_8231398" },
   // The Next Web removed the original, so this is the archived copy.
   { name: "The Next Web", credit: "Quoted in",   file: "the-next-web", w: 307, h: 130, show: 104, href: "https://web.archive.org/web/20210128063147/https://thenextweb.com/guests/14-pro-tips-to-do-pr-for-your-startup-differently/" },
@@ -67,14 +69,16 @@ const LOGOS: { name: string; credit: string; file: string; w: number; h: number;
 const EXT = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 // The lead story, HBR quote, story cards and logo strip. Needs PRESS_CSS on the page.
-export function PressFront({ note }: { note?: string }) {
+// /about passes `more` to turn the six-logo strip into the full logo wall (keep
+// the total a multiple of six, so every row is full at every width).
+export function PressFront({ note, more = [] }: { note?: string; more?: PressLogo[] }) {
   const strip = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const el = strip.current;
     if (!el || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) { el.classList.add("pf-run"); io.disconnect(); }
-    }, { threshold: 0.6 });
+    }, { threshold: 0.2 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -127,11 +131,11 @@ export function PressFront({ note }: { note?: string }) {
       </div>
 
       <ul className="pf-logos" ref={strip}>
-        {LOGOS.map((l, i) => {
+        {[...LOGOS, ...more].map((l, i) => {
           const body = (
             <>
               <span>
-                <span className={l.color ? "pf-mark two" : "pf-mark"} style={{ "--i": i, width: l.show, maxWidth: "100%" } as CSSProperties}>
+                <span className={l.color ? "pf-mark two" : "pf-mark"} style={{ "--i": (i % 6) + Math.floor(i / 6), width: l.show, maxWidth: "100%" } as CSSProperties}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/assets/press/${l.file}.png`} alt={l.name} width={l.w} height={l.h} loading="lazy" />
                   {l.color ? (

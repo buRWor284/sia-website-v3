@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { PressFront } from "@/components/resources/PressSection";
+import { PressFront, type PressLogo } from "@/components/resources/PressSection";
 import { PRESS_CSS } from "@/components/resources/press-css";
 import { GROT, INK, PAPER, SERIF, YEL } from "@/lib/tokens";
 
@@ -25,7 +25,24 @@ const CITED: Item[] = [
   { outlet: "Search Engine Watch", credit: "Credited in", title: "If you think you’re link building, you’re doing it wrong", href: "https://searchenginewatch.com/2020/07/07/if-you-think-youre-link-building-youre-doing-it-wrong/" },
 ];
 
-const ALSO = ["Business.com", "Reader’s Digest", "CNET", "Virgin Startup", "Spin Sucks", "Google Business Group"];
+// The rest of the logo wall. Same rules as LOGOS in PressSection.tsx. Reader’s Digest,
+// Google Business Group and GrowMap have no logo file yet, so they stay as text.
+const MORE_LOGOS: PressLogo[] = [
+  { name: "Forbes (USA)", credit: "Quoted in · USA", file: "forbes", w: 440, h: 114, show: 118, href: "https://www.forbes.com/sites/kateharrison/2019/03/26/5-successful-entrepreneurs-share-their-self-confidence-secrets/" },
+  { name: "Harvard Business Review", credit: "Case study", file: "hbr", w: 360, h: 213, show: 92, color: true, href: "https://hbr.org/2019/12/how-to-motivate-your-team-during-crunch-time" },
+  { name: "CNET", credit: "Linked from", file: "cnet", w: 348, h: 80, show: 108, color: true, href: "https://www.cnet.com/science/turns-out-satellite-surveillance-only-sounds-like-a-major-privacy-concern/" },
+  { name: "Business.com", credit: "Written for", file: "business-com", w: 360, h: 98, show: 146 },
+  { name: "Tech in Asia", credit: "Written for", file: "tech-in-asia", w: 285, h: 50, show: 150, color: true, href: "https://www.techinasia.com/talk/careem-uber-titans-duke-streets-karachi" },
+  { name: "TechTarget", credit: "Quoted in", file: "techtarget", w: 168, h: 85, show: 100, color: true, href: "https://www.techtarget.com/searchhrsoftware/feature/Five-recruiting-strategies-HR-needs-in-a-tight-labor-market" },
+  { name: "Search Engine Watch", credit: "Credited in", file: "search-engine-watch", w: 358, h: 120, show: 132, color: true, href: "https://searchenginewatch.com/2020/07/07/if-you-think-youre-link-building-youre-doing-it-wrong/" },
+  { name: "Virgin StartUp", credit: "Featured in", file: "virgin-startup", w: 90, h: 86, show: 56, color: true },
+  { name: "Spin Sucks", credit: "Featured in", file: "spin-sucks", w: 360, h: 81, show: 144, color: true },
+  { name: "Oberlo", credit: "Quoted in", file: "oberlo", w: 360, h: 58, show: 132, color: true, href: "https://www.oberlo.com/blog/seo-tools" },
+  { name: "TechWyse", credit: "Written for", file: "techwyse", w: 256, h: 61, show: 96, color: true, href: "https://www.techwyse.com/blog/search-engine-optimization/bing-seo" },
+  { name: "PakWired", credit: "Written for", file: "pakwired", w: 360, h: 75, show: 130, color: true, href: "https://pakwired.com/3-lessons-businesses-can-learn-from-uber-ceo-travis-kalanick/" },
+];
+
+const ALSO = ["Reader’s Digest", "Google Business Group"];
 
 const DIM = "rgba(250,250,250,.72)";
 const LINE = "rgba(250,250,250,.24)";
@@ -94,7 +111,7 @@ export function PressArchive() {
       </div>
 
       <div className="pa-sheet">
-        <PressFront note="Published in the Forbes Middle East Guide print edition, in collaboration with Arab Publisher House (APH). One of a small handful of in-print Forbes ME bylines by a Pakistani author." />
+        <PressFront more={MORE_LOGOS} note="Published in the Forbes Middle East Guide print edition, in collaboration with Arab Publisher House (APH). One of a small handful of in-print Forbes ME bylines by a Pakistani author." />
       </div>
 
       <div className="pa-cols">

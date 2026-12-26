@@ -31,6 +31,8 @@ export const PRESS_CSS = `
 .pf-lead:hover h3, .pf-quote:hover blockquote{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
 .pf-logos{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border:1px solid ${INK}; border-top:0; }
 .pf-logos li + li{ border-left:1px solid ${INK}; }
+.pf-logos li:nth-child(6n+1){ border-left:0; }
+.pf-logos li:nth-child(n+7){ border-top:1px solid ${INK}; }
 .pf-logo{ height:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:14px; padding:22px 14px 16px; }
 .pf-logo > span:first-child{ width:100%; height:56px; display:flex; align-items:center; justify-content:center; }
 .pf-logo i{ font-style:normal; }
