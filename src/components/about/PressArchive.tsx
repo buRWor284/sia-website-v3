@@ -1,4 +1,6 @@
-import { PRESS_CSS, PressFront } from "@/components/resources/PressSection";
+import { Fragment } from "react";
+import { PressFront } from "@/components/resources/PressSection";
+import { PRESS_CSS } from "@/components/resources/press-css";
 import { GROT, INK, PAPER, SERIF, YEL } from "@/lib/tokens";
 
 // /about#press: the same front page as /resources, laid as a cream sheet on the
@@ -102,8 +104,9 @@ export function PressArchive() {
 
       <p className="pa-also">
         <span className="pf-caps">Also in</span>
-        {ALSO.map((n, i) => <span key={n}>{i ? <i>/</i> : null}{n}</span>)}
-        <i>/</i>and 80 more
+        {/* The space after each name lets the line wrap on phones. */}
+        {ALSO.map((n) => <Fragment key={n}><span>{n}<i>/</i></span>{" "}</Fragment>)}
+        <span>and 80 more</span>
       </p>
 
       <div className="pa-kit">
