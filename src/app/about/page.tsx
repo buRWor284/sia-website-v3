@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { PageSchema } from "@/lib/seo/page-schema";
+import { QUOTES, TESTIMONIAL_COUNT } from "@/data/testimonial-quotes";
 import { Colophon, Subscriptions } from "@/components/bureau";
 import { ScrollButtons } from "@/components/ScrollButtons";
+import { PressArchive } from "@/components/about/PressArchive";
 
 export const metadata: Metadata = {
   title: "About · Career, Press & Recognitions",
@@ -105,8 +107,7 @@ type Testi = {
 const TESTIMONIALS: ReadonlyArray<Testi> = [
   {
     badge: "0 → 1.5M MONTHLY UVs",
-    quote:
-      "Their expertise at doing customized outreach and earning quality whitehat backlinks day in and day out was critical to our phenomenal success and growth.",
+    quote: QUOTES["brett-helling"],
     name: "Brett Helling",
     role: "CEO, Ridester.com / TrendlineSEO",
     place: "USA",
@@ -114,8 +115,7 @@ const TESTIMONIALS: ReadonlyArray<Testi> = [
   },
   {
     badge: "6× DAILY SIGNUPS",
-    quote:
-      "120% increase in organic traffic. Our Public Database clicks jumped 515% and impressions from 30K to 198K, resulting in six times more average daily signups.",
+    quote: QUOTES["imani-lea-brown"],
     name: "Imani Lea Brown",
     role: "Centriq (raised $11M)",
     place: "USA",
@@ -123,8 +123,7 @@ const TESTIMONIALS: ReadonlyArray<Testi> = [
   },
   {
     badge: "160K/mo · #4 GOOGLE",
-    quote:
-      "Ranked a keyword to #4 on Google that gets over 160,000 searches a month. Commercial intent. Can't thank Irfan and the team enough.",
+    quote: QUOTES["azzam-sheikh"],
     name: "Azzam Sheikh",
     role: "National Tyres & Autocare, UK",
     place: "Manchester",
@@ -132,8 +131,7 @@ const TESTIMONIALS: ReadonlyArray<Testi> = [
   },
   {
     badge: "140% TRAFFIC · 3 MONTHS",
-    quote:
-      "Traffic increased 140% in 3 months, against a goal of 25% in 9 months. Page views up 102%. Impressions up 65%. They simply overdelivered.",
+    quote: QUOTES["reem-el-shafaki"],
     name: "Reem El Shafaki",
     role: "DinarStandard",
     place: "UAE",
@@ -141,8 +139,7 @@ const TESTIMONIALS: ReadonlyArray<Testi> = [
   },
   {
     badge: "DMSS.IO BALI · WORKSHOP",
-    quote:
-      "Syed spoke at our conference and gave me a private consultation on media exposure. An excellent public speaker with highly actionable advice. Comes highly recommended.",
+    quote: QUOTES["brie-moreau"],
     name: "Brie Moreau",
     role: "Co-founder, DMSS.io Conference",
     place: "Bali",
@@ -150,20 +147,12 @@ const TESTIMONIALS: ReadonlyArray<Testi> = [
   },
   {
     badge: "PODCAST GUEST",
-    quote:
-      "Being a great speaker takes art and science, experience, and personal clarity. Irfan delivers on all of it, and it is hard not to like the guy.",
+    quote: QUOTES["chuck-wang"],
     name: "Chuck Wang",
     role: "The MVP Marketing Podcast",
     place: "San Francisco",
     img: "/assets/testimonials/chuck-wang.jpg",
   },
-];
-
-const PRESS_NAMES: ReadonlyArray<string> = [
-  "Forbes", "Harvard Business Review", "HuffPost", "Entrepreneur", "Reader's Digest",
-  "The Next Web (TNW)", "CNET", "Virgin Startup", "Google Business Group",
-  "SEMrush", "Search Engine Watch", "SERPed", "Business.com", "Spin Sucks", "GrowMap",
-  "Aurora", "The World Bank Blog",
 ];
 
 type MediaItem = {
@@ -307,7 +296,7 @@ const Hero = () => (
         {[
           { label: "Press",        sub: "Forbes · HBR · 100+ more" },
           { label: "Case Studies", sub: "Results on the record" },
-          { label: "Client words", sub: "6 testimonials on file" },
+          { label: "Client words", sub: `${TESTIMONIAL_COUNT} testimonials on file` },
         ].map(t => (
           <div key={t.label}>
             <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 17, color: INK, lineHeight: 1.2, letterSpacing: "-0.008em" }}>{t.label}</div>
@@ -424,112 +413,6 @@ const PreAgency = () => (
   </section>
 );
 
-// ─── § B · Press Archive ──────────────────────────────────────────────────────
-
-const PressArchive = () => (
-  <section id="press" className="sx" style={{ scrollMarginTop: 110, background: INK, paddingTop: 72, paddingBottom: 72 }}>
-    <SectionMast n="B" label="Where the work has been read · Bylines & citations" dark />
-
-    <div className="grid-intro" style={{ marginBottom: 48 }}>
-      <h2
-        className="h2-lg"
-        style={{ margin: 0, fontFamily: SERIF, fontWeight: 700, color: PAPER, lineHeight: 0.98, letterSpacing: "-0.025em" }}
-      >
-        Written for.<br />
-        <span style={{ fontStyle: "italic" }}>
-          <span style={{ background: YEL, color: INK, padding: "0 6px" }}>Quoted in.</span>
-        </span>
-      </h2>
-      <p style={{ margin: 0, fontFamily: SERIF, fontSize: 18, color: "rgba(250,250,250,.65)", lineHeight: 1.55, maxWidth: 520 }}>
-        100+ bylines, quotes and mentions across global business, technology, marketing,
-        and development — including a print spread in Forbes Middle East.
-      </p>
-    </div>
-
-    {/* Forbes ME print feature — text left, photo right */}
-    <div
-      className="forbes-spread"
-      style={{
-        padding: 14,
-        background: "#111",
-        border: `1px solid rgba(250,250,250,.18)`,
-        marginBottom: 36,
-      }}
-    >
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "4px 4px" }}>
-        <div>
-          <div style={{ display: "inline-block", padding: "4px 10px", background: YEL, color: INK, fontFamily: GROT, fontWeight: 800, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase" }}>
-            In print · Forbes ME
-          </div>
-          <h3 style={{ margin: "18px 0 0", fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(18px, 3vw, 26px)", color: PAPER, lineHeight: 1.1, letterSpacing: "-0.015em" }}>
-            &ldquo;How Qatar Can Become The Silicon Valley<br />
-            <span style={{ fontStyle: "italic", fontWeight: 600 }}>Of The Arab World.&rdquo;</span>
-          </h3>
-          <p style={{ marginTop: 14, fontFamily: SERIF, fontSize: 15.5, color: "rgba(250,250,250,.65)", lineHeight: 1.55, maxWidth: 520 }}>
-            Published in the Forbes Middle East Guide print edition, in collaboration
-            with Arab Publisher House (APH). One of a small handful of in-print Forbes
-            ME bylines by a Pakistani author.
-          </p>
-        </div>
-        <div style={{ marginTop: 18, paddingTop: 14, borderTop: `1px solid rgba(250,250,250,.12)`, display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8 }}>
-          <SCaps size={10.5} ls="0.18em" color="rgba(250,250,250,.55)">Forbes ME Guide · 2017 · Print edition</SCaps>
-          <SCaps size={10.5} ls="0.16em" color={PAPER}>Featured byline</SCaps>
-        </div>
-      </div>
-      <figure style={{ margin: 0, padding: 8, background: "#0a0a0a", border: `1px solid rgba(250,250,250,.12)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/assets/personal/forbes-me-print.jpg"
-          alt="How Qatar Can Become The Silicon Valley Of The Arab World · Forbes Middle East print"
-          style={{ width: "100%", height: "auto", maxHeight: 380, objectFit: "contain", display: "block" }}
-        />
-      </figure>
-    </div>
-
-    {/* Publication names — simple inline flow */}
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
-      {PRESS_NAMES.map((name) => (
-        <span
-          key={name}
-          style={{
-            padding: "8px 16px",
-            border: `1px solid rgba(250,250,250,.2)`,
-            fontFamily: SERIF,
-            fontWeight: 700,
-            fontSize: "clamp(13px, 1.5vw, 16px)",
-            color: PAPER,
-            whiteSpace: "nowrap",
-          }}
-        >
-          {name}
-        </span>
-      ))}
-      <span
-        style={{
-          padding: "8px 16px",
-          background: "rgba(250,250,250,.08)",
-          fontFamily: MONO,
-          fontSize: 12,
-          fontWeight: 700,
-          color: "rgba(250,250,250,.5)",
-          letterSpacing: "0.1em",
-          whiteSpace: "nowrap",
-        }}
-      >
-        + 80 MORE
-      </span>
-    </div>
-
-    {/* Press kit CTA */}
-    <div style={{ marginTop: 36, paddingTop: 28, borderTop: `1px solid rgba(250,250,250,.18)`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-      <p style={{ margin: 0, fontFamily: SERIF, fontSize: 16, color: "rgba(250,250,250,.65)", lineHeight: 1.5, maxWidth: 520 }}>
-        Writing about Syed, or need assets? The full media kit has copy-ready bios, fast facts, headshots, coverage, and downloads.
-      </p>
-      <a href="/press-kit" style={{ padding: "14px 22px", background: YEL, color: INK, textDecoration: "none", fontFamily: GROT, fontWeight: 800, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Download the full press kit →</a>
-    </div>
-  </section>
-);
-
 // ─── § C · Selected results ───────────────────────────────────────────────────
 
 const CaseStudies = () => {
@@ -606,7 +489,7 @@ const Testimonials = () => (
       <h2 className="h2-lg" style={{ margin: 0, fontFamily: SERIF, fontWeight: 700, color: INK, lineHeight: 0.98, letterSpacing: "-0.025em" }}>
         What clients say.
       </h2>
-      <a href="/clients" style={{ fontFamily: MONO, fontSize: 12, fontWeight: 700, color: INK, letterSpacing: "0.12em", whiteSpace: "nowrap" }}>
+      <a href="/testimonials" style={{ fontFamily: MONO, fontSize: 12, fontWeight: 700, color: INK, letterSpacing: "0.12em", whiteSpace: "nowrap" }}>
         ALL TESTIMONIALS →
       </a>
     </div>

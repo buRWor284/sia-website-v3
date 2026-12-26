@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useState } from "react";
+import { QUOTES } from "@/data/testimonial-quotes";
 import type { CSSProperties, ReactNode } from "react";
 import { ScrollButtons } from "@/components/ScrollButtons";
 import { LazyCalInline } from "@/components/LazyCalInline";
@@ -217,7 +218,7 @@ const Hero = () => (
           For B2B and SaaS founders: marketing leadership led by digital PR, SEO, and content, the channels that compound. Strategy ownership, weekly cadence, and agency-level execution through DMR.agency.
         </p>
         <p style={{ marginTop: 10, fontFamily: GROT, fontWeight: 700, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: INK55 }}>
-          ~22 years · 50+ companies
+          22+ years · 50+ companies
         </p>
       </div>
 
@@ -268,7 +269,7 @@ const CMOLead = () => (
           {[
             { t: "Operator since 2004" },
             { t: "DMR.agency since 2013" },
-            { t: "Forbes · HBR · Entrepreneur" },
+            { t: "Forbes ME byline · HBR case study" },
             { t: "World Bank Blog contributor", href: WORLD_BANK_POST },
             { t: "SEMrush workshop" },
             { t: "Podcast · season 4" },
@@ -788,12 +789,7 @@ const Fit = () => (
 type CMOTestimonial = { quote: string; name: string; role: string; place: string; photo: string; stat?: string };
 const CMO_TESTIMONIALS: ReadonlyArray<CMOTestimonial> = [
   {
-    quote:
-      "Their biggest weapon has been doing outreach to earn high-quality " +
-      "backlinks and mentions at scale from the likes of Forbes, Mashable, " +
-      "Reader's Digest, and hundreds of other authority sites. The biggest " +
-      "success story has been helping grow Ridester from zero to 1.5 million " +
-      "monthly visitors.",
+    quote: QUOTES["brett-helling"],
     name: "Brett Helling",
     role: "Enterprise SEO Lead, ClickUp",
     place: "Omaha, NE",
@@ -801,11 +797,7 @@ const CMO_TESTIMONIALS: ReadonlyArray<CMOTestimonial> = [
     stat: "0 to 1.5M monthly visitors",
   },
   {
-    quote:
-      "Syed's team earned us high authority links from publications like MSN " +
-      "and Yahoo. Our main site's organic traffic increased by 120%. Our " +
-      "Public Database saw a 515% increase in clicks, and our average daily " +
-      "signups grew 6x.",
+    quote: QUOTES["imani-lea-brown"],
     name: "Imani Lea Brown",
     role: "Content Architect and Systems Designer",
     place: "San Francisco",
@@ -813,10 +805,7 @@ const CMO_TESTIMONIALS: ReadonlyArray<CMOTestimonial> = [
     stat: "120% traffic, 6x signups",
   },
   {
-    quote:
-      "Irfan and his team earned high authority backlinks from publications " +
-      "like Reader's Digest and MSN. The web portal's traffic increased by " +
-      "140% in 3 months, greatly exceeding our goals.",
+    quote: QUOTES["reem-el-shafaki"],
     name: "Reem El Shafaki",
     role: "Partner, DinarStandard",
     place: "Dubai",
@@ -824,11 +813,7 @@ const CMO_TESTIMONIALS: ReadonlyArray<CMOTestimonial> = [
     stat: "140% traffic in 3 months",
   },
   {
-    quote:
-      "So chuffed to see a keyword rank to position #4 in Google that gets " +
-      "over 160,000 searches a month — most with commercial intent to buy. " +
-      "Cannot thank Syed Irfan Ajmal and the team enough. They are getting " +
-      "hundreds of keywords for this site ranked.",
+    quote: QUOTES["azzam-sheikh"],
     name: "Azzam Sheikh",
     role: "Head of Digital, National Tyres & Autocare",
     place: "United Kingdom",
@@ -836,11 +821,7 @@ const CMO_TESTIMONIALS: ReadonlyArray<CMOTestimonial> = [
     stat: "$160K → $1.2M monthly revenue",
   },
   {
-    quote:
-      "Within 2 months we saw quality links from Healthline (DR 92), " +
-      "The Mirror (DR 90), MSN (DR 92), and Consumer Health Digest (DR 68). " +
-      "Our domain rating went from 1 to 27. If you are looking to boost " +
-      "organic traffic and earn quality backlinks, we highly recommend DMR.agency.",
+    quote: QUOTES["trent-carter"],
     name: "Trent Carter",
     role: "CEO & Founder, Curednation",
     place: "USA",
@@ -848,11 +829,7 @@ const CMO_TESTIMONIALS: ReadonlyArray<CMOTestimonial> = [
     stat: "DR 1 → 27 in 2 months",
   },
   {
-    quote:
-      "Irfan always goes above and beyond when it comes to strategizing our " +
-      "SEO tactics. He has provided really helpful recommendations and feedback " +
-      "on our website to help us make it as user-friendly and SEO optimized " +
-      "as possible.",
+    quote: QUOTES["bridget-hanson"],
     name: "Bridget Hanson",
     role: "Manager of Grants and Community Engagement",
     place: "USA",

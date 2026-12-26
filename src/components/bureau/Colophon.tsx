@@ -59,6 +59,7 @@ const COLS: ReadonlyArray<FooterCol> = [
       { label: "Press Kit",  href: "/press-kit" },
       { label: "Ventures",   href: "/ventures" },
       { label: "Clients",    href: "/clients" },
+      { label: "Testimonials", href: "/testimonials" },
     ],
   },
   {
@@ -184,7 +185,7 @@ export const Colophon = () => (
       <div>
         <div style={S.wordmark}>Syed Irfan Ajmal</div>
         <p style={S.about}>
-          Syed Irfan Ajmal is a serial entrepreneur, marketing maverick, author, int&apos;l speaker, and CEO of <strong>DMR.agency</strong>.
+          Syed Irfan Ajmal is a fractional CMO, author and international speaker who helps companies earn press coverage and get found in AI answers. CEO of <strong>DMR.agency</strong> and founder of <strong>EMOS HQ</strong>.
         </p>
       </div>
 

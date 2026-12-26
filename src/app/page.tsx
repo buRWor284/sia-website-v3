@@ -1,5 +1,6 @@
 'use client';
 import { ResourceDrawing } from "@/components/resources/ResourceDrawing";
+import { QUOTES, TESTIMONIAL_COUNT } from "@/data/testimonial-quotes";
 import { useEffect } from 'react';
 import { Subscriptions, CTATicker, Colophon } from '@/components/bureau';
 import { Reveal } from '@/components/motion/Reveal';
@@ -898,7 +899,7 @@ export default function HomePage() {
         </div>
         <div className="testi-header">
           <h2 className="section-h2" style={{margin:0}}>What clients say.</h2>
-          <a href="/clients" className="testi-all">06 / 24 SHOWN &nbsp;·&nbsp; ALL TESTIMONIALS →</a>
+          <a href="/testimonials" className="testi-all">06 / {TESTIMONIAL_COUNT} SHOWN &nbsp;·&nbsp; ALL TESTIMONIALS →</a>
         </div>
 
         {/* № 01 — Brie Moreau */}
@@ -908,7 +909,7 @@ export default function HomePage() {
             <div className="testi__badge">DMSS.IO BALI · WORKSHOP</div>
           </div>
           <blockquote className="testi__quote">
-            <span className="q">"</span>Syed spoke at our conference and gave me a private consultation on media exposure. An excellent public speaker with highly actionable advice. Comes highly recommended.<span className="q">"</span>
+            <span className="q">"</span>{QUOTES["brie-moreau"]}<span className="q">"</span>
           </blockquote>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -925,7 +926,7 @@ export default function HomePage() {
             <div className="testi__badge">OUTREACH · LINK EARNING</div>
           </div>
           <blockquote className="testi__quote">
-            <span className="q">"</span>Their expertise at doing customized outreach and earning quality whitehat backlinks day in and day out was critical to our phenomenal success and growth.<span className="q">"</span>
+            <span className="q">"</span>{QUOTES["brett-helling"]}<span className="q">"</span>
           </blockquote>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -942,7 +943,7 @@ export default function HomePage() {
             <div className="testi__badge">160K/mo · #4 GOOGLE</div>
           </div>
           <blockquote className="testi__quote">
-            <span className="q">"</span>Ranked a keyword to #4 on Google that gets over 160,000 searches a month. Commercial intent. Can&apos;t thank Irfan and the team enough.<span className="q">"</span>
+            <span className="q">"</span>{QUOTES["azzam-sheikh"]}<span className="q">"</span>
           </blockquote>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -959,7 +960,7 @@ export default function HomePage() {
             <div className="testi__badge">+120% ORGANIC TRAFFIC</div>
           </div>
           <blockquote className="testi__quote">
-            <span className="q">"</span>120% increase in organic traffic. Our Public Database clicks jumped 515% and impressions from 30K to 198K — resulting in six times more average daily signups.<span className="q">"</span>
+            <span className="q">"</span>{QUOTES["imani-lea-brown"]}<span className="q">"</span>
           </blockquote>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -976,7 +977,7 @@ export default function HomePage() {
             <div className="testi__badge">140% TRAFFIC · 3 MONTHS</div>
           </div>
           <blockquote className="testi__quote">
-            <span className="q">"</span>Traffic increased 140% in 3 months — against a goal of 25% in 9 months. Page views up 102%. Impressions up 65%. They simply overdelivered.<span className="q">"</span>
+            <span className="q">"</span>{QUOTES["reem-el-shafaki"]}<span className="q">"</span>
           </blockquote>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -993,7 +994,7 @@ export default function HomePage() {
             <div className="testi__badge">PODCAST GUEST</div>
           </div>
           <blockquote className="testi__quote">
-            <span className="q">"</span>Being a great speaker takes art and science, experience, and personal clarity. Irfan delivers on all of it and it is hard not to like the guy.<span className="q">"</span>
+            <span className="q">"</span>{QUOTES["chuck-wang"]}<span className="q">"</span>
           </blockquote>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -4,6 +4,7 @@ import { Colophon } from "@/components/bureau";
 import { PageSchema } from "@/lib/seo/page-schema";
 import { CALENDLY } from "@/lib/tokens";
 import { OFFERS } from "@/data/offers";
+import { QUOTES, TESTIMONIAL_COUNT } from "@/data/testimonial-quotes";
 import { CLIENTS_TIER1, CLIENTS_TIER2 } from "@/data/clients";
 import { OfferDrawing } from "@/components/OfferDrawing";
 import { DRAW_CSS } from "@/components/resources/built-cards";
@@ -52,13 +53,13 @@ const RESULTS: ReadonlyArray<{ key: string; stat: string; label: string }> = [
   { key: "centriq",  stat: "6\u00d7",            label: "average daily sign-ups" },
 ];
 
-// Word for word from the testimonials on /about. Do not edit the quotes.
-const QUOTES: ReadonlyArray<{ q: string; name: string; role: string; img: string }> = [
-  { q: "Their expertise at doing customized outreach and earning quality whitehat backlinks day in and day out was critical to our phenomenal success and growth.",
+// Word for word, from src/data/testimonial-quotes.ts.
+const PROOF_QUOTES: ReadonlyArray<{ q: string; name: string; role: string; img: string }> = [
+  { q: QUOTES["brett-helling"],
     name: "Brett Helling", role: "CEO, Ridester.com", img: "/assets/testimonials/brett-helling.jpeg" },
-  { q: "Traffic increased 140% in 3 months, against a goal of 25% in 9 months. Page views up 102%. Impressions up 65%. They simply overdelivered.",
+  { q: QUOTES["reem-el-shafaki"],
     name: "Reem El Shafaki", role: "DinarStandard", img: "/assets/testimonials/reem-el-shafaki.jpg" },
-  { q: "Syed spoke at our conference and gave me a private consultation on media exposure. An excellent public speaker with highly actionable advice. Comes highly recommended.",
+  { q: QUOTES["brie-moreau"],
     name: "Brie Moreau", role: "Co-founder, DMSS.io Conference", img: "/assets/testimonials/brie-moreau.jpg" },
 ];
 
@@ -69,7 +70,7 @@ const LOGOS = LOGO_KEYS.map((k) => ALL_CLIENTS.find((c) => c.key === k)).filter(
 const PROOF_LINKS: ReadonlyArray<{ t: string; d: string; href: string }> = [
   { t: "Case studies", d: "The full stories, on DMR.agency", href: "https://dmr.agency/case-studies/" },
   { t: "Clients", d: "Who I have worked with", href: "/clients" },
-  { t: "Client words", d: "More testimonials", href: "/about#client-words" },
+  { t: "Testimonials", d: `All ${TESTIMONIAL_COUNT}, plus videos`, href: "/testimonials" },
   { t: "On stage", d: "Photos and videos of my talks", href: "/gallery" },
 ];
 
@@ -166,7 +167,7 @@ export default function WorkWithMePage() {
             </div>
 
             <div className="wwm-quotes">
-              {QUOTES.map((t) => (
+              {PROOF_QUOTES.map((t) => (
                 <figure key={t.name}>
                   <blockquote>&ldquo;{t.q}&rdquo;</blockquote>
                   <figcaption>

@@ -62,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "strategy-call",                   changeFrequency: "monthly" as const, priority: 0.8 },
     { route: "podcast",                         changeFrequency: "monthly" as const, priority: 0.7 },
     { route: "clients",                         changeFrequency: "monthly" as const, priority: 0.6 },
+    { route: "testimonials",                    changeFrequency: "monthly" as const, priority: 0.8 },
     { route: "gallery",                         changeFrequency: "monthly" as const, priority: 0.5 },
     { route: "ventures",                        changeFrequency: "monthly" as const, priority: 0.5 },
     { route: "newsletter",                      changeFrequency: "yearly"  as const, priority: 0.5 },

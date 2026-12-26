@@ -44,10 +44,10 @@ const NAV: ReadonlyArray<NavNode> = [
     ]},
   ]},
   { label: "Speaking", href: "/speaking", children: [
-    { label: "Talks & Formats", href: "/speaking" },
-    { label: "Main talk: AI Visibility", href: "/speaking/ai-visibility" },
-    { label: "Press Kit & PDFs", href: "/press-kit" },
-    { label: "On Stage: Photos & Videos", href: "/gallery" },
+    { label: "Talks & Formats", href: "/speaking", note: "Keynotes, workshops and panels" },
+    { label: "AI Visibility", href: "/speaking/ai-visibility", tag: "In demand", note: "My main talk: get found in AI answers" },
+    { label: "Press Kit & PDFs", href: "/press-kit", note: "Bio, headshots and one-pagers" },
+    { label: "On Stage", href: "/gallery", note: "Photos and videos of my talks" },
   ]},
   { label: "Tools & Resources", href: "/resources", groups: [
     { head: "Radars", items: [
@@ -71,7 +71,8 @@ const NAV: ReadonlyArray<NavNode> = [
     ]},
   ]},
   { label: "About", href: "/about", children: [
-    { label: "About Irfan", href: "/about" }, { label: "Podcast", href: "/podcast" },
+    { label: "About Irfan", href: "/about" }, { label: "Testimonials", href: "/testimonials" },
+    { label: "Podcast", href: "/podcast" },
     { label: "Ventures", href: "/ventures" }, { label: "Newsletter", href: "/newsletter" },
   ]},
   { label: "Contact", href: "/contact" },
@@ -112,9 +113,9 @@ function NavTag({ label, outline }: { label: string; outline?: boolean }) {
   return (
     <span style={{
       marginLeft: 8, flexShrink: 0,
-      fontFamily: GROT, fontWeight: 800, fontSize: 7.5,
-      letterSpacing: ".10em", textTransform: "uppercase",
-      padding: "2px 5px",
+      fontFamily: GROT, fontWeight: 800, fontSize: 10.5,
+      letterSpacing: ".06em", textTransform: "uppercase",
+      padding: "2px 6px",
       background: outline ? "transparent" : YEL,
       color: outline ? CREAM50 : INK,
       border: outline ? `1px solid ${CREAM12}` : "none",
@@ -145,10 +146,9 @@ function DropdownLink({ c, variant, active, onNavigate }: {
   const inner = (
     <>
       <span style={{ display: "block" }}>
-        {c.label}{c.external ? " ↗" : ""}
+        {c.label}{c.external ? " ↗" : ""}{c.tag && <NavTag label={c.tag} outline={c.tagOutline} />}
         {c.note && <span style={{ display: "block", marginTop: 3, fontSize: 12.5, fontWeight: 500, color: CREAM70 }}>{c.note}</span>}
       </span>
-      {c.tag && <NavTag label={c.tag} outline={c.tagOutline} />}
     </>
   );
   // Section links (/resources#radars) use a plain <a>: next/link changes the

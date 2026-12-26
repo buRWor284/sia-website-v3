@@ -55,8 +55,6 @@ const nextConfig: NextConfig = {
       { source: "/bio-of-syed-irfan-ajmal/", destination: "/about", permanent: p },
       { source: "/press",                    destination: "/about", permanent: p },
       { source: "/press/",                   destination: "/about", permanent: p },
-      { source: "/testimonials",             destination: "/about", permanent: p },
-      { source: "/testimonials/",            destination: "/about", permanent: p },
       { source: "/honors-and-awards",        destination: "/about", permanent: p },
       { source: "/honors-and-awards/",       destination: "/about", permanent: p },
 
