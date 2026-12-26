@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Flag } from "@/components/bureau/primitives";
 import { CALENDLY, GROT, INK, SERIF, YEL, YEL2 } from "@/lib/tokens";
 
 /* ─── Token aliases matching homepage design ──────────────────────────────── */
@@ -13,6 +14,8 @@ const CREAM12 = "rgba(250,250,250,.12)";
 const CREAM70 = "rgba(250,250,250,.70)";
 
 type NavLeaf = { label: string; href: string; tag?: string; tagOutline?: boolean; external?: boolean; note?: string;
+  /** Small region flags after the label; decorative, the note names the regions. */
+  flags?: ReadonlyArray<"US" | "EU" | "AE">;
   /** Belongs to another menu item too: never highlights this one. */
   crossLink?: boolean };
 type NavNode = {
@@ -24,7 +27,8 @@ type NavNode = {
 
 /**
  * Five items (26 Dec 2026). The logo is the Home link, so there is no Home item.
- * Everything that can be bought sits under Work With Me; radars, tools and
+ * Everything that can be bought sits under Work With Me, with the proof (clients,
+ * case studies, testimonials) in its own column; radars, tools and
  * guides share one grouped menu. `note` is the plain-words line under a link.
  */
 const NAV: ReadonlyArray<NavNode> = [
@@ -33,8 +37,6 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "Fractional CMO", href: "/fractional-cmo", note: "I lead your marketing" },
       { label: "Speaking & Workshops", href: "/speaking", note: "For events and teams", crossLink: true },
       { label: "DMR.agency", href: "https://dmr.agency", note: "My team does the work", external: true },
-      { label: "Case Studies", href: "https://dmr.agency/case-studies/", note: "Results for clients", external: true },
-      { label: "Testimonials", href: "/testimonials", note: "What clients and event hosts say" },
       { label: "Compare all options →", href: "/work-with-me" },
     ]},
     { head: "Use my system: EMOS", items: [
@@ -42,6 +44,12 @@ const NAV: ReadonlyArray<NavNode> = [
       { label: "EMOS Platform", href: "/emos-platform", note: "Run it yourself, software" },
       { label: "EMOS Residency", href: "/emos-residency", note: "I build it inside your company" },
       { label: "Tour EMOS HQ →", href: "/emoshq" },
+    ]},
+    { head: "See the proof", items: [
+      // Same regions as the home page hero ("Clients across").
+      { label: "Clients", href: "/clients", note: "North America · Europe · MENA", flags: ["US", "EU", "AE"] },
+      { label: "Case Studies", href: "https://dmr.agency/case-studies/", note: "Results for clients", external: true },
+      { label: "Testimonials", href: "/testimonials", note: "What clients and event hosts say" },
     ]},
   ]},
   { label: "Speaking", href: "/speaking", children: [
@@ -147,6 +155,11 @@ function DropdownLink({ c, variant, active, onNavigate }: {
     <>
       <span style={{ display: "block" }}>
         {c.label}{c.external ? " ↗" : ""}{c.tag && <NavTag label={c.tag} outline={c.tagOutline} />}
+        {c.flags && (
+          <span aria-hidden="true" style={{ marginLeft: 10, whiteSpace: "nowrap" }}>
+            {c.flags.map((f) => <Flag key={f} c={f} w={18} />)}
+          </span>
+        )}
         {c.note && <span style={{ display: "block", marginTop: 3, fontSize: 12.5, fontWeight: 500, color: CREAM70 }}>{c.note}</span>}
       </span>
     </>
