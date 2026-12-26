@@ -759,6 +759,11 @@ body > * { position: relative; z-index: 2; }
   flex-wrap: wrap;
   gap: 0 24px;
 }
+/* Wide screens: the links sit to the right of the name, level with it. */
+@media (min-width: 1024px) {
+  .colophon-brand { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+  .colophon-social { flex: none; flex-wrap: nowrap; margin-top: 18px; }
+}
 .colophon-link:hover { text-decoration: underline !important; text-underline-offset: 4px; }
 .grid-colophon {
   display: grid;

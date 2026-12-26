@@ -181,7 +181,7 @@ const S = {
 
 export const Colophon = () => (
   <footer className="colophon-footer" style={S.footer}>
-    {/* Bio, with one row of social and podcast links under it */}
+    {/* Bio, with social and podcast links to its right (under it below 1024px) */}
     <div className="colophon-brand">
       <div>
         <div style={S.wordmark}>Syed Irfan Ajmal</div>
